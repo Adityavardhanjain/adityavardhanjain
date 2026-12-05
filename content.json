@@ -66,16 +66,28 @@
         "visualType": "eeg"
       },
       {
-        "id": "legal-tesseract",
+        "id": "linkadin",
         "missionId": "MISSION-02",
+        "title": "LinkAdin — Agentic LinkedIn Research & Editorial Desk",
+        "objective": "End-to-end content intelligence, verified research dossier, and human-approved publishing agent",
+        "description": "Built a private LinkedIn intelligence and editorial platform that ingests 29 research sources (arXiv, DeepMind, OpenAI, NASA, HN, RSS), scores topics across 6 dimensions, verifies every quoted claim against source text, drafts in the author's voice with deterministic + LLM fact-checking, and orchestrates 9 n8n workflows with OAuth 2.0 human-approved publishing.",
+        "technologies": ["Next.js", "TypeScript", "Agentic AI", "n8n", "Supabase", "LLMs", "Zod", "LinkedIn OAuth API"],
+        "researchThemes": ["Agentic workflows", "Deterministic fact verification", "Editorial intelligence", "Human-in-the-loop publishing"],
+        "github": "https://github.com/Adityavardhanjain/LinkAdin",
+        "demo": "https://link-adin.vercel.app",
+        "featured": true,
+        "status": "completed",
+        "visualType": "agent"
+      },
+      {
+        "id": "legal-tesseract",
+        "missionId": "MISSION-06",
         "title": "AI-Powered Legal Document Summarization and Translation",
         "objective": "End-to-end platform for legal document OCR, summarization, and multilingual translation",
         "description": "Built an intelligent legal-document platform that extracts text using OCR, summarizes complex legal content using language models, and translates information into Indian languages to improve accessibility.",
         "technologies": ["Python", "Flask", "Tesseract OCR", "Legal-BERT", "Gemini", "Natural Language Processing", "Translation", "Generative AI"],
         "researchThemes": ["Legal AI", "Document understanding", "Multilingual NLP", "Accessibility"],
-        "github": "https://github.com/adityavardhanjain/Legal-Tesseract",
-        "demo": "https://adityavardhanjain.github.io/legal-tesseract-frontend/",
-        "featured": true,
+        "featured": false,
         "status": "completed",
         "visualType": "document"
       },
@@ -85,9 +97,8 @@
         "title": "AI Pothole Detection and Road-Maintenance System",
         "objective": "Computer-vision system for real-time road damage detection with geospatial tracking",
         "description": "Developed a computer-vision system for detecting road damage using YOLO, edge-computing hardware, cameras, and GPS. Designed the system to identify potholes, capture geospatial information, and support infrastructure monitoring through analytical dashboards.",
-        "technologies": ["YOLOv9", "Python", "OpenCV", "Raspberry Pi", "Computer Vision", "GPS", "Power BI", "Data Visualization"],
+        "technologies": ["YOLOv11", "Python", "OpenCV", "Raspberry Pi", "Computer Vision", "GPS", "Power BI", "Data Visualization"],
         "researchThemes": ["Real-time object detection", "Edge AI", "Geospatial mapping", "Smart infrastructure"],
-        "github": "https://github.com/adityavardhanjain/Pothole-Detection",
         "featured": true,
         "status": "completed",
         "visualType": "road"
@@ -172,7 +183,7 @@
         "year": "2025",
         "description": "EEG analysis for inferencing complex cognitive processes during voluntary actions. Awarded Best Paper Award at the Conference.",
         "status": "Presented at the Conference",
-        "link": "https://www.linkedin.com/in/adityavardhan-jain/overlay/Certifications/1107951123/treasury/?profileId=ACoAADn-de0Bozizh9Bth-x_IoyvRbJ8RYXxmJE"
+        "link": "https://www.linkedin.com/in/adityavardhanjain/details/certifications/"
       }
     ],
     "currentFocus": {
@@ -254,15 +265,25 @@
       {
         "id": "google",
         "title": "Data Analytics Apprentice",
-        "organization": "Google",
+        "organization": "Google (gTech Ads CX, Apps)",
         "location": "Hyderabad, India",
         "period": "March 2026 — Present",
         "startDate": "2026-03",
-        "description": "I primarily work in the Gtech - Customer Experience (CX) Team performing the duties of an engineering analyst.",
+        "description": "Working as an Engineering Analyst in Google's gTech Ads Customer Experience (Apps) team, investigating advertising performance issues and building deterministic validation for LLM-based text-to-SQL.",
         "highlights": [
-         
+          "Achieved a 0.95 determinism score in agentic SQL generation by building a hybrid validation library (SQLGlot AST auditing, metamorphic fuzzing, dynamic schemas) and integrating it into conversational analytics.",
+          "Resolved 50+ support cases and escalations (traffic, conversion tracking, attribution, SKAdNetwork) through root-cause analysis and configuration audits.",
+          "Identified campaign optimizations in targeting, bidding, account structure and ROAS by analyzing ad metrics.",
+          "Reduced initial response time and case reopen rates by creating troubleshooting prompts that automate case resolution.",
+          "Managed queue health for major advertiser segments by flagging capacity anomalies and handling unassigned aging cases.",
+          "Built a productivity web app that auto-collects calendar, email and task data, and a proactive AI co-pilot demo that drew 1,000+ submissions."
         ],
-      
+        "impactMetrics": [
+          { "value": "0.95", "label": "SQL Determinism Score" },
+          { "value": "50+", "label": "Cases & Escalations Resolved" },
+          { "value": "1,000+", "label": "AI Co-pilot Demo Submissions" },
+          { "value": "3×", "label": "Google Peer Bonuses" }
+        ],
         "type": "work"
       },
       {
@@ -389,6 +410,30 @@
           "year": "2025",
           "description": "Recognized for outstanding contributions as Consultant and Data Analyst",
           "type": "award"
+        },
+        {
+          "id": "google-peer-bonuses",
+          "title": "3× Peer Bonuses at Google",
+          "organization": "Google",
+          "year": "2026",
+          "description": "Recognized three times by peers at Google for engineering impact and collaboration",
+          "type": "award"
+        },
+        {
+          "id": "codechef-lead",
+          "title": "CodeChef IIST Chapter Lead",
+          "organization": "CodeChef · IIST",
+          "year": "2024–25",
+          "description": "Led competitive programming initiatives, coding contests, and algorithmic problem-solving sessions",
+          "type": "leadership"
+        },
+        {
+          "id": "anthropic-ccar",
+          "title": "Claude Certified Architect – Foundations (CCAR-F)",
+          "organization": "Anthropic",
+          "year": "2026",
+          "description": "Certification in designing and architecting reliable AI applications and agentic workflows",
+          "type": "certification"
         }
       ]
     }
@@ -402,10 +447,10 @@
     "availability": "Currently available for: AI collaborations, Research partnerships, Data science consulting, Speaking engagements",
     "social": {
       "github": "https://github.com/adityavardhanjain",
-      "linkedin": "https://linkedin.com/in/adityavardhan-jain/"
+      "linkedin": "https://linkedin.com/in/adityavardhanjain"
     },
     "footer": {
-      "copyright": "© 2024 Adityavardhan Jain. Built with Next.js.",
+      "copyright": "© 2026 Adityavardhan Jain. Built with Next.js.",
       "credits": "Designed with care"
     }
   }

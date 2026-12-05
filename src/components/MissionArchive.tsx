@@ -6,7 +6,7 @@ import { GithubIcon } from '@/components/ui/SocialIcons';
 import { safeArray, safeString, safeUrl } from '@/lib/data';
 import content, { getFeaturedProjects } from '@/lib/content';
 
-type VisualKey = 'eeg' | 'document' | 'road' | 'protein' | 'emotion' | 'default';
+type VisualKey = 'eeg' | 'document' | 'road' | 'protein' | 'emotion' | 'agent' | 'default';
 
 const visualGlyphs: Record<VisualKey, JSX.Element> = {
   eeg: <Brain className="w-10 h-10" />,
@@ -14,6 +14,7 @@ const visualGlyphs: Record<VisualKey, JSX.Element> = {
   road: <Map className="w-10 h-10" />,
   protein: <Dna className="w-10 h-10" />,
   emotion: <Brain className="w-10 h-10" />,
+  agent: <Cpu className="w-10 h-10" />,
   default: <Cpu className="w-10 h-10" />,
 };
 

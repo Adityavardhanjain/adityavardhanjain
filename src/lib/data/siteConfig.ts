@@ -1,15 +1,18 @@
 export const siteConfig = {
   name: "Adityavardhan Jain",
   initials: "AJ",
-  title: "AI/ML Engineer · Data Analyst · Research Enthusiast",
-  tagline: "Building intelligent systems at the intersection of artificial intelligence, data, human cognition, and real-world impact.",
+  title: "Data Analytics Apprentice at Google · AI/ML Engineer · Researcher",
+  tagline:
+    "Building intelligent systems at the intersection of artificial intelligence, data, human cognition, and real-world impact.",
   alternativeTagline: "Exploring intelligence—artificial, biological, and beyond.",
-  description: "Portfolio of Adityavardhan Jain, exploring artificial intelligence, machine learning, data analytics, computer vision, brain-computer interfaces, intelligent systems, and interdisciplinary research.",
+  description:
+    "Data Analytics Apprentice at Google working as an Engineering Analyst in the Customer Experience Team on automation and Generative AI projects, with experience in digital analytics, computer vision, and EEG research. ACM-published author and SIH Winner.",
   location: "Hyderabad, India",
   coordinates: "17.3850° N, 78.4867° E",
+  phone: "+91 83199 63737",
   email: "jainadityavardhan@gmail.com",
   github: "https://github.com/adityavardhanjain",
-  linkedin: "https://linkedin.com/in/adityavardhan-jain/",
+  linkedin: "https://linkedin.com/in/adityavardhanjain",
   resume: "/Adityavardhan_Jain.pdf",
   systemId: "AJ-OS v2.1",
   researchDomains: [

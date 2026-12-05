@@ -22,7 +22,7 @@ AI, intelligent systems, computer vision, and space & defence technology.
   <a href="https://github.com/Adityavardhanjain">
     <img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
   </a>
-  <a href="https://www.linkedin.com/in/adityavardhan-jain/">
+  <a href="https://www.linkedin.com/in/adityavardhanjain/">
     <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
 </p>
@@ -102,14 +102,17 @@ My interests lie at the intersection of data, artificial intelligence, computer 
       <sub>Interactive Visualization · Web Development · Graph Exploration</sub>
     </td>
     <td width="50%">
-      <h3><a href="https://legal-tesseract.onrender.com/">Tesseract</a></h3>
-      <p>An AI-powered legal document application for document summarization and multilingual translation, combining OCR with language models.</p>
+      <h3><a href="https://github.com/Adityavardhanjain/LinkAdin">LinkAdin</a></h3>
+      <p>A personal LinkedIn intelligence and editorial agent that ingests 29 primary research sources, builds quote-verified dossiers, drafts in your voice with deterministic + LLM fact-checking, and orchestrates human-approved publishing via n8n.</p>
       <p>
-        <a href="https://legal-tesseract.onrender.com/">
-          <img src="https://img.shields.io/badge/Live-Demo-2EA44F?style=flat-square" alt="Live demo" />
+        <a href="https://link-adin.vercel.app/">
+          <img src="https://img.shields.io/badge/Live-App-2EA44F?style=flat-square" alt="Live app" />
+        </a>
+        <a href="https://github.com/Adityavardhanjain/LinkAdin">
+          <img src="https://img.shields.io/badge/Source-Code-181717?style=flat-square&logo=github" alt="Source code" />
         </a>
       </p>
-      <sub>Python · Flask · OCR · Gemini API · NLP</sub>
+      <sub>Next.js · TypeScript · Agentic AI · n8n · Supabase · LLMs</sub>
     </td>
   </tr>
   <tr>
@@ -191,13 +194,13 @@ I'm always interested in discussing AI, machine learning, data science, research
   <a href="mailto:jainadityavardhan@gmail.com">
     <img src="https://img.shields.io/badge/Email-Contact%20Me-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
-  <a href="https://www.linkedin.com/in/adityavardhan-jain/">
+  <a href="https://www.linkedin.com/in/adityavardhanjain/">
     <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
   <a href="https://github.com/Adityavardhanjain">
     <img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
   </a>
-  <a href="https://adityavardhanjain.vercel.app/#cv">
+  <a href="https://adityavardhanjain.vercel.app/Adityavardhan_Jain.pdf">
     <img src="https://img.shields.io/badge/Resume-View-6C63FF?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Resume" />
   </a>
 </p>

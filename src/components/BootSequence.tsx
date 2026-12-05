@@ -33,7 +33,7 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
       onComplete();
       return;
     }
-  }, [onComplete]);
+  }, [handleComplete, onComplete]);
   
   useEffect(() => {
     if (currentLine < bootSequence.length) {

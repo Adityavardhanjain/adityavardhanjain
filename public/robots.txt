@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://adityavardhanjain.dev/sitemap.xml
+Sitemap: https://adityavardhanjain.vercel.app/sitemap.xml

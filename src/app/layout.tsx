@@ -23,11 +23,23 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://adityavardhanjain.dev"),
-  title: "Adityavardhan Jain — AI/ML Engineer, Data Analyst & Researcher",
-  description: "AI/ML engineer, data analyst, and researcher building intelligent systems across data, perception, and human-computer interaction.",
+  metadataBase: new URL("https://adityavardhanjain.vercel.app"),
+  title: "Adityavardhan Jain — Data Analytics Apprentice at Google · AI/ML Engineer & Researcher",
+  description:
+    "Data Analytics Apprentice at Google working as an Engineering Analyst in the Customer Experience Team on automation and Generative AI projects, with experience in digital analytics, computer vision, and EEG research. ACM-published author and SIH Winner.",
   alternates: { canonical: "/" },
-  keywords: ["AI/ML Engineer", "Data Analyst", "Researcher", "Computer Vision", "Artificial Intelligence", "Brain-Computer Interfaces"],
+  keywords: [
+    "Adityavardhan Jain",
+    "Data Analytics Apprentice",
+    "Google",
+    "Engineering Analyst",
+    "Generative AI",
+    "Agentic AI",
+    "AI/ML Engineer",
+    "Computer Vision",
+    "Brain-Computer Interfaces",
+    "ACM Author",
+  ],
   authors: [{ name: "Adityavardhan Jain" }],
   creator: "Adityavardhan Jain",
   openGraph: {
@@ -35,14 +47,23 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "Adityavardhan Jain Portfolio",
-    title: "Adityavardhan Jain — AI/ML Engineer, Data Analyst & Researcher",
-    description: "Building intelligent systems across data, perception, and human-computer interaction.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Adityavardhan Jain — AI / ML, Data, Research" }],
+    title: "Adityavardhan Jain — Data Analytics Apprentice at Google · AI/ML Engineer & Researcher",
+    description:
+      "Working on automation and Generative AI at Google (gTech Ads CX), with applied depth across digital analytics, computer vision, and EEG research.",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Adityavardhan Jain — Google · AI / ML · Research",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Adityavardhan Jain — AI/ML Engineer",
-    description: "Building intelligent systems across AI, data, and perception.",
+    title: "Adityavardhan Jain — Data Analytics Apprentice at Google · AI/ML Engineer",
+    description:
+      "Automation & Generative AI at Google · Digital Analytics, Computer Vision & EEG Research · ACM Author & SIH Winner.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -70,9 +91,19 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Adityavardhan Jain",
-              url: "https://adityavardhanjain.dev",
-              jobTitle: "AI/ML Engineer, Data Analyst, and Researcher",
-              sameAs: ["https://github.com/Adityavardhanjain", "https://linkedin.com/in/adityavardhan-jain/"],
+              url: "https://adityavardhanjain.vercel.app",
+              email: "mailto:jainadityavardhan@gmail.com",
+              telephone: "+91-83199-63737",
+              jobTitle: "Data Analytics Apprentice (Engineering Analyst)",
+              worksFor: { "@type": "Organization", name: "Google" },
+              alumniOf: {
+                "@type": "CollegeOrUniversity",
+                name: "Indore Institute of Science and Technology",
+              },
+              sameAs: [
+                "https://github.com/adityavardhanjain",
+                "https://linkedin.com/in/adityavardhanjain",
+              ],
             }),
           }}
         />

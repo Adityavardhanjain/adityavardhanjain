@@ -7,11 +7,19 @@ export default function KnowledgeGraph({ map }: { map: KnowledgeMap }) {
   const [activeNode, setActiveNode] = useState(map.nodes[0].id);
   const active = map.nodes.find((node) => node.id === activeNode) ?? map.nodes[0];
 
+  const neighborIds = new Set<string>();
+  for (const [from, to] of map.links) {
+    if (from === activeNode) neighborIds.add(to);
+    if (to === activeNode) neighborIds.add(from);
+  }
+
   return (
     <div className="knowledge-graph" role="group" aria-label={map.title}>
       <div className="knowledge-graph__topline">
         <span>{map.caption}</span>
-        <span className="graph-live"><i aria-hidden="true" /> INTERACTIVE</span>
+        <span className="graph-live">
+          <i aria-hidden="true" /> INTERACTIVE
+        </span>
       </div>
       <div className="knowledge-graph__field">
         <svg className="knowledge-graph__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -33,21 +41,25 @@ export default function KnowledgeGraph({ map }: { map: KnowledgeMap }) {
             );
           })}
         </svg>
-        {map.nodes.map((node) => (
-          <button
-            key={node.id}
-            type="button"
-            className={`knowledge-node${activeNode === node.id ? ' is-active' : ''}`}
-            style={{ left: `${node.x}%`, top: `${node.y}%` }}
-            aria-pressed={activeNode === node.id}
-            onFocus={() => setActiveNode(node.id)}
-            onMouseEnter={() => setActiveNode(node.id)}
-            onClick={() => setActiveNode(node.id)}
-          >
-            <span className="knowledge-node__dot" aria-hidden="true" />
-            <span className="knowledge-node__label">{node.label}</span>
-          </button>
-        ))}
+        {map.nodes.map((node) => {
+          const isActive = activeNode === node.id;
+          const isNeighbor = neighborIds.has(node.id);
+          return (
+            <button
+              key={node.id}
+              type="button"
+              className={`knowledge-node${isActive ? ' is-active' : ''}${isNeighbor ? ' is-neighbor' : ''}`}
+              style={{ left: `${node.x}%`, top: `${node.y}%` }}
+              aria-pressed={isActive}
+              onFocus={() => setActiveNode(node.id)}
+              onMouseEnter={() => setActiveNode(node.id)}
+              onClick={() => setActiveNode(node.id)}
+            >
+              <span className="knowledge-node__dot" aria-hidden="true" />
+              <span className="knowledge-node__label">{node.label}</span>
+            </button>
+          );
+        })}
       </div>
       <div className="knowledge-graph__readout" aria-live="polite">
         <span className="knowledge-graph__readout-label">{active.label}</span>

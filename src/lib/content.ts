@@ -41,7 +41,7 @@ export interface Project {
   documentation?: string;
   featured: boolean;
   status: 'completed' | 'in-progress' | 'archived';
-  visualType: 'eeg' | 'document' | 'road' | 'protein' | 'emotion' | 'default';
+  visualType: 'eeg' | 'document' | 'road' | 'protein' | 'emotion' | 'agent' | 'default';
 }
 
 export interface ArchivedProject {
