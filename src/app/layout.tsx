@@ -1,70 +1,52 @@
-import type { Metadata } from "next";
-import { Source_Serif_4, Instrument_Sans, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
-import "./studio.css";
-import "./cosmos.css";
+import type { Metadata } from 'next';
+import { Source_Serif_4, Instrument_Sans } from 'next/font/google';
+import './globals.css';
 
 const sourceSerif = Source_Serif_4({
-  variable: "--font-source-serif",
-  subsets: ["latin"],
-  display: "swap",
+  variable: '--font-serif',
+  subsets: ['latin'],
+  weight: ['400', '600'],
+  display: 'swap',
 });
 
 const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
+  variable: '--font-sans',
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://adityavardhanjain.vercel.app"),
-  title: "Adityavardhan Jain — Data Analytics Apprentice at Google · AI/ML Engineer & Researcher",
+  metadataBase: new URL('https://adityavardhanjain.vercel.app'),
+  title: 'Adityavardhan Jain — AI/ML & Data Analytics',
   description:
-    "Data Analytics Apprentice at Google working as an Engineering Analyst in the Customer Experience Team on automation and Generative AI projects, with experience in digital analytics, computer vision, and EEG research. ACM-published author and SIH Winner.",
-  alternates: { canonical: "/" },
-  keywords: [
-    "Adityavardhan Jain",
-    "Data Analytics Apprentice",
-    "Google",
-    "Engineering Analyst",
-    "Generative AI",
-    "Agentic AI",
-    "AI/ML Engineer",
-    "Computer Vision",
-    "Brain-Computer Interfaces",
-    "ACM Author",
-  ],
-  authors: [{ name: "Adityavardhan Jain" }],
-  creator: "Adityavardhan Jain",
+    'Data Analytics Apprentice at Google working on automation and Generative AI projects, with experience in digital analytics, computer vision, and EEG research.',
+  alternates: { canonical: '/' },
+  authors: [{ name: 'Adityavardhan Jain' }],
+  creator: 'Adityavardhan Jain',
   openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "/",
-    siteName: "Adityavardhan Jain Portfolio",
-    title: "Adityavardhan Jain — Data Analytics Apprentice at Google · AI/ML Engineer & Researcher",
+    type: 'website',
+    locale: 'en_US',
+    url: '/',
+    siteName: 'Adityavardhan Jain',
+    title: 'Adityavardhan Jain — AI/ML & Data Analytics',
     description:
-      "Working on automation and Generative AI at Google (gTech Ads CX), with applied depth across digital analytics, computer vision, and EEG research.",
+      'Data Analytics Apprentice at Google working on automation and Generative AI projects, with experience in digital analytics, computer vision, and EEG research.',
     images: [
       {
-        url: "/opengraph-image",
+        url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: "Adityavardhan Jain — Google · AI / ML · Research",
+        alt: 'Adityavardhan Jain — AI/ML & Data Analytics',
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Adityavardhan Jain — Data Analytics Apprentice at Google · AI/ML Engineer",
+    card: 'summary_large_image',
+    title: 'Adityavardhan Jain — AI/ML & Data Analytics',
     description:
-      "Automation & Generative AI at Google · Digital Analytics, Computer Vision & EEG Research · ACM Author & SIH Winner.",
-    images: ["/opengraph-image"],
+      'Data Analytics Apprentice at Google working on automation and Generative AI projects.',
+    images: ['/opengraph-image'],
   },
   robots: {
     index: true,
@@ -78,31 +60,30 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sourceSerif.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${sourceSerif.variable} ${instrumentSans.variable}`}>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </head>
-      <body className="min-h-screen antialiased">
+      <body>
         {children}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Adityavardhan Jain",
-              url: "https://adityavardhanjain.vercel.app",
-              email: "mailto:jainadityavardhan@gmail.com",
-              telephone: "+91-83199-63737",
-              jobTitle: "Data Analytics Apprentice (Engineering Analyst)",
-              worksFor: { "@type": "Organization", name: "Google" },
+              '@context': 'https://schema.org',
+              '@type': 'Person',
+              name: 'Adityavardhan Jain',
+              url: 'https://adityavardhanjain.vercel.app',
+              email: 'mailto:jainadityavardhan@gmail.com',
+              jobTitle: 'Data Analytics Apprentice (Engineering Analyst)',
+              worksFor: { '@type': 'Organization', name: 'Google' },
               alumniOf: {
-                "@type": "CollegeOrUniversity",
-                name: "Indore Institute of Science and Technology",
+                '@type': 'CollegeOrUniversity',
+                name: 'Indore Institute of Science and Technology',
               },
               sameAs: [
-                "https://github.com/adityavardhanjain",
-                "https://linkedin.com/in/adityavardhanjain",
+                'https://github.com/adityavardhanjain',
+                'https://linkedin.com/in/adityavardhanjain',
               ],
             }),
           }}
