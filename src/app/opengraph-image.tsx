@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Adityavardhan Jain — Data Analytics Apprentice at Google · AI/ML Engineer & Researcher';
+export const alt = 'Adityavardhan Jain — AI/ML & Data Analytics';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -10,58 +10,47 @@ export default function OpenGraphImage() {
       <div
         style={{
           display: 'flex',
-          position: 'relative',
           width: '100%',
           height: '100%',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          padding: '60px 68px',
-          overflow: 'hidden',
-          background: '#070b1b',
-          color: '#f2f5ff',
+          padding: '72px 84px',
+          background: '#faf9f6',
+          color: '#181816',
+          borderTop: '8px solid #1d4e89',
         }}
       >
         <div
           style={{
-            position: 'absolute',
-            right: '-90px',
-            top: '-160px',
-            width: '620px',
-            height: '620px',
-            border: '1px solid rgba(102,216,255,0.28)',
-            borderRadius: '50%',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            right: '40px',
-            top: '-30px',
-            width: '360px',
-            height: '360px',
-            border: '1px solid rgba(177,154,255,0.26)',
-            borderRadius: '50%',
-          }}
-        />
-        <div
-          style={{
             display: 'flex',
-            alignItems: 'center',
-            gap: '12px',
-            color: '#66d8ff',
-            fontSize: '18px',
-            letterSpacing: '2px',
+            fontSize: '20px',
+            color: '#1d4e89',
+            fontWeight: 600,
           }}
         >
-          <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: '#66d8ff' }} />
-          GOOGLE (gTECH ADS CX) <span style={{ color: '#b19aff' }}>·</span> AI / ML <span style={{ color: '#b19aff' }}>·</span> RESEARCH
+          Adityavardhan Jain
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-          <div style={{ fontFamily: 'Georgia, serif', fontSize: '82px', lineHeight: 1.02 }}>
-            Adityavardhan Jain
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div
+            style={{
+              fontFamily: 'Georgia, serif',
+              fontSize: '72px',
+              lineHeight: 1.08,
+              color: '#181816',
+            }}
+          >
+            AI/ML, Data Analytics &amp; Research
           </div>
-          <div style={{ maxWidth: '820px', color: '#b7c6e4', fontSize: '26px', lineHeight: 1.42 }}>
-            Engineering Analyst working on automation &amp; Generative AI at Google · Digital Analytics, Computer Vision &amp; EEG Research · ACM Author &amp; SIH Winner
+          <div
+            style={{
+              maxWidth: '900px',
+              color: '#4a4842',
+              fontSize: '27px',
+              lineHeight: 1.45,
+            }}
+          >
+            Data Analytics Apprentice at Google working on automation and Generative AI projects.
+            ACM-published author and Smart India Hackathon winner.
           </div>
         </div>
         <div
@@ -69,15 +58,14 @@ export default function OpenGraphImage() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            borderTop: '1px solid rgba(163,184,232,0.24)',
-            paddingTop: '20px',
-            color: '#9eb0d4',
-            fontSize: '16px',
-            letterSpacing: '1.5px',
+            borderTop: '1px solid #e2dfd7',
+            paddingTop: '22px',
+            color: '#66635b',
+            fontSize: '20px',
           }}
         >
-          <span>ADITYAVARDHANJAIN.VERCEL.APP</span>
-          <span style={{ color: '#66d8ff' }}>HYDERABAD, INDIA</span>
+          <span>adityavardhanjain.vercel.app</span>
+          <span>Hyderabad, India</span>
         </div>
       </div>
     ),
