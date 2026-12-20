@@ -1,6 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="4" fill="#faf9f6"/>
-  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.25" stroke="#c8c3b6" stroke-width="1.5"/>
-  <text x="16" y="21.5" text-anchor="middle" fill="#181816" font-family="Georgia, serif" font-size="15" font-weight="600">AJ</text>
-  <rect x="4" y="26" width="24" height="2" fill="#1d4e89"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#0b0f17" />
+  <rect x="4" y="4" width="56" height="56" rx="8" fill="none" stroke="#26344d" stroke-width="2" />
+  <text
+    x="32"
+    y="40"
+    text-anchor="middle"
+    fill="#eef2f6"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-size="26"
+    font-weight="700"
+  >
+    AJ
+  </text>
+  <rect x="18" y="48" width="28" height="3.5" rx="1.75" fill="#f5b041" />
 </svg>

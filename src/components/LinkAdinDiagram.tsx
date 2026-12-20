@@ -13,7 +13,7 @@ export default function LinkAdinDiagram() {
       >
         <defs>
           <marker
-            id="arrow-ink"
+            id="arrow-slate"
             viewBox="0 0 10 10"
             refX="8"
             refY="5"
@@ -21,10 +21,10 @@ export default function LinkAdinDiagram() {
             markerHeight="6"
             orient="auto-start-reverse"
           >
-            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="oklch(38% 0.014 85)" />
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7c8da6" />
           </marker>
           <marker
-            id="arrow-accent"
+            id="arrow-amber"
             viewBox="0 0 10 10"
             refX="8"
             refY="5"
@@ -32,20 +32,20 @@ export default function LinkAdinDiagram() {
             markerHeight="6"
             orient="auto-start-reverse"
           >
-            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="oklch(42% 0.115 255)" />
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f5b041" />
           </marker>
         </defs>
 
-        {/* Subtle technical grid background */}
-        <rect x="0" y="0" width="860" height="340" fill="oklch(95.6% 0.012 85)" />
-        <line x1="28" y1="50" x2="832" y2="50" stroke="oklch(88% 0.018 85)" strokeWidth="1" />
+        {/* Dark obsidian plate */}
+        <rect x="0" y="0" width="860" height="340" fill="#0d131f" />
+        <line x1="28" y1="50" x2="832" y2="50" stroke="#1e293b" strokeWidth="1" />
 
         {/* Header bar */}
         <text
           x="28"
           y="33"
-          fill="oklch(21% 0.01 85)"
-          fontSize="13"
+          fill="#eef2f6"
+          fontSize="13.5"
           fontWeight="600"
           fontFamily="var(--font-sans), system-ui, sans-serif"
         >
@@ -55,132 +55,132 @@ export default function LinkAdinDiagram() {
           x="832"
           y="33"
           textAnchor="end"
-          fill="oklch(45% 0.014 85)"
+          fill="#94a3b8"
           fontSize="12"
-          fontFamily="var(--font-sans), system-ui, sans-serif"
+          fontFamily="var(--font-mono), monospace"
         >
-          Orchestrated via 9 n8n workflows · Zero auto-publishing
+          9 n8n workflows · Zero auto-publishing
         </text>
 
         {/* Stage 1: Ingest */}
         <g>
-          <rect x="28" y="80" width="142" height="136" fill="oklch(98.4% 0.007 85)" stroke="oklch(80% 0.02 85)" strokeWidth="1" />
-          <text x="40" y="102" fill="oklch(42% 0.115 255)" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans), system-ui, sans-serif">
-            1. Ingest
+          <rect x="28" y="80" width="142" height="136" rx="6" fill="#131c2e" stroke="#26344d" strokeWidth="1" />
+          <text x="40" y="102" fill="#f5b041" fontSize="11.5" fontWeight="600" fontFamily="var(--font-mono), monospace">
+            01. Ingest
           </text>
-          <text x="40" y="124" fill="oklch(21% 0.01 85)" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="40" y="124" fill="#eef2f6" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans), system-ui, sans-serif">
             29 primary sources
           </text>
-          <text x="40" y="144" fill="oklch(45% 0.014 85)" fontSize="11.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="40" y="144" fill="#a8b4c4" fontSize="11.5" fontFamily="var(--font-sans), system-ui, sans-serif">
             arXiv, DeepMind,
           </text>
-          <text x="40" y="160" fill="oklch(45% 0.014 85)" fontSize="11.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="40" y="160" fill="#a8b4c4" fontSize="11.5" fontFamily="var(--font-sans), system-ui, sans-serif">
             OpenAI, NASA, HN,
           </text>
-          <text x="40" y="176" fill="oklch(45% 0.014 85)" fontSize="11.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="40" y="176" fill="#a8b4c4" fontSize="11.5" fontFamily="var(--font-sans), system-ui, sans-serif">
             GitHub &amp; RSS feeds
           </text>
-          <text x="40" y="200" fill="oklch(50% 0.016 85)" fontSize="10.8" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="40" y="200" fill="#7c8da6" fontSize="10.8" fontFamily="var(--font-mono), monospace">
             Canonical URL + dedup
           </text>
         </g>
 
-        <line x1="170" y1="148" x2="194" y2="148" stroke="oklch(38% 0.014 85)" strokeWidth="1.2" markerEnd="url(#arrow-ink)" />
+        <line x1="170" y1="148" x2="194" y2="148" stroke="#7c8da6" strokeWidth="1.2" markerEnd="url(#arrow-slate)" />
 
         {/* Stage 2: Score & Gate */}
         <g>
-          <rect x="196" y="80" width="142" height="136" fill="oklch(98.4% 0.007 85)" stroke="oklch(80% 0.02 85)" strokeWidth="1" />
-          <text x="208" y="102" fill="oklch(42% 0.115 255)" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans), system-ui, sans-serif">
-            2. Score &amp; Gate
+          <rect x="196" y="80" width="142" height="136" rx="6" fill="#131c2e" stroke="#26344d" strokeWidth="1" />
+          <text x="208" y="102" fill="#f5b041" fontSize="11.5" fontWeight="600" fontFamily="var(--font-mono), monospace">
+            02. Score &amp; Gate
           </text>
-          <text x="208" y="124" fill="oklch(21% 0.01 85)" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="208" y="124" fill="#eef2f6" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans), system-ui, sans-serif">
             6 weighted criteria
           </text>
-          <text x="208" y="144" fill="oklch(45% 0.014 85)" fontSize="11.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="208" y="144" fill="#a8b4c4" fontSize="11.5" fontFamily="var(--font-sans), system-ui, sans-serif">
             Novelty, depth,
           </text>
-          <text x="208" y="160" fill="oklch(45% 0.014 85)" fontSize="11.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="208" y="160" fill="#a8b4c4" fontSize="11.5" fontFamily="var(--font-sans), system-ui, sans-serif">
             research quality &amp;
           </text>
-          <text x="208" y="176" fill="oklch(45% 0.014 85)" fontSize="11.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="208" y="176" fill="#a8b4c4" fontSize="11.5" fontFamily="var(--font-sans), system-ui, sans-serif">
             non-repetition
           </text>
-          <text x="208" y="200" fill="oklch(50% 0.016 85)" fontSize="10.8" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="208" y="200" fill="#7c8da6" fontSize="10.8" fontFamily="var(--font-mono), monospace">
             Threshold ≥ 80 + gates
           </text>
         </g>
 
-        <line x1="338" y1="148" x2="362" y2="148" stroke="oklch(38% 0.014 85)" strokeWidth="1.2" markerEnd="url(#arrow-ink)" />
+        <line x1="338" y1="148" x2="362" y2="148" stroke="#7c8da6" strokeWidth="1.2" markerEnd="url(#arrow-slate)" />
 
         {/* Stage 3: Verify Dossier */}
         <g>
-          <rect x="364" y="80" width="142" height="136" fill="oklch(98.4% 0.007 85)" stroke="oklch(80% 0.02 85)" strokeWidth="1" />
-          <text x="376" y="102" fill="oklch(42% 0.115 255)" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans), system-ui, sans-serif">
-            3. Verify Dossier
+          <rect x="364" y="80" width="142" height="136" rx="6" fill="#131c2e" stroke="#26344d" strokeWidth="1" />
+          <text x="376" y="102" fill="#f5b041" fontSize="11.5" fontWeight="600" fontFamily="var(--font-mono), monospace">
+            03. Verify Dossier
           </text>
-          <text x="376" y="124" fill="oklch(21% 0.01 85)" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="376" y="124" fill="#eef2f6" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans), system-ui, sans-serif">
             Source grounding
           </text>
-          <text x="376" y="144" fill="oklch(45% 0.014 85)" fontSize="11.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="376" y="144" fill="#a8b4c4" fontSize="11.5" fontFamily="var(--font-sans), system-ui, sans-serif">
             Fetches primary
           </text>
-          <text x="376" y="160" fill="oklch(45% 0.014 85)" fontSize="11.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="376" y="160" fill="#a8b4c4" fontSize="11.5" fontFamily="var(--font-sans), system-ui, sans-serif">
             papers, repos &amp;
           </text>
-          <text x="376" y="176" fill="oklch(45% 0.014 85)" fontSize="11.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="376" y="176" fill="#a8b4c4" fontSize="11.5" fontFamily="var(--font-sans), system-ui, sans-serif">
             verifies quotes
           </text>
-          <text x="376" y="200" fill="oklch(50% 0.016 85)" fontSize="10.8" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="376" y="200" fill="#7c8da6" fontSize="10.8" fontFamily="var(--font-mono), monospace">
             Exact text match check
           </text>
         </g>
 
-        <line x1="506" y1="148" x2="530" y2="148" stroke="oklch(38% 0.014 85)" strokeWidth="1.2" markerEnd="url(#arrow-ink)" />
+        <line x1="506" y1="148" x2="530" y2="148" stroke="#7c8da6" strokeWidth="1.2" markerEnd="url(#arrow-slate)" />
 
         {/* Stage 4: Draft & QA */}
         <g>
-          <rect x="532" y="80" width="142" height="136" fill="oklch(98.4% 0.007 85)" stroke="oklch(80% 0.02 85)" strokeWidth="1" />
-          <text x="544" y="102" fill="oklch(42% 0.115 255)" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans), system-ui, sans-serif">
-            4. Draft &amp; QA
+          <rect x="532" y="80" width="142" height="136" rx="6" fill="#131c2e" stroke="#26344d" strokeWidth="1" />
+          <text x="544" y="102" fill="#f5b041" fontSize="11.5" fontWeight="600" fontFamily="var(--font-mono), monospace">
+            04. Draft &amp; QA
           </text>
-          <text x="544" y="124" fill="oklch(21% 0.01 85)" fontSize="12.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="544" y="124" fill="#eef2f6" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans), system-ui, sans-serif">
             Voice + fact-check
           </text>
-          <text x="544" y="144" fill="oklch(45% 0.014 85)" fontSize="11.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="544" y="144" fill="#a8b4c4" fontSize="11.5" fontFamily="var(--font-sans), system-ui, sans-serif">
             Personal style rules,
           </text>
-          <text x="544" y="160" fill="oklch(45% 0.014 85)" fontSize="11.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="544" y="160" fill="#a8b4c4" fontSize="11.5" fontFamily="var(--font-sans), system-ui, sans-serif">
             deterministic checks
           </text>
-          <text x="544" y="176" fill="oklch(45% 0.014 85)" fontSize="11.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="544" y="176" fill="#a8b4c4" fontSize="11.5" fontFamily="var(--font-sans), system-ui, sans-serif">
             &amp; independent LLM
           </text>
-          <text x="544" y="200" fill="oklch(50% 0.016 85)" fontSize="10.8" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="544" y="200" fill="#7c8da6" fontSize="10.8" fontFamily="var(--font-mono), monospace">
             Holds failing drafts
           </text>
         </g>
 
-        <line x1="674" y1="148" x2="698" y2="148" stroke="oklch(42% 0.115 255)" strokeWidth="1.4" markerEnd="url(#arrow-accent)" />
+        <line x1="674" y1="148" x2="698" y2="148" stroke="#f5b041" strokeWidth="1.4" markerEnd="url(#arrow-amber)" />
 
         {/* Stage 5: Human Approval & Publish */}
         <g>
-          <rect x="700" y="80" width="132" height="136" fill="oklch(98.4% 0.007 85)" stroke="oklch(42% 0.115 255)" strokeWidth="1.6" />
-          <text x="712" y="102" fill="oklch(42% 0.115 255)" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans), system-ui, sans-serif">
-            5. Publish
+          <rect x="700" y="80" width="132" height="136" rx="6" fill="#162033" stroke="#f5b041" strokeWidth="1.5" />
+          <text x="712" y="102" fill="#f5b041" fontSize="11.5" fontWeight="600" fontFamily="var(--font-mono), monospace">
+            05. Publish
           </text>
-          <text x="712" y="124" fill="oklch(21% 0.01 85)" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="712" y="124" fill="#eef2f6" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans), system-ui, sans-serif">
             Human approval
           </text>
-          <text x="712" y="144" fill="oklch(45% 0.014 85)" fontSize="11.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="712" y="144" fill="#a8b4c4" fontSize="11.5" fontFamily="var(--font-sans), system-ui, sans-serif">
             Approval bound to
           </text>
-          <text x="712" y="160" fill="oklch(45% 0.014 85)" fontSize="11.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="712" y="160" fill="#a8b4c4" fontSize="11.5" fontFamily="var(--font-sans), system-ui, sans-serif">
             content hash;
           </text>
-          <text x="712" y="176" fill="oklch(45% 0.014 85)" fontSize="11.5" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="712" y="176" fill="#a8b4c4" fontSize="11.5" fontFamily="var(--font-sans), system-ui, sans-serif">
             LinkedIn OAuth
           </text>
-          <text x="712" y="200" fill="oklch(42% 0.115 255)" fontSize="10.8" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+          <text x="712" y="200" fill="#f5b041" fontSize="10.8" fontFamily="var(--font-mono), monospace">
             AES-256-GCM tokens
           </text>
         </g>
@@ -189,12 +189,12 @@ export default function LinkAdinDiagram() {
         <path
           d="M 267 216 L 267 262 L 320 262"
           fill="none"
-          stroke="oklch(62% 0.018 85)"
+          stroke="#475569"
           strokeWidth="1.1"
           strokeDasharray="4 3"
         />
-        <rect x="320" y="246" width="186" height="32" fill="oklch(98.4% 0.007 85)" stroke="oklch(84% 0.02 85)" strokeWidth="1" />
-        <text x="413" y="266" textAnchor="middle" fill="oklch(45% 0.014 85)" fontSize="11" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+        <rect x="320" y="246" width="194" height="32" rx="5" fill="#131c2e" stroke="#26344d" strokeWidth="1" />
+        <text x="417" y="266" textAnchor="middle" fill="#a8b4c4" fontSize="11" fontFamily="var(--font-mono), monospace">
           Below gate → 0 posts today
         </text>
 
@@ -202,13 +202,13 @@ export default function LinkAdinDiagram() {
         <path
           d="M 766 216 L 766 296 L 603 296 L 603 224"
           fill="none"
-          stroke="oklch(42% 0.115 255)"
+          stroke="#f5b041"
           strokeWidth="1.2"
           strokeDasharray="4 3"
-          markerEnd="url(#arrow-accent)"
+          markerEnd="url(#arrow-amber)"
         />
-        <rect x="596" y="282" width="178" height="26" fill="oklch(95.6% 0.012 85)" />
-        <text x="685" y="299" textAnchor="middle" fill="oklch(42% 0.115 255)" fontSize="11" fontWeight="500" fontFamily="var(--font-sans), system-ui, sans-serif">
+        <rect x="592" y="282" width="186" height="26" fill="#0d131f" />
+        <text x="685" y="299" textAnchor="middle" fill="#f5b041" fontSize="11" fontFamily="var(--font-mono), monospace">
           Human edits → style learning
         </text>
       </svg>

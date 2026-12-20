@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from 'next';
-import { Source_Serif_4, Instrument_Sans } from 'next/font/google';
+import { Instrument_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-
-const sourceSerif = Source_Serif_4({
-  variable: '--font-serif',
-  subsets: ['latin'],
-  weight: ['400', '600'],
-  display: 'swap',
-});
 
 const instrumentSans = Instrument_Sans({
   variable: '--font-sans',
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: '--font-mono',
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   display: 'swap',
@@ -18,11 +18,11 @@ const instrumentSans = Instrument_Sans({
 
 const title = 'Adityavardhan Jain — AI/ML & Data Analytics';
 const description =
-  'Data Analytics Apprentice at Google working on automation and Generative AI. Projects in brain-computer interfaces, knowledge graphs and agentic AI; ACM-published author and Smart India Hackathon winner.';
+  'Data Analytics Apprentice at Google working on automation and Generative AI. Building brain-computer interfaces, knowledge graphs, and agentic AI systems.';
 
 export const viewport: Viewport = {
-  themeColor: '#faf7f0',
-  colorScheme: 'light',
+  themeColor: '#0b0f17',
+  colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
 };
@@ -76,7 +76,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sourceSerif.variable} ${instrumentSans.variable}`}>
+    <html lang="en" className={`${instrumentSans.variable} ${jetbrainsMono.variable}`}>
       <head />
       <body>
         {children}

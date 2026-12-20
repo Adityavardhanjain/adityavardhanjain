@@ -6,16 +6,13 @@ export const alt = 'Adityavardhan Jain — AI/ML & Data Analytics. Data Analytic
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-// Colours mirror the site tokens (neutral hue 85, accent hue 255) as hex,
-// because the OG renderer does not support oklch().
-const paper = '#faf7f0';
-const surface = '#f1ece2';
-const ink = '#24211c';
-const ink2 = '#4d4840';
-const ink3 = '#6c665c';
-const line = '#d9d2c3';
-const accent = '#1f4f8a';
-const accentDeep = '#152c4d';
+const bg = '#0b0f17';
+const surface = '#131c2e';
+const ink = '#eef2f6';
+const ink2 = '#a8b4c4';
+const ink3 = '#7c8da6';
+const line = '#26344d';
+const accent = '#f5b041';
 
 export default async function OpenGraphImage() {
   const portrait = await readFile(join(process.cwd(), 'public/images/portrait.jpg'));
@@ -28,39 +25,46 @@ export default async function OpenGraphImage() {
           display: 'flex',
           width: '100%',
           height: '100%',
-          background: paper,
-          borderTop: `10px solid ${accent}`,
+          background: bg,
+          borderTop: `8px solid ${accent}`,
           padding: '64px 72px',
           gap: '64px',
           alignItems: 'center',
           color: ink,
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', flex: 1, gap: '26px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', flex: 1, gap: '24px' }}>
           <div
             style={{
               display: 'flex',
-              width: '58px',
-              height: '58px',
               alignItems: 'center',
-              justifyContent: 'center',
-              border: `2px solid ${ink}`,
-              boxShadow: `4px 4px 0 ${accent}`,
-              fontFamily: 'Georgia, serif',
-              fontSize: '26px',
-              fontWeight: 600,
+              gap: '12px',
+              fontSize: '20px',
+              color: accent,
+              letterSpacing: '0.08em',
             }}
           >
-            AJ
+            / PORTFOLIO
           </div>
-          <div style={{ fontFamily: 'Georgia, serif', fontSize: '78px', lineHeight: 1.02, fontWeight: 600 }}>
-            Adityavardhan Jain
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              gap: '16px',
+              fontSize: '72px',
+              lineHeight: 1.04,
+              fontWeight: 700,
+              letterSpacing: '-0.03em',
+            }}
+          >
+            <span>hi,</span>
+            <span style={{ color: accent }}>aditya</span>
+            <span>here.</span>
           </div>
-          <div style={{ width: '72px', height: '5px', background: accent }} />
-          <div style={{ fontSize: '30px', lineHeight: 1.4, color: ink2, maxWidth: '640px' }}>
-            Data Analytics Apprentice at Google, working on automation and Generative AI.
+          <div style={{ fontSize: '28px', lineHeight: 1.4, color: ink2, maxWidth: '640px' }}>
+            Data Analytics Apprentice at Google working on automation, Generative AI, and applied ML.
           </div>
-          <div style={{ display: 'flex', gap: '14px', marginTop: '6px' }}>
+          <div style={{ display: 'flex', gap: '12px', marginTop: '6px' }}>
             {['NeuroTetris', 'WikiCrawl', 'LinkAdin'].map((name) => (
               <div
                 key={name}
@@ -69,7 +73,8 @@ export default async function OpenGraphImage() {
                   padding: '8px 16px',
                   background: surface,
                   border: `1px solid ${line}`,
-                  fontSize: '22px',
+                  borderRadius: '6px',
+                  fontSize: '20px',
                   fontWeight: 500,
                   color: ink,
                 }}
@@ -78,7 +83,7 @@ export default async function OpenGraphImage() {
               </div>
             ))}
           </div>
-          <div style={{ display: 'flex', fontSize: '22px', color: ink3, marginTop: '4px' }}>
+          <div style={{ display: 'flex', fontSize: '20px', color: ink3, marginTop: '4px' }}>
             adityavardhanjain.vercel.app · Hyderabad, India
           </div>
         </div>
@@ -87,17 +92,17 @@ export default async function OpenGraphImage() {
           style={{
             display: 'flex',
             padding: '10px',
-            background: paper,
-            border: `2px solid ${ink}`,
-            boxShadow: `10px 10px 0 ${accentDeep}`,
+            background: surface,
+            border: `2px solid ${accent}`,
+            borderRadius: '14px',
           }}
         >
           <img
             src={portraitSrc}
             alt=""
-            width={320}
-            height={384}
-            style={{ objectFit: 'cover', objectPosition: '50% 18%' }}
+            width={310}
+            height={372}
+            style={{ objectFit: 'cover', objectPosition: '50% 18%', borderRadius: '8px' }}
           />
         </div>
       </div>
