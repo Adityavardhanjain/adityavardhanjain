@@ -165,7 +165,9 @@ export default function Home() {
                   </div>
                   <div>
                     <dt>Result</dt>
-                    <dd>80% win/loss accuracy with real-time game control.</dd>
+                    <dd>
+                      <mark>80% win/loss accuracy</mark> with real-time game control.
+                    </dd>
                   </div>
                 </dl>
               </div>
@@ -244,11 +246,17 @@ export default function Home() {
               </figure>
 
               <div className="project-text-grid">
-                <p className="project-summary">
-                  A personal LinkedIn research and publishing agent pulling daily updates from 29
-                  sources (arXiv, DeepMind, OpenAI, NASA, HN, GitHub, RSS) into quote-verified
-                  dossiers, voice-matched drafts, and nine n8n workflows.
-                </p>
+                <div>
+                  <p className="project-summary">
+                    A personal LinkedIn research and publishing agent pulling daily updates from 29
+                    sources (arXiv, DeepMind, OpenAI, NASA, HN, GitHub, RSS) into quote-verified
+                    dossiers, voice-matched drafts, and nine <code>n8n</code> workflows.
+                  </p>
+                  <blockquote className="pull-quote">
+                    <p>&ldquo;Two excellent posts a week beat seven mediocre ones.&rdquo;</p>
+                    <footer>— from the LinkAdin README</footer>
+                  </blockquote>
+                </div>
                 <dl className="project-notes">
                   <div>
                     <dt>Hard decision</dt>
@@ -261,7 +269,7 @@ export default function Home() {
                   <div>
                     <dt>Result</dt>
                     <dd>
-                      Runs live across 29 research sources and nine n8n workflows, verifying quotes
+                      Runs live across <mark>29 research sources</mark> and nine workflows, verifying quotes
                       against retrieved source text and holding failing drafts automatically before
                       human review.
                     </dd>
@@ -311,7 +319,7 @@ export default function Home() {
                 <div className="ledger-meta">
                   <span>2025</span>
                   <span>ACET-25</span>
-                  <span className="ledger-note">Best Paper Award</span>
+                  <span className="ledger-badge">Best Paper Award</span>
                 </div>
                 <div className="ledger-content">
                   <h3 className="entry-title">
@@ -335,18 +343,20 @@ export default function Home() {
             </div>
 
             <ul className="ledger-list">
-              <li className="ledger-item ledger-item--current">
+              <li className="ledger-item">
                 <div className="ledger-meta">
                   <span>Mar 2026 – Present</span>
                   <span>Hyderabad</span>
+                  <span className="ledger-badge">Current role</span>
                 </div>
                 <div className="ledger-content">
                   <h3 className="entry-title">
                     Data Analytics Apprentice, Google (gTech Ads CX, Apps)
                   </h3>
                   <p className="entry-desc">
-                    Built a hybrid SQL validation library (SQLGlot AST auditing, metamorphic
-                    fuzzing, dynamic schemas) reaching a 0.95 determinism score and a proactive AI
+                    Built a hybrid SQL validation library (<code>SQLGlot</code> AST auditing,
+                    metamorphic fuzzing, dynamic schemas) reaching a{' '}
+                    <mark>0.95 determinism score</mark> and a proactive AI
                     co-pilot demo with 1,000+ submissions. Resolved 50+ ad-measurement escalations
                     (traffic, attribution, SKAdNetwork) and automated troubleshooting prompts.
                   </p>
@@ -391,8 +401,9 @@ export default function Home() {
                 <div className="ledger-content">
                   <h3 className="entry-title">Digital Analyst, Tatvic Analytics</h3>
                   <p className="entry-desc">
-                    Lifted conversion rates 4–5% through multi-channel GA4, BigQuery, and SQL
-                    analysis, cut manual reporting effort 60% with n8n and Google Agentspace, and
+                    Lifted conversion rates <mark>4–5%</mark> through multi-channel GA4, BigQuery, and
+                    SQL analysis, cut manual reporting effort <mark>60%</mark> with <code>n8n</code> and
+                    Google Agentspace, and
                     reduced data discrepancies 80–90% and pipeline latency 12%.
                   </p>
                 </div>
@@ -408,8 +419,9 @@ export default function Home() {
                     Computer Vision and Data Engineer, Codenscious Technologies
                   </h3>
                   <p className="entry-desc">
-                    Developed Legolas, a YOLOv11 pothole-detection system with geospatial tagging
-                    achieving 95% mAP across a 50K+ image pipeline with IoT dashboards, and
+                    Developed Legolas, a <code>YOLOv11</code> pothole-detection system with geospatial
+                    tagging achieving <mark>95% mAP</mark> across a 50K+ image pipeline with IoT
+                    dashboards, and
                     evaluated localization via SLAM and ROS2 simulations.
                   </p>
                   <figure className="inline-figure inline-figure--single">

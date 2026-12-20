@@ -1,218 +1,195 @@
 <div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=140&section=header" width="100%" alt="Header banner" />
-
-# Hey, I'm Adityavardhan Jain
-
-### AI & ML Engineer | Data Analyst | Community Leader
-
-AI, intelligent systems, computer vision, and space & defence technology.
-
-**Data Analytics Apprentice @ Google** · Ex Martech Analyst · Ex Computer Vision Engineer · Data Science Research Intern
-
-<p>
-  <img src="https://komarev.com/ghpvc/?username=Adityavardhanjain&color=blueviolet&style=flat&label=Profile+Views" alt="Profile views" />
-  <img src="https://img.shields.io/github/followers/Adityavardhanjain?label=Followers&style=social" alt="GitHub followers" />
-</p>
-
-<p>
   <a href="https://adityavardhanjain.vercel.app/">
-    <img src="https://img.shields.io/badge/Portfolio-Visit-58A6FF?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/banner-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/banner-light.svg" />
+      <img src="./profile/banner-dark.svg" width="100%" alt="Adityavardhan Jain — Data Analytics Apprentice at Google, Automation & Generative AI" />
+    </picture>
   </a>
-  <a href="https://github.com/Adityavardhanjain">
-    <img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
-  <a href="https://www.linkedin.com/in/adityavardhanjain/">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-</p>
 
+  <br /><br />
+
+  <p>
+    <a href="https://adityavardhanjain.vercel.app/">
+      <img src="https://img.shields.io/badge/Portfolio-adityavardhanjain.vercel.app-1d4e89?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio" />
+    </a>
+    <a href="https://adityavardhanjain.vercel.app/Adityavardhan_Jain.pdf">
+      <img src="https://img.shields.io/badge/Resume-PDF-181714?style=flat-square&logo=adobeacrobatreader&logoColor=white" alt="Resume PDF" />
+    </a>
+    <a href="https://www.linkedin.com/in/adityavardhanjain/">
+      <img src="https://img.shields.io/badge/LinkedIn-adityavardhanjain-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" />
+    </a>
+    <a href="https://doi.org/10.1145/3793449.3793517">
+      <img src="https://img.shields.io/badge/ACM_Paper-DOI-1d4e89?style=flat-square&logo=acm&logoColor=white" alt="ACM Publication DOI" />
+    </a>
+    <a href="mailto:jainadityavardhan@gmail.com">
+      <img src="https://img.shields.io/badge/Email-jainadityavardhan%40gmail.com-30363d?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
+    </a>
+  </p>
+
+  <p>
+    <img src="https://komarev.com/ghpvc/?username=Adityavardhanjain&color=1d4e89&style=flat-square&label=Profile+Views" alt="Profile views" />
+    <img src="https://img.shields.io/github/followers/Adityavardhanjain?label=Followers&style=social" alt="GitHub followers" />
+  </p>
 </div>
 
 ---
 
-## About Me
-
-I'm an AI & ML engineer and data analyst passionate about building intelligent systems that solve real-world problems.
-
-My interests lie at the intersection of data, artificial intelligence, computer vision, and robotics. I enjoy transforming complex problems into practical, scalable solutions — from analytical systems and machine learning models to interactive AI-powered applications.
-
-- Currently working as a **Data Analytics Apprentice at Google**
-- Experienced in data analytics, martech, and computer vision
-- Interested in agentic AI, generative AI, and intelligent automation
-- Exploring robotics, perception systems, and space technology
-- Always learning, experimenting, and building
-
-> My goal is to build systems that connect intelligence with impact.
-
-## What I'm Working On
-
-- **Data Analytics & Intelligent Systems** — Advanced analytics, business intelligence, and data-driven decision-making.
-- **Agentic & Generative AI** — Building AI-powered applications, intelligent agents, and automation workflows.
-- **Computer Vision & Robotics** — Developing perception models and vision-based solutions for real-world applications.
-- **Scalable ML Systems** — Exploring MLOps, cloud infrastructure, and production-ready AI applications.
-
-## Tech Stack
-
-### Languages
-
-<p>
-  <img src="https://skillicons.dev/icons?i=python,cpp,c,r,bash" alt="Programming languages" />
-</p>
-
-### Machine Learning & AI
-
-<p>
-  <img src="https://skillicons.dev/icons?i=pytorch,tensorflow,opencv,sklearn" alt="Machine learning technologies" />
-</p>
-
-### Backend & Databases
-
-<p>
-  <img src="https://skillicons.dev/icons?i=flask,mysql,sqlite,firebase" alt="Backend and database technologies" />
-</p>
-
-### Tools, Cloud & Infrastructure
-
-<p>
-  <img src="https://skillicons.dev/icons?i=gcp,docker,kubernetes,git,github,linux,anaconda,raspberrypi" alt="Tools and infrastructure" />
-</p>
-
-### Additional Technologies
-
-`SQL` · `HTML` · `CSS` · `Regex` · `MLOps` · `Computer Vision` · `NLP` · `Generative AI`
-
----
-
-## Featured Projects
+### Now & Track Record
 
 <table>
   <tr>
-    <td width="50%">
-      <h3><a href="https://github.com/Adityavardhanjain/WikiCrawl">WikiCrawl</a></h3>
-      <p>An interactive graph explorer that visualizes the connections between Wikipedia articles. Search for a topic, watch the crawl unfold, and explore the resulting knowledge graph.</p>
-      <p>
-        <a href="https://wiki-crawl.vercel.app/">
-          <img src="https://img.shields.io/badge/Live-Demo-2EA44F?style=flat-square" alt="Live demo" />
-        </a>
-        <a href="https://github.com/Adityavardhanjain/WikiCrawl">
-          <img src="https://img.shields.io/badge/Source-Code-181717?style=flat-square&logo=github" alt="Source code" />
-        </a>
-      </p>
-      <sub>Interactive Visualization · Web Development · Graph Exploration</sub>
+    <td width="50%" valign="top">
+      <h4>Currently @ Google (gTech Ads CX, Apps)</h4>
+      <p>Working as an <strong>Engineering Analyst</strong> in Hyderabad on automation and Generative AI systems:</p>
+      <ul>
+        <li>Built a hybrid SQL validation library (<code>SQLGlot</code> AST auditing, metamorphic fuzzing, dynamic schemas) reaching a <strong>0.95 determinism score</strong> in agentic SQL generation.</li>
+        <li>Built an internal productivity web app and a proactive AI co-pilot demo that drew <strong>1,000+ submissions</strong>.</li>
+        <li>Resolved <strong>50+</strong> ad-measurement escalations (traffic, attribution, SKAdNetwork) and earned <strong>3 peer bonuses</strong>.</li>
+      </ul>
     </td>
-    <td width="50%">
-      <h3><a href="https://github.com/Adityavardhanjain/LinkAdin">LinkAdin</a></h3>
-      <p>A personal LinkedIn intelligence and editorial agent that ingests 29 primary research sources, builds quote-verified dossiers, drafts in your voice with deterministic + LLM fact-checking, and orchestrates human-approved publishing via n8n.</p>
-      <p>
-        <a href="https://link-adin.vercel.app/">
-          <img src="https://img.shields.io/badge/Live-App-2EA44F?style=flat-square" alt="Live app" />
-        </a>
-        <a href="https://github.com/Adityavardhanjain/LinkAdin">
-          <img src="https://img.shields.io/badge/Source-Code-181717?style=flat-square&logo=github" alt="Source code" />
-        </a>
-      </p>
-      <sub>Next.js · TypeScript · Agentic AI · n8n · Supabase · LLMs</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <h3>Contagious Tech</h3>
-      <p>A computer vision project focused on human target detection and acquisition using deep learning techniques.</p>
-      <sub>YOLO · Python · Computer Vision · Scikit-learn</sub>
-    </td>
-    <td width="50%">
-      <h3>Brain-Computer Interface Research</h3>
-      <p>Exploring EEG signal processing and brain-computer interfaces for interactive applications, including game-play analysis and prediction.</p>
-      <sub>Python · OpenBCI · BrainFlow · Signal Processing</sub>
+    <td width="50%" valign="top">
+      <h4>Previously &amp; Research</h4>
+      <ul>
+        <li><strong>Tatvic Analytics</strong> — Lifted conversion rates <strong>4–5%</strong> (GA4, BigQuery, SQL), cut manual reporting <strong>60%</strong> via <code>n8n</code> &amp; Agentspace, and reduced data discrepancies <strong>80–90%</strong>.</li>
+        <li><strong>Codenscious Technologies</strong> — Built <strong>Legolas</strong>, a <code>YOLOv11</code> road-damage detection pipeline achieving <strong>95% mAP</strong> across <strong>50K+ images</strong> with GPS &amp; IoT dashboards.</li>
+        <li><strong>CARE, IIST</strong> — EEG signal processing &amp; deep learning for cognitive inference (<strong>Best Paper Award, ACET-25</strong>).</li>
+      </ul>
     </td>
   </tr>
 </table>
 
-<p align="center">
-  <i>Explore my pinned repositories for more projects, source code, and experiments.</i>
-</p>
+---
+
+### Featured Projects
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>NeuroTetris · BCI-Controlled Game</h4>
+      <p>Real-time brain-computer interface filtering live OpenBCI EEG streams, extracting features, and running an ML pipeline to control Tetris and predict gameplay outcomes — reaching <strong>80% win/loss accuracy</strong>.</p>
+      <p>
+        <a href="https://youtu.be/4zTdjzhOBEI">
+          <img src="https://img.shields.io/badge/Demo-YouTube_Recording-181714?style=flat-square&logo=youtube&logoColor=white" alt="NeuroTetris Demo" />
+        </a>
+      </p>
+      <sub><code>Python</code> · <code>OpenBCI</code> · <code>BrainFlow</code> · <code>EEG Signal Processing</code> · <code>Machine Learning</code></sub>
+    </td>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Adityavardhanjain/WikiCrawl">WikiCrawl</a> · Knowledge Graph &amp; Crawler</h4>
+      <p>Web crawler and interactive graph explorer that maps multi-hop Wikipedia links with built-in caching and scalable rendering so you can follow how ideas connect in real time.</p>
+      <p>
+        <a href="https://wiki-crawl.vercel.app/">
+          <img src="https://img.shields.io/badge/Live-Demo-1d4e89?style=flat-square&logo=vercel&logoColor=white" alt="WikiCrawl Live Demo" />
+        </a>
+        <a href="https://github.com/Adityavardhanjain/WikiCrawl">
+          <img src="https://img.shields.io/badge/Source-Code-181714?style=flat-square&logo=github&logoColor=white" alt="WikiCrawl Source Code" />
+        </a>
+      </p>
+      <sub><code>Next.js</code> · <code>TypeScript</code> · <code>Web Crawling</code> · <code>Graph Traversal</code> · <code>Caching</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Adityavardhanjain/LinkAdin">LinkAdin</a> · Agentic Editorial Desk</h4>
+      <p>Personal LinkedIn research and publishing agent ingesting <strong>29 primary sources</strong> (arXiv, DeepMind, OpenAI, NASA, HN, RSS) into quote-verified dossiers, deterministic + LLM fact-checks, and <strong>9 n8n workflows</strong> with hash-bound human approval.</p>
+      <p>
+        <a href="https://link-adin.vercel.app/">
+          <img src="https://img.shields.io/badge/Live-App-1d4e89?style=flat-square&logo=vercel&logoColor=white" alt="LinkAdin Live App" />
+        </a>
+        <a href="https://github.com/Adityavardhanjain/LinkAdin">
+          <img src="https://img.shields.io/badge/Source-Code-181714?style=flat-square&logo=github&logoColor=white" alt="LinkAdin Source Code" />
+        </a>
+      </p>
+      <sub><code>Next.js</code> · <code>TypeScript</code> · <code>Agentic AI</code> · <code>n8n</code> · <code>Supabase</code> · <code>Zod</code> · <code>LLMs</code></sub>
+    </td>
+    <td width="50%" valign="top">
+      <h4>Legolas · Edge Road Perception</h4>
+      <p>Computer-vision system developed at Codenscious Technologies for pothole detection across <strong>50K+ images</strong>, pairing <code>YOLOv11</code> (<strong>95% mAP</strong>) with edge cameras, geospatial GPS tagging, IoT telemetry, and analytics dashboards.</p>
+      <p>
+        <a href="https://adityavardhanjain.vercel.app/#experience">
+          <img src="https://img.shields.io/badge/Case_Note-Portfolio-30363d?style=flat-square" alt="Legolas Portfolio Note" />
+        </a>
+      </p>
+      <sub><code>YOLOv11</code> · <code>OpenCV</code> · <code>Raspberry Pi</code> · <code>ROS2</code> · <code>SLAM</code> · <code>GPS / IoT</code></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Achievements & Leadership
+### Publications
 
-### Certifications
-
-- Google Data Analytics Professional Certificate
-- Google Advanced Data Analytics Professional Certificate
-- Google Prompt Engineering and AI-related certifications
-- Python for Data Science — Harvard University (edX)
-- Data Science: Inference and Modeling — Harvard University (edX)
-- Cisco CCNA coursework and certifications:
-  - Introduction to Networks
-  - Switching, Routing, and Wireless Essentials
-  - Enterprise Networking, Security, and Automation
-
-### Awards & Recognition
-
-- **Winner — Smart India Hackathon 2023**, Software Edition
-- **Best Paper Award** — Neural Signatures in EEG Analysis
-- **Spot Award** — Exceptional Performance as Consultant & Data Analyst at Tatvic
-
-### Leadership
-
-- **Lead — Google Developer Student Clubs (GDSC)**, IIST Indore
-- **Lead — CodeChef Chapter**
-- Organized and promoted technical events, workshops, and community initiatives
+- **A Method for Doctor's Handwritten Text Recognition by Utilizing Deep Learning and Ambiguity Handling** — *ACM Digital Library, Jun 2026* · [`DOI: 10.1145/3793449.3793517`](https://doi.org/10.1145/3793449.3793517)
+- **Neural Signatures of Eye Blinking: EEG Analysis for Inferencing Complex Cognitive Processes** — *ACET-25, 2025* · **Best Paper Award**
 
 ---
 
-## GitHub Stats
+### Technical Toolkit
+
+| Domain | Core Stack |
+| :--- | :--- |
+| **Languages** | `Python` · `SQL (BigQuery, SQLite)` · `TypeScript` · `Next.js` · `C++` · `R` · `Bash` |
+| **ML & GenAI** | `PyTorch` · `TensorFlow` · `Scikit-learn` · `OpenCV` · `YOLOv11` · `LLMs` · `Agentic AI` · `RAG` · `LLM Evaluation` |
+| **Data & Analytics** | `Pandas` · `PySpark` · `Hadoop` · `ETL` · `GA4` · `BigQuery` · `Looker Studio` · `Tableau` · `Attribution & Funnel Modeling` |
+| **Engineering & Cloud** | `FastAPI` · `Flask` · `SQLGlot` · `AST Auditing` · `Docker` · `GCP` · `Azure Databricks` · `n8n` · `CI/CD` · `MLOps` |
+| **Specialized** | `EEG Signal Processing` · `Brain-Computer Interfaces` · `ROS2` · `SLAM` · `SKAdNetwork Measurement` |
 
 <div align="center">
-
-<a href="https://github.com/Adityavardhanjain">
-  <img height="180" src="https://github-readme-stats.vercel.app/api?username=Adityavardhanjain&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" alt="GitHub statistics" />
-</a>
-<a href="https://github.com/Adityavardhanjain">
-  <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Adityavardhanjain&layout=compact&theme=tokyonight&hide_border=true" alt="Most used languages" />
-</a>
-
-<br />
-
-<img width="70%" src="https://streak-stats.demolab.com/?user=Adityavardhanjain&theme=tokyonight&hide_border=true" alt="GitHub contribution streak" />
-
-<br />
-
-<img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=Adityavardhanjain&theme=tokyo-night&hide_border=true&area=true" alt="GitHub contribution activity graph" />
-
+  <img src="https://skillicons.dev/icons?i=py,ts,nextjs,cpp,pytorch,tensorflow,opencv,fastapi,flask,docker,gcp,supabase,git,linux&perline=14" alt="Core technologies" />
 </div>
 
 ---
 
-## Let's Connect
+### Awards, Leadership & Certifications
 
-I'm always interested in discussing AI, machine learning, data science, research, and opportunities to build impactful technology.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>Recognition &amp; Leadership</h4>
+      <ul>
+        <li><strong>Winner — Smart India Hackathon 2023 (Software)</strong>: Ministry of Defence human target detection problem</li>
+        <li><strong>Best Paper Award — ACET-25</strong>: EEG analysis of voluntary eye blinking</li>
+        <li><strong>3× Peer Bonuses</strong> at Google · <strong>Spot Award</strong> at Tatvic Analytics</li>
+        <li><strong>Google Developer Student Clubs Lead</strong> (2023–24) · <strong>CodeChef IIST Chapter Lead</strong> (2024–25)</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h4>Certifications &amp; Education</h4>
+      <ul>
+        <li><strong>B.Tech., AI &amp; Machine Learning</strong> (CGPA 8.03/10) — IIST, Indore (May 2025)</li>
+        <li><strong>Anthropic</strong> — Claude Certified Architect – Foundations (CCAR-F)</li>
+        <li><strong>Google</strong> — Advanced Data Analytics Professional</li>
+        <li><strong>Harvard / edX</strong> — Python for Data Science · Inference &amp; Modeling</li>
+        <li><strong>Cisco</strong> — CCNA Networking &amp; Security</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
-<p>
-  <a href="mailto:jainadityavardhan@gmail.com">
-    <img src="https://img.shields.io/badge/Email-Contact%20Me-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-  <a href="https://www.linkedin.com/in/adityavardhanjain/">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+---
+
+### GitHub Activity
+
+<div align="center">
+  <a href="https://github.com/Adityavardhanjain">
+    <img height="175" src="./profile/stats.svg" alt="Adityavardhan Jain GitHub statistics" />
   </a>
   <a href="https://github.com/Adityavardhanjain">
-    <img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+    <img height="175" src="./profile/top-langs.svg" alt="Adityavardhan Jain top languages" />
   </a>
-  <a href="https://adityavardhanjain.vercel.app/Adityavardhan_Jain.pdf">
-    <img src="https://img.shields.io/badge/Resume-View-6C63FF?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Resume" />
-  </a>
-</p>
+
+  <br /><br />
+
+  <img width="68%" src="https://streak-stats.demolab.com/?user=Adityavardhanjain&theme=tokyonight&hide_border=true" alt="GitHub contribution streak" />
+
+  <br /><br />
+
+  <img width="94%" src="https://github-readme-activity-graph.vercel.app/graph?username=Adityavardhanjain&theme=tokyo-night&hide_border=true&area=true" alt="GitHub contribution activity graph" />
+</div>
 
 ---
 
 <div align="center">
-
-### Thanks for stopping by!
-
-*Building systems that connect intelligence with impact.*
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer" width="100%" alt="Footer banner" />
-
+  <sub><strong>Adityavardhan Jain</strong> · Hyderabad, India · <a href="https://adityavardhanjain.vercel.app/">Portfolio</a> · <a href="https://adityavardhanjain.vercel.app/Adityavardhan_Jain.pdf">Resume</a> · <a href="https://www.linkedin.com/in/adityavardhanjain/">LinkedIn</a> · <a href="mailto:jainadityavardhan@gmail.com">Email</a></sub>
 </div>

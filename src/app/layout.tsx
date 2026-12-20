@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Source_Serif_4, Instrument_Sans } from 'next/font/google';
 import './globals.css';
 
@@ -16,37 +16,53 @@ const instrumentSans = Instrument_Sans({
   display: 'swap',
 });
 
+const title = 'Adityavardhan Jain — AI/ML & Data Analytics';
+const description =
+  'Data Analytics Apprentice at Google working on automation and Generative AI. Projects in brain-computer interfaces, knowledge graphs and agentic AI; ACM-published author and Smart India Hackathon winner.';
+
+export const viewport: Viewport = {
+  themeColor: '#faf7f0',
+  colorScheme: 'light',
+  width: 'device-width',
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://adityavardhanjain.vercel.app'),
-  title: 'Adityavardhan Jain — AI/ML & Data Analytics',
-  description:
-    'Data Analytics Apprentice at Google working on automation and Generative AI projects, with experience in digital analytics, computer vision, and EEG research.',
+  title,
+  description,
+  applicationName: 'Adityavardhan Jain',
+  keywords: [
+    'Adityavardhan Jain',
+    'AI/ML engineer',
+    'Data Analytics',
+    'Google',
+    'Generative AI',
+    'Brain-computer interface',
+    'Computer vision',
+    'Portfolio',
+  ],
   alternates: { canonical: '/' },
-  authors: [{ name: 'Adityavardhan Jain' }],
+  authors: [{ name: 'Adityavardhan Jain', url: 'https://adityavardhanjain.vercel.app' }],
   creator: 'Adityavardhan Jain',
+  icons: {
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
+    apple: [{ url: '/images/portrait.jpg' }],
+  },
   openGraph: {
-    type: 'website',
+    type: 'profile',
     locale: 'en_US',
     url: '/',
     siteName: 'Adityavardhan Jain',
-    title: 'Adityavardhan Jain — AI/ML & Data Analytics',
-    description:
-      'Data Analytics Apprentice at Google working on automation and Generative AI projects, with experience in digital analytics, computer vision, and EEG research.',
-    images: [
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: 'Adityavardhan Jain — AI/ML & Data Analytics',
-      },
-    ],
+    title,
+    description,
+    firstName: 'Adityavardhan',
+    lastName: 'Jain',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Adityavardhan Jain — AI/ML & Data Analytics',
-    description:
-      'Data Analytics Apprentice at Google working on automation and Generative AI projects.',
-    images: ['/opengraph-image'],
+    title,
+    description,
   },
   robots: {
     index: true,
@@ -61,9 +77,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${sourceSerif.variable} ${instrumentSans.variable}`}>
-      <head>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-      </head>
+      <head />
       <body>
         {children}
         <script
