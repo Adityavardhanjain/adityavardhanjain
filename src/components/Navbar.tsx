@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 
 const NAV_LINKS = [
   { href: '#intro', label: 'Home' },
@@ -11,8 +11,40 @@ const NAV_LINKS = [
   { href: '#moments', label: 'Moments' },
 ];
 
+const THEME_KEY = 'adi_theme';
+const THEME_EVENT = 'adi-theme-change';
+
+function subscribeTheme(callback: () => void) {
+  window.addEventListener(THEME_EVENT, callback);
+  window.addEventListener('storage', callback);
+  return () => {
+    window.removeEventListener(THEME_EVENT, callback);
+    window.removeEventListener('storage', callback);
+  };
+}
+
+function getThemeSnapshot(): 'light' | 'dark' {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+
+function getServerThemeSnapshot(): 'light' | 'dark' {
+  return 'light';
+}
+
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
+
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try {
+      window.localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // Ignore storage errors
+    }
+    window.dispatchEvent(new Event(THEME_EVENT));
+  };
 
   return (
     <header className="site-nav">
@@ -48,6 +80,24 @@ export default function Navbar() {
                 <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17V10.67H6.24V17H8.34M7.29 9.8A1.22 1.22 0 1 0 7.29 7.36A1.22 1.22 0 0 0 7.29 9.8M17.76 17V13.53C17.76 11.67 16.77 10.51 15.16 10.51C14.1 10.51 13.52 11.1 13.25 11.55V10.67H11.16C11.19 11.27 11.16 17 11.16 17H13.25V13.47C13.25 13.27 13.27 13.08 13.33 12.94C13.48 12.56 13.84 12.18 14.44 12.18C15.22 12.18 15.67 12.78 15.67 13.65V17H17.76Z" />
               </svg>
             </a>
+            <button
+              type="button"
+              className="site-nav__theme"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {theme === 'dark' ? (
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              )}
+            </button>
             <a
               className="site-nav__resume"
               href="/Adityavardhan_Jain.pdf"

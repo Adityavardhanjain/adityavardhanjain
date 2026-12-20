@@ -386,11 +386,21 @@ export default function NeuralCanvas() {
 
       ctx.clearRect(0, 0, size, size);
 
-      // Soft radial core glow (single warm-slate subtle aura)
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      const accentRgb = isDark ? '245, 176, 65' : '184, 107, 0';
+      const goldRgb = isDark ? '253, 224, 71' : '217, 119, 6';
+      const goldCoreRgb = isDark ? '254, 240, 138' : '234, 150, 12';
+      const slateRgb = isDark ? '148, 163, 184' : '71, 85, 105';
+      const nodeRgb = isDark ? '203, 213, 225' : '30, 41, 59';
+
+      // Soft radial core glow (adaptive for light & dark surfaces)
       const bgGrad = ctx.createRadialGradient(center, center, 16, center, center, 188);
-      bgGrad.addColorStop(0, s.mode === 'playing' ? 'rgba(245, 176, 65, 0.08)' : 'rgba(245, 176, 65, 0.055)');
-      bgGrad.addColorStop(0.6, 'rgba(19, 28, 46, 0.14)');
-      bgGrad.addColorStop(1, 'rgba(11, 15, 23, 0)');
+      bgGrad.addColorStop(
+        0,
+        s.mode === 'playing' ? `rgba(${accentRgb}, ${isDark ? 0.09 : 0.11})` : `rgba(${accentRgb}, ${isDark ? 0.055 : 0.075})`,
+      );
+      bgGrad.addColorStop(0.6, isDark ? 'rgba(19, 28, 46, 0.14)' : 'rgba(22, 26, 34, 0.035)');
+      bgGrad.addColorStop(1, isDark ? 'rgba(11, 15, 23, 0)' : 'rgba(247, 245, 240, 0)');
       ctx.fillStyle = bgGrad;
       ctx.beginPath();
       ctx.arc(center, center, 188, 0, Math.PI * 2);
@@ -401,7 +411,7 @@ export default function NeuralCanvas() {
       ctx.translate(center + parallaxX * 0.2, center + parallaxY * 0.2);
 
       // Outer faint ring
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+      ctx.strokeStyle = `rgba(${slateRgb}, ${isDark ? 0.14 : 0.2})`;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(0, 0, 182, 0, Math.PI * 2);
@@ -411,7 +421,10 @@ export default function NeuralCanvas() {
       ctx.save();
       ctx.rotate(prefersReduced ? 0 : tick * 0.16);
       ctx.setLineDash([4, 9]);
-      ctx.strokeStyle = s.mode === 'playing' ? 'rgba(245, 176, 65, 0.26)' : 'rgba(148, 163, 184, 0.18)';
+      ctx.strokeStyle =
+        s.mode === 'playing'
+          ? `rgba(${accentRgb}, ${isDark ? 0.28 : 0.36})`
+          : `rgba(${slateRgb}, ${isDark ? 0.2 : 0.28})`;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(0, 0, 132, 0, Math.PI * 2);
@@ -422,7 +435,7 @@ export default function NeuralCanvas() {
       // Inner counter-rotating ring
       ctx.save();
       ctx.rotate(prefersReduced ? 0 : -tick * 0.24);
-      ctx.strokeStyle = 'rgba(245, 176, 65, 0.15)';
+      ctx.strokeStyle = `rgba(${accentRgb}, ${isDark ? 0.18 : 0.26})`;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(0, 0, 74, 0.2, Math.PI * 1.45);
@@ -453,8 +466,8 @@ export default function NeuralCanvas() {
         ctx.stroke();
       };
 
-      drawWave(14, 0.065, 2.2, 'rgba(245, 176, 65, 0.34)', 1.5);
-      drawWave(9, 0.095, -1.6, 'rgba(148, 163, 184, 0.18)', 1);
+      drawWave(14, 0.065, 2.2, `rgba(${accentRgb}, ${isDark ? 0.36 : 0.52})`, 1.5);
+      drawWave(9, 0.095, -1.6, `rgba(${slateRgb}, ${isDark ? 0.2 : 0.26})`, 1);
 
       // Update floaty nodes with organic buoyancy + soft spring containment
       for (let i = 0; i < nodes.length; i++) {
@@ -516,11 +529,11 @@ export default function NeuralCanvas() {
           const d = Math.hypot(ax - bx, ay - by);
           if (d < 88) {
             const boost = Math.max(a.glow, b.glow) * 0.35;
-            const alpha = Math.min(0.75, (1 - d / 88) * 0.3 + boost);
+            const alpha = Math.min(0.75, (1 - d / 88) * (isDark ? 0.3 : 0.36) + boost);
             const isHot = a.layer === 2 || b.layer === 2 || boost > 0.12;
             ctx.strokeStyle = isHot
-              ? `rgba(245, 176, 65, ${alpha.toFixed(3)})`
-              : `rgba(148, 163, 184, ${(alpha * 0.7).toFixed(3)})`;
+              ? `rgba(${accentRgb}, ${alpha.toFixed(3)})`
+              : `rgba(${slateRgb}, ${(alpha * 0.7).toFixed(3)})`;
             ctx.lineWidth = isHot ? 1.15 : 0.8;
             ctx.beginPath();
             ctx.moveTo(ax, ay);
@@ -533,8 +546,8 @@ export default function NeuralCanvas() {
         if (pointer.active && s.mode === 'ambient') {
           const dp = Math.hypot(ax - pointer.x, ay - pointer.y);
           if (dp < 92) {
-            const alpha = (1 - dp / 92) * 0.42;
-            ctx.strokeStyle = `rgba(245, 176, 65, ${alpha.toFixed(3)})`;
+            const alpha = (1 - dp / 92) * (isDark ? 0.42 : 0.52);
+            ctx.strokeStyle = `rgba(${accentRgb}, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(ax, ay);
@@ -554,18 +567,18 @@ export default function NeuralCanvas() {
         if (n.layer === 2 || n.glow > 0.25) {
           ctx.beginPath();
           ctx.arc(nx, ny, radius + 3.5, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(245, 176, 65, ${(0.12 + n.glow * 0.25).toFixed(3)})`;
+          ctx.fillStyle = `rgba(${accentRgb}, ${(0.12 + n.glow * 0.25).toFixed(3)})`;
           ctx.fill();
         }
 
         ctx.beginPath();
         ctx.arc(nx, ny, radius, 0, Math.PI * 2);
         if (n.layer === 2 || n.glow > 0.3) {
-          ctx.fillStyle = `rgba(245, 176, 65, ${Math.min(1, pulse + n.glow * 0.4).toFixed(3)})`;
+          ctx.fillStyle = `rgba(${accentRgb}, ${Math.min(1, pulse + n.glow * 0.4).toFixed(3)})`;
         } else if (n.layer === 1) {
-          ctx.fillStyle = `rgba(203, 213, 225, ${(pulse * 0.72).toFixed(3)})`;
+          ctx.fillStyle = `rgba(${nodeRgb}, ${(pulse * (isDark ? 0.72 : 0.68)).toFixed(3)})`;
         } else {
-          ctx.fillStyle = `rgba(148, 163, 184, ${(pulse * 0.38).toFixed(3)})`;
+          ctx.fillStyle = `rgba(${slateRgb}, ${(pulse * (isDark ? 0.38 : 0.42)).toFixed(3)})`;
         }
         ctx.fill();
       }
@@ -581,8 +594,8 @@ export default function NeuralCanvas() {
           ctx.beginPath();
           ctx.arc(t.x, t.y, ringR, 0, Math.PI * 2);
           ctx.strokeStyle = t.gold
-            ? `rgba(253, 224, 71, ${(0.9 * fade).toFixed(3)})`
-            : `rgba(245, 176, 65, ${(0.85 * fade).toFixed(3)})`;
+            ? `rgba(${goldRgb}, ${(0.92 * fade).toFixed(3)})`
+            : `rgba(${accentRgb}, ${(0.88 * fade).toFixed(3)})`;
           ctx.lineWidth = t.gold ? 2.2 : 1.8;
           ctx.stroke();
 
@@ -590,16 +603,16 @@ export default function NeuralCanvas() {
           ctx.beginPath();
           ctx.arc(t.x, t.y, 13, 0, Math.PI * 2);
           ctx.fillStyle = t.gold
-            ? `rgba(253, 224, 71, ${(0.24 * fade).toFixed(3)})`
-            : `rgba(245, 176, 65, ${(0.2 * fade).toFixed(3)})`;
+            ? `rgba(${goldRgb}, ${(0.24 * fade).toFixed(3)})`
+            : `rgba(${accentRgb}, ${(0.2 * fade).toFixed(3)})`;
           ctx.fill();
 
           // Core target dot
           ctx.beginPath();
           ctx.arc(t.x, t.y, t.gold ? 6.5 : 5.5, 0, Math.PI * 2);
           ctx.fillStyle = t.gold
-            ? `rgba(254, 240, 138, ${fade.toFixed(3)})`
-            : `rgba(245, 176, 65, ${fade.toFixed(3)})`;
+            ? `rgba(${goldCoreRgb}, ${fade.toFixed(3)})`
+            : `rgba(${accentRgb}, ${fade.toFixed(3)})`;
           ctx.fill();
         }
       }
@@ -615,7 +628,8 @@ export default function NeuralCanvas() {
         }
         ctx.beginPath();
         ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(${r.color}, ${r.alpha.toFixed(3)})`;
+        const rippleColor = r.color === '148, 163, 184' ? slateRgb : accentRgb;
+        ctx.strokeStyle = `rgba(${rippleColor}, ${r.alpha.toFixed(3)})`;
         ctx.lineWidth = 1.4;
         ctx.stroke();
       }
@@ -635,8 +649,8 @@ export default function NeuralCanvas() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
         ctx.fillStyle = p.gold
-          ? `rgba(254, 240, 138, ${p.life.toFixed(3)})`
-          : `rgba(245, 176, 65, ${p.life.toFixed(3)})`;
+          ? `rgba(${goldCoreRgb}, ${p.life.toFixed(3)})`
+          : `rgba(${accentRgb}, ${p.life.toFixed(3)})`;
         ctx.fill();
       }
 
@@ -652,8 +666,8 @@ export default function NeuralCanvas() {
         ctx.font = '600 13px ui-monospace, SFMono-Regular, monospace';
         ctx.textAlign = 'center';
         ctx.fillStyle = ft.gold
-          ? `rgba(254, 240, 138, ${ft.life.toFixed(3)})`
-          : `rgba(245, 176, 65, ${ft.life.toFixed(3)})`;
+          ? `rgba(${goldRgb}, ${ft.life.toFixed(3)})`
+          : `rgba(${accentRgb}, ${ft.life.toFixed(3)})`;
         ctx.fillText(ft.text, ft.x, ft.y);
       }
 
@@ -661,7 +675,10 @@ export default function NeuralCanvas() {
       if (pointer.active && s.mode !== 'gameover') {
         ctx.beginPath();
         ctx.arc(pointer.x, pointer.y, s.mode === 'playing' ? 10 : 7, 0, Math.PI * 2);
-        ctx.strokeStyle = s.mode === 'playing' ? 'rgba(245, 176, 65, 0.55)' : 'rgba(245, 176, 65, 0.3)';
+        ctx.strokeStyle =
+          s.mode === 'playing'
+            ? `rgba(${accentRgb}, ${isDark ? 0.55 : 0.65})`
+            : `rgba(${accentRgb}, ${isDark ? 0.3 : 0.42})`;
         ctx.lineWidth = 1.2;
         ctx.stroke();
       }

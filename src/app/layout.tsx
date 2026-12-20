@@ -21,8 +21,11 @@ const description =
   'Data Analytics Apprentice at Google working on automation and Generative AI. Building brain-computer interfaces, knowledge graphs, and agentic AI systems.';
 
 export const viewport: Viewport = {
-  themeColor: '#0b0f17',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f7f5f0' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0f17' },
+  ],
+  colorScheme: 'light dark',
   width: 'device-width',
   initialScale: 1,
 };
@@ -76,8 +79,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${instrumentSans.variable} ${jetbrainsMono.variable}`}>
-      <head />
+    <html
+      lang="en"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${instrumentSans.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('adi_theme');if(t==='dark'){document.documentElement.dataset.theme='dark';}}catch(e){}`,
+          }}
+        />
+      </head>
       <body>
         {children}
         <script
