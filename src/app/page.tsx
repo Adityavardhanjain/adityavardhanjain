@@ -96,7 +96,7 @@ export default function Home() {
 
           <div className="hero__content">
             <h1 className="hero__title">
-              hi, <span className="accent">aditya</span> here.
+              Hi, <span className="accent">adi</span> here
               <span className="hero__cursor" aria-hidden="true">
                 |
               </span>

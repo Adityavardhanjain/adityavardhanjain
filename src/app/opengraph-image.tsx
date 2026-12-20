@@ -57,9 +57,9 @@ export default async function OpenGraphImage() {
               letterSpacing: '-0.03em',
             }}
           >
-            <span>hi,</span>
-            <span style={{ color: accent }}>aditya</span>
-            <span>here.</span>
+            <span>Hi,</span>
+            <span style={{ color: accent }}>adi</span>
+            <span>here</span>
           </div>
           <div style={{ fontSize: '28px', lineHeight: 1.4, color: ink2, maxWidth: '640px' }}>
             Data Analytics Apprentice at Google working on automation, Generative AI, and applied ML.
