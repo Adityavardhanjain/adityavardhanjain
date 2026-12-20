@@ -1,51 +1,44 @@
-<svg width="580" height="224" viewBox="0 0 580 224" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WikiCrawl — KNOWLEDGE GRAPH">
-  <defs>
-    <pattern id="grid-wikicrawl-light" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.9" fill="#1d4e89" fill-opacity="0.13"/>
-    </pattern>
-  </defs>
-
-  <rect width="580" height="224" rx="8" fill="#faf7f0"/>
-  <rect width="580" height="224" rx="8" fill="url(#grid-wikicrawl-light)"/>
-  <rect x="0.75" y="0.75" width="578.5" height="222.5" rx="7.25" stroke="#c8c3b6" stroke-width="1.5"/>
-  <rect x="0" y="0" width="580" height="3" fill="#1d4e89"/>
+<svg width="580" height="224" viewBox="0 0 580 224" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WikiCrawl — 02 · KNOWLEDGE GRAPH">
+  <rect width="580" height="224" rx="10" fill="#ffffff"/>
+  <rect x="0.75" y="0.75" width="578.5" height="222.5" rx="9.25" stroke="#cbc4b6" stroke-width="1.4"/>
+  <rect x="0" y="0" width="580" height="3.5" rx="1.5" fill="#b86b00"/>
 
   <!-- Artwork plate on right -->
-  <rect x="386" y="24" width="168" height="134" rx="6" fill="#f2eee4" stroke="#c8c3b6" stroke-width="1"/>
+  <rect x="386" y="24" width="168" height="134" rx="7" fill="#efece4" stroke="#e0dbd0" stroke-width="1"/>
   <g>
-    <line x1="422" y1="62" x2="470" y2="92" stroke="#c8c3b6" stroke-width="1.3"/>
-    <line x1="470" y1="92" x2="522" y2="58" stroke="#1d4e89" stroke-width="1.5"/>
-    <line x1="470" y1="92" x2="514" y2="124" stroke="#1d4e89" stroke-width="1.4" stroke-dasharray="4 3"/>
-    <line x1="422" y1="62" x2="426" y2="122" stroke="#c8c3b6" stroke-width="1.2"/>
-    <line x1="426" y1="122" x2="514" y2="124" stroke="#c8c3b6" stroke-width="1.2"/>
-    <circle cx="422" cy="62" r="4.5" fill="#faf7f0" stroke="#656056" stroke-width="1.5"/>
-    <circle cx="470" cy="92" r="6.5" fill="#1d4e89"/>
-    <circle cx="470" cy="92" r="11.5" stroke="#1d4e89" stroke-opacity="0.3" stroke-width="1.2"/>
-    <circle cx="522" cy="58" r="5" fill="#faf7f0" stroke="#1d4e89" stroke-width="1.6"/>
-    <circle cx="426" cy="122" r="4" fill="#faf7f0" stroke="#656056" stroke-width="1.5"/>
-    <circle cx="514" cy="124" r="5" fill="#faf7f0" stroke="#1d4e89" stroke-width="1.6"/>
-    <text x="400" y="44" fill="#656056" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">GRAPH CRAWLER</text>
-    <text x="400" y="146" fill="#434039" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">LIVE · VERCEL</text>
+    <line x1="422" y1="62" x2="470" y2="92" stroke="#cbc4b6" stroke-width="1.3"/>
+    <line x1="470" y1="92" x2="522" y2="58" stroke="#b86b00" stroke-width="1.5"/>
+    <line x1="470" y1="92" x2="514" y2="124" stroke="#b86b00" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="422" y1="62" x2="426" y2="122" stroke="#cbc4b6" stroke-width="1.2"/>
+    <line x1="426" y1="122" x2="514" y2="124" stroke="#cbc4b6" stroke-width="1.2"/>
+    <circle cx="422" cy="62" r="4.5" fill="#ffffff" stroke="#646e80" stroke-width="1.5"/>
+    <circle cx="470" cy="92" r="6.5" fill="#b86b00"/>
+    <circle cx="470" cy="92" r="11.5" stroke="#b86b00" stroke-opacity="0.32" stroke-width="1.2"/>
+    <circle cx="522" cy="58" r="5" fill="#ffffff" stroke="#b86b00" stroke-width="1.6"/>
+    <circle cx="426" cy="122" r="4" fill="#ffffff" stroke="#646e80" stroke-width="1.5"/>
+    <circle cx="514" cy="124" r="5" fill="#ffffff" stroke="#b86b00" stroke-width="1.6"/>
+    <text x="400" y="44" fill="#646e80" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5">GRAPH CRAWLER</text>
+    <text x="400" y="146" fill="#161a22" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600">LIVE · VERCEL</text>
   </g>
 
   <!-- Card header -->
-  <text x="28" y="42" fill="#1d4e89" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">02 · KNOWLEDGE GRAPH</text>
-  <text x="28" y="78" fill="#181714" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="600">WikiCrawl</text>
+  <text x="28" y="44" fill="#b86b00" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">02 · KNOWLEDGE GRAPH</text>
+  <text x="28" y="80" fill="#161a22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.6">WikiCrawl</text>
 
   <!-- Concise 2-line description -->
-  <text x="28" y="112" fill="#434039" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">Crawls linked Wikipedia pages with caching</text>
-  <text x="28" y="133" fill="#434039" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">and renders interactive topic graphs live.</text>
+  <text x="28" y="112" fill="#414957" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">Crawls linked Wikipedia pages with caching</text>
+  <text x="28" y="133" fill="#414957" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">and renders interactive topic graphs live.</text>
 
   <!-- Subtle bottom rule -->
-  <line x1="28" y1="162" x2="366" y2="162" stroke="#c8c3b6" stroke-width="1"/>
+  <line x1="28" y1="162" x2="366" y2="162" stroke="#e0dbd0" stroke-width="1"/>
 
   <!-- Tech tags -->
   <g>
-    <rect x="28.0" y="178" width="65.6" height="24" rx="4" fill="#f2eee4" stroke="#d6d0c4" stroke-width="1"/><text x="60.8" y="194" text-anchor="middle" fill="#434039" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Next.js</text>
-    <rect x="101.6" y="178" width="86.0" height="24" rx="4" fill="#f2eee4" stroke="#d6d0c4" stroke-width="1"/><text x="144.6" y="194" text-anchor="middle" fill="#434039" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">TypeScript</text>
-    <rect x="195.6" y="178" width="52.0" height="24" rx="4" fill="#f2eee4" stroke="#d6d0c4" stroke-width="1"/><text x="221.6" y="194" text-anchor="middle" fill="#434039" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Graph</text>
+    <rect x="28.0" y="178" width="68.4" height="24" rx="5" fill="#efece4" stroke="#e0dbd0" stroke-width="1"/><text x="62.2" y="194" text-anchor="middle" fill="#414957" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">Next.js</text>
+    <rect x="104.4" y="178" width="90.0" height="24" rx="5" fill="#efece4" stroke="#e0dbd0" stroke-width="1"/><text x="149.4" y="194" text-anchor="middle" fill="#414957" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">TypeScript</text>
+    <rect x="202.4" y="178" width="54.0" height="24" rx="5" fill="#efece4" stroke="#e0dbd0" stroke-width="1"/><text x="229.4" y="194" text-anchor="middle" fill="#414957" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">Graph</text>
   </g>
 
   <!-- CTA label bottom-right -->
-  <text x="554" y="194" text-anchor="end" fill="#1d4e89" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">Open Live ↗</text>
+  <text x="554" y="194" text-anchor="end" fill="#b86b00" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">Open Live ↗</text>
 </svg>
