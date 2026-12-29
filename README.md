@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./profile/banner-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./profile/banner-light.svg" />
-      <img src="./profile/banner-light.svg" width="100%" alt="Hi, adi here — Adityavardhan Jain, Data Analytics Apprentice at Google" />
+      <img src="./profile/banner-light.svg" width="100%" alt="Hi, adi here — Adityavardhan Jain, Engineering Analyst at Google" />
     </picture>
   </a>
 
@@ -25,8 +25,8 @@
   </p>
 
   <p>
-    Data Analytics Apprentice at <strong>Google</strong> (gTech Ads CX, Apps), working on automation and Generative AI.<br />
-    Previously digital analytics at Tatvic, edge computer vision at Codenscious, and EEG research at CARE.
+    Engineering Analyst (Data Analytics Apprentice) at <strong>Google</strong> (gTech Ads CX, Apps), contributing to Adtech troubleshooting, CX automation, and Agentic AI.<br />
+    ACM-published author · SIH 2023 Winner · Anthropic Certified AI Architect (CCAR-F) · Google Certified Advanced Data Analyst.
   </p>
 </div>
 
@@ -35,13 +35,6 @@
 ### `/` selected projects
 
 <div align="center">
-  <a href="https://youtu.be/4zTdjzhOBEI">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/card-neurotetris-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile/card-neurotetris-light.svg" />
-      <img src="./profile/card-neurotetris-light.svg" width="49%" alt="NeuroTetris — BCI & EEG" />
-    </picture>
-  </a>
   <a href="https://wiki-crawl.vercel.app/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./profile/card-wikicrawl-dark.svg" />
@@ -49,21 +42,28 @@
       <img src="./profile/card-wikicrawl-light.svg" width="49%" alt="WikiCrawl — Knowledge Graph" />
     </picture>
   </a>
+  <a href="https://youtu.be/4zTdjzhOBEI">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/card-neurotetris-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/card-neurotetris-light.svg" />
+      <img src="./profile/card-neurotetris-light.svg" width="49%" alt="NeuroTetris — BCI & EEG" />
+    </picture>
+  </a>
 
   <br />
 
-  <a href="https://github.com/Adityavardhanjain/LinkAdin">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/card-linkadin-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile/card-linkadin-light.svg" />
-      <img src="./profile/card-linkadin-light.svg" width="49%" alt="LinkAdin — Agentic AI" />
-    </picture>
-  </a>
   <a href="https://adityavardhanjain.vercel.app/#experience">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./profile/card-legolas-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./profile/card-legolas-light.svg" />
       <img src="./profile/card-legolas-light.svg" width="49%" alt="Legolas — Computer Vision" />
+    </picture>
+  </a>
+  <a href="https://link-adin.vercel.app/showcase">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/card-linkadin-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/card-linkadin-light.svg" />
+      <img src="./profile/card-linkadin-light.svg" width="49%" alt="LinkAdin — Agentic AI" />
     </picture>
   </a>
 </div>
@@ -72,9 +72,9 @@
 
 ### `/` notes &amp; recognition
 
-- **Published** — *Predicting Visual Stimuli and Cognitive Processes from EEG Data*, ACM Digital Library ([`DOI`](https://doi.org/10.1145/3793449.3793517)) · *Inferring Cognitive Processes through Deep Learning on EEG Signals*, Best Paper at ACET-25.
-- **Work** — Hybrid agentic SQL validation (`SQLGlot` AST auditing + metamorphic fuzzing, `0.95` determinism) and internal AI tooling at Google; analytics automation at Tatvic; `YOLOv11` road perception at Codenscious.
-- **Honours** — Smart India Hackathon 2023 National Winner · 3× Google Peer Bonuses · Tatvic Spot Award · Ex-GDSC &amp; CodeChef IIST Lead.
+- **Published** — *A Method for Doctor's Handwritten Text Recognition by Utilizing Deep Learning and Ambiguity Handling*, ACM Digital Library, Jun 2026 ([`DOI`](https://doi.org/10.1145/3793449.3793517)) · *Neural Signatures of Eye Blinking: EEG Analysis for Inferencing Complex Cognitive Processes*, Best Paper at ACET-25.
+- **Work** — CX automation (`60%` IRT, `50%` Reopen Rate, `+2pp` sentiment), deterministic NL2SQL (`0.95` determinism, `92%` accuracy), and Agentic AI evaluation benchmarks at **Google**; Azure Databricks &amp; GCP analytics automation (`60%` effort cut, `30%` fewer discrepancies) at **Tatvic**; `YOLOv11` road perception (`95%` mAP) at **Codenscious**.
+- **Honours &amp; Certifications** — Smart India Hackathon 2023 Winner (Ministry of Defence) · 3× Google Peer Bonuses · Tatvic Spot Award · GDSC &amp; CodeChef IIST Lead · **Google Advanced Data Analytics Professional**, **Anthropic CCAR-F**, and **Google AI Professional**.
 
 <br />
 
@@ -104,5 +104,5 @@
 <br />
 
 <div align="center">
-  <sub><strong>Adityavardhan Jain</strong> · Hyderabad, India · <a href="https://adityavardhanjain.vercel.app/">adityavardhanjain.vercel.app</a></sub>
+  <sub><strong>Adityavardhan Jain</strong> · B.Tech. AI &amp; ML · Hyderabad, India · <a href="https://adityavardhanjain.vercel.app/">adityavardhanjain.vercel.app</a></sub>
 </div>

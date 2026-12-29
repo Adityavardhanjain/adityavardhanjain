@@ -5,7 +5,7 @@ import Image from 'next/image';
 import WikiCrawlFrame from '@/components/WikiCrawlFrame';
 import LinkAdinDiagram from '@/components/LinkAdinDiagram';
 
-type SlideKey = 'neurotetris' | 'wikicrawl' | 'linkadin';
+type SlideKey = 'wikicrawl' | 'neurotetris' | 'linkadin';
 
 const SLIDES: {
   id: SlideKey;
@@ -20,44 +20,44 @@ const SLIDES: {
   codeUrl?: string;
 }[] = [
   {
-    id: 'neurotetris',
-    label: '01 · NeuroTetris',
-    title: 'NeuroTetris',
-    summary:
-      'A real-time brain-computer interface filtering live OpenBCI EEG signals, extracting features, and running an ML pipeline for Tetris control and win/loss prediction.',
-    decision:
-      'Working with noisy non-invasive BCI streams was the main bottleneck—I tuned signal filtering and feature extraction ahead of model complexity so live inference stayed reliable.',
-    result: '80% win/loss accuracy with real-time game control.',
-    tech: 'Python · OpenBCI · BrainFlow · EEG Signal Processing · ML',
-    liveUrl: 'https://youtu.be/4zTdjzhOBEI',
-    liveLabel: 'Watch demo',
-  },
-  {
     id: 'wikicrawl',
-    label: '02 · WikiCrawl',
+    label: '01 · WikiCrawl',
     title: 'WikiCrawl',
     summary:
-      'A web crawler and interactive graph explorer mapping multi-hop Wikipedia links with caching and scalable rendering.',
+      'A web crawler and interactive knowledge-graph explorer mapping multi-hop Wikipedia pages with caching and scalable browser rendering.',
     decision:
-      'Built caching directly into the crawler and bounded depth/node expansion so repeated lookups stay fast and graph rendering stays smooth.',
-    result: 'Live browser explorer mapping Wikipedia topic graphs on demand.',
+      'Built caching directly into the crawler and bounded depth/node expansion so repeated topic lookups stay fast and large graphs render smoothly without freezing the browser.',
+    result: '40+ stars on GitHub and a live browser explorer mapping Wikipedia topic graphs on demand.',
     tech: 'Next.js · TypeScript · Web Crawling · Graph Traversal · Caching',
     liveUrl: 'https://wiki-crawl.vercel.app',
     liveLabel: 'Open live demo',
     codeUrl: 'https://github.com/Adityavardhanjain/WikiCrawl',
   },
   {
+    id: 'neurotetris',
+    label: '02 · NeuroTetris',
+    title: 'NeuroTetris',
+    summary:
+      'A BCI-controlled Tetris game in Python that filters live OpenBCI EEG signals, extracts neural features, and runs an ML pipeline for real-time gameplay and win/loss prediction.',
+    decision:
+      'Non-invasive BCI streams are inherently noisy—I prioritized clean bandpass signal filtering and robust feature extraction ahead of model complexity so live inference stayed responsive.',
+    result: '80% win/loss prediction accuracy with real-time EEG game control.',
+    tech: 'Python · OpenBCI · EEG Signal Processing · Feature Extraction · ML',
+    liveUrl: 'https://youtu.be/4zTdjzhOBEI',
+    liveLabel: 'Watch demo',
+  },
+  {
     id: 'linkadin',
     label: '03 · LinkAdin',
     title: 'LinkAdin',
     summary:
-      'A personal LinkedIn research and publishing agent pulling daily updates from 29 primary sources into quote-verified dossiers and voice-matched drafts.',
+      'A personal LinkedIn research and editorial agent pulling daily updates from 29 primary sources into quote-verified dossiers and voice-matched drafts.',
     decision:
-      'Designed to comfortably produce zero posts on a given day—enforcing mandatory quality gates, an 80-point threshold, and hash-bound human approval.',
-    result: 'Live editorial desk running across 29 sources and 9 n8n workflows.',
+      'Designed to comfortably produce zero posts on a given day—enforcing mandatory quality gates, an 80-point threshold, and content-hash-bound human approval.',
+    result: 'Live public showcase running across 29 research sources and 9 n8n workflows.',
     tech: 'Next.js · TypeScript · Agentic AI · n8n · Supabase · LLMs',
-    liveUrl: 'https://link-adin.vercel.app',
-    liveLabel: 'Open app',
+    liveUrl: 'https://link-adin.vercel.app/showcase',
+    liveLabel: 'Open showcase',
     codeUrl: 'https://github.com/Adityavardhanjain/LinkAdin',
   },
 ];
@@ -98,6 +98,8 @@ export default function ProjectsShowcase() {
       </div>
 
       <div className="spotlight__stage">
+        {active.id === 'wikicrawl' && <WikiCrawlFrame />}
+
         {active.id === 'neurotetris' && (
           <div className="spotlight__neuro">
             <div className="video-frame">
@@ -122,7 +124,6 @@ export default function ProjectsShowcase() {
           </div>
         )}
 
-        {active.id === 'wikicrawl' && <WikiCrawlFrame />}
         {active.id === 'linkadin' && <LinkAdinDiagram />}
       </div>
 

@@ -86,11 +86,11 @@
 
     <text x="58" y="136" fill="#161a22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.6">Hi, <tspan fill="#b86b00">adi</tspan> here<tspan fill="#b86b00" font-weight="400" class="cursor">|</tspan></text>
 
-    <text x="58" y="178" fill="#414957" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="500">I build AI systems, analytics pipelines, and neural interfaces.</text>
+    <text x="58" y="178" fill="#414957" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="500">I build Agentic AI systems, CX automations, and applied ML pipelines.</text>
 
-    <text x="58" y="216" fill="#646e80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5">Data Analytics Apprentice @ Google (gTech Ads CX, Apps) · Automation &amp; Generative AI</text>
+    <text x="58" y="216" fill="#646e80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5">Engineering Analyst @ Google (gTech Ads CX, Apps) · Adtech, Automation &amp; Agentic AI</text>
 
     <line x1="58" y1="240" x2="780" y2="240" stroke="#e0dbd0" stroke-width="1"/>
-    <text x="58" y="266" fill="#646e80" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">ACM Digital Library Author  ·  SIH 2023 Winner  ·  ACET-25 Best Paper  ·  3x Google Peer Bonuses</text>
+    <text x="58" y="266" fill="#646e80" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">ACM Author · SIH 2023 Winner · Anthropic CCAR-F · Google Advanced Data Analyst</text>
   </g>
 </svg>

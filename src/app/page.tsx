@@ -5,36 +5,36 @@ import ExperienceTabs from '@/components/ExperienceTabs';
 import ProjectsShowcase from '@/components/ProjectsShowcase';
 
 const TECH_STACK = [
-  'Python & SQL',
-  'BigQuery & GA4',
-  'PyTorch & YOLOv11',
-  'Agentic AI & n8n',
-  'Next.js & TypeScript',
-  'OpenBCI & EEG',
+  'Python, SQL (BigQuery) & TypeScript',
+  'Agentic AI, RAG & LLM Evaluation',
+  'PyTorch, TensorFlow, OpenCV & YOLO',
+  'GCP, Azure Databricks & SQLGlot',
+  'GA4, Looker Studio & PySpark',
+  'EEG / BCI, ROS2 & SLAM',
 ];
 
 const PROJECT_CARDS = [
   {
+    title: 'WikiCrawl',
+    description:
+      'Interactive multi-hop Wikipedia knowledge-graph explorer with bounded traversal, built-in caching, and scalable rendering. 40+ stars on GitHub.',
+    tech: 'Next.js · TypeScript · Web Crawling · Graph Traversal',
+    liveUrl: 'https://wiki-crawl.vercel.app',
+    codeUrl: 'https://github.com/Adityavardhanjain/WikiCrawl',
+  },
+  {
     title: 'Legolas — Edge Vision',
     description:
       'YOLOv11 pothole detection and geospatial GPS tagging system deployed on edge hardware across 50K+ road images, reaching 95% mAP.',
-    tech: 'Python · YOLOv11 · Edge IoT · GPS Telemetry',
+    tech: 'Python · YOLOv11 · Edge IoT · ROS2 · SLAM',
     context: 'Codenscious Technologies',
-  },
-  {
-    title: 'WikiCrawl',
-    description:
-      'Interactive multi-hop Wikipedia knowledge-graph explorer with bounded traversal and built-in caching for smooth browser rendering.',
-    tech: 'Next.js · TypeScript · Graph Traversal · Caching',
-    liveUrl: 'https://wiki-crawl.vercel.app',
-    codeUrl: 'https://github.com/Adityavardhanjain/WikiCrawl',
   },
   {
     title: 'LinkAdin',
     description:
       'Personal LinkedIn research and editorial desk pulling 29 primary sources through 9 n8n workflows, quote verification, and hash-bound human approval.',
     tech: 'Next.js · TypeScript · Agentic AI · n8n · Supabase',
-    liveUrl: 'https://link-adin.vercel.app',
+    liveUrl: 'https://link-adin.vercel.app/showcase',
     codeUrl: 'https://github.com/Adityavardhanjain/LinkAdin',
   },
 ];
@@ -61,7 +61,7 @@ const MOMENTS = [
   {
     src: '/images/sih-winner.jpg',
     alt: 'Holding the Smart India Hackathon 2023 trophy and prize cheque',
-    caption: 'Smart India Hackathon 2023 — National Winner',
+    caption: 'Smart India Hackathon 2023 — National Winner (MoD)',
     pos: '50% 18%',
   },
   {
@@ -103,13 +103,14 @@ export default function Home() {
             </h1>
 
             <p className="hero__subtitle">
-              I build AI systems, analytics pipelines, and neural interfaces.
+              I build Agentic AI systems, CX automations, and applied ML pipelines.
             </p>
 
             <p className="hero__bio">
-              I&apos;m a Data Analytics Apprentice at Google (gTech Ads CX, Apps) in Hyderabad,
-              working on automation and Generative AI. Previously I built computer vision hardware,
-              EEG brain-computer interfaces, and large-scale analytics workflows.
+              Working at Google as an Engineering Analyst (Data Analytics Apprentice) in gTech Ads
+              CX, contributing to Adtech troubleshooting, CX automation, and Agentic AI. ACM-published
+              author, Smart India Hackathon Winner, Anthropic Certified AI Architect, and Google
+              Certified Advanced Data Analyst.
             </p>
 
             <div className="hero__actions">
@@ -153,20 +154,20 @@ export default function Home() {
           <div className="about-grid">
             <div className="about-copy">
               <p>
-                I&apos;m currently a <strong>Data Analytics Apprentice</strong> at{' '}
-                <strong className="accent">Google</strong>, where I work on agentic SQL validation,
-                proactive AI tooling, and analytics troubleshooting across Ads CX. I hold a B.Tech
-                in Computer Science &amp; Engineering from the Indore Institute of Science and
-                Technology.
+                I&apos;m an <strong>Engineering Analyst</strong> (Data Analytics Apprentice) on{' '}
+                <strong className="accent">Google&apos;s</strong> Customer Experience team (gTech
+                Ads CX, Apps) in Hyderabad, where I build deterministic NL2SQL validation libraries,
+                agentic evaluation benchmarks, and customer support automations alongside Adtech
+                root-cause analysis.
               </p>
               <p>
-                Across industry and research, I like working where noisy real-world signals meet
-                reliable software—from filtering live OpenBCI brainwaves for{' '}
-                <strong>NeuroTetris</strong> to deploying YOLOv11 edge vision on roads and building
-                multi-source editorial agents.
+                I graduated with a <strong>B.Tech. in AI &amp; Machine Learning</strong> (CGPA
+                8.03/10) from Indore Institute of Science and Technology, with prior experience
+                across digital analytics on Azure Databricks &amp; GCP (Tatvic), edge YOLOv11
+                computer vision (Codenscious), and EEG cognitive research (CARE · IIST).
               </p>
 
-              <p className="about-stack-label">Technologies I work with regularly:</p>
+              <p className="about-stack-label">Core stack &amp; domains:</p>
               <ul className="tech-grid">
                 {TECH_STACK.map((item) => (
                   <li key={item}>{item}</li>
@@ -291,13 +292,16 @@ export default function Home() {
           <div className="research-grid">
             <article className="research-card">
               <div className="research-card__meta">
-                <span className="accent">ACM Digital Library</span>
+                <span className="accent">ACM Digital Library · Jun 2026</span>
                 <span>Peer-reviewed paper</span>
               </div>
-              <h3>Predicting Visual Stimuli and Cognitive Processes from EEG Data</h3>
+              <h3>
+                A Method for Doctor&apos;s Handwritten Text Recognition by Utilizing Deep Learning
+                and Ambiguity Handling
+              </h3>
               <p>
-                Deep learning and signal-processing study decoding visual stimuli and cognitive
-                states directly from non-invasive EEG recordings.
+                Co-authored and presented research applying computer vision, OCR, and NLP ambiguity
+                handling to decode complex handwritten clinical prescriptions and medical records.
               </p>
               <a
                 className="research-card__link"
@@ -314,38 +318,54 @@ export default function Home() {
                 <span className="accent">ACET-25 · Best Paper Award</span>
                 <span>CARE, IIST</span>
               </div>
-              <h3>Inferring Cognitive Processes through Deep Learning on EEG Signals</h3>
+              <h3>
+                Neural Signatures of Eye Blinking: EEG Analysis for Inferencing Complex Cognitive
+                Processes
+              </h3>
               <p>
-                Investigated the cognitive signatures of voluntary actions using statistical
-                analysis and deep neural architectures; awarded Best Paper at ACET-25.
+                Applied signal processing, statistical modeling, and deep learning to non-invasive
+                EEG recordings to infer cognitive load and voluntary action patterns.
               </p>
             </article>
           </div>
 
           <div className="credentials-grid">
             <div className="credential-box">
-              <h3>Education</h3>
+              <h3>Education &amp; Certifications</h3>
               <p className="credential-box__primary">
-                B.Tech in Computer Science &amp; Engineering
+                B.Tech., AI &amp; Machine Learning (CGPA 8.03/10)
               </p>
               <p className="credential-box__sub">
-                Indore Institute of Science and Technology · 2021 – 2025
+                Indore Institute of Science and Technology, Indore · May 2025
               </p>
+              <ul className="credential-list" style={{ marginTop: '14px' }}>
+                <li>
+                  <strong>Anthropic Claude Certified Architect – Foundations (CCAR-F)</strong>
+                </li>
+                <li>
+                  <strong>Google Advanced Data Analytics Professional</strong>
+                </li>
+                <li>
+                  <strong>Google AI Professional</strong>
+                </li>
+              </ul>
             </div>
 
             <div className="credential-box">
-              <h3>Honours &amp; Recognition</h3>
+              <h3>Awards &amp; Leadership</h3>
               <ul className="credential-list">
                 <li>
-                  <strong>Smart India Hackathon 2023 National Winner</strong> — ₹1,00,000 prize
-                  (Team 818_Contagious Tech)
+                  <strong>Winner, Smart India Hackathon 2023 (Software)</strong> — Ministry of
+                  Defence&apos;s Human Target Detection, Tracking &amp; Pose Estimation problem
+                  statement
                 </li>
                 <li>
-                  <strong>3 Peer Bonuses at Google</strong> — automation &amp; analytics impact
+                  <strong>3 Peer Bonuses at Google</strong> &amp;{' '}
+                  <strong>Spot Award at Tatvic Analytics</strong>
                 </li>
                 <li>
-                  <strong>Spot Award at Tatvic Analytics</strong> — data quality &amp; workflow
-                  automation
+                  <strong>Google Developer Student Clubs (GDSC) Lead</strong> (2023–24) ·{' '}
+                  <strong>CodeChef IIST Chapter Lead</strong> (2024–25)
                 </li>
               </ul>
             </div>

@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 const title = 'Adityavardhan Jain — AI/ML & Data Analytics';
 const description =
-  'Data Analytics Apprentice at Google working on automation and Generative AI. Building brain-computer interfaces, knowledge graphs, and agentic AI systems.';
+  'Engineering Analyst (Data Analytics Apprentice) at Google (gTech Ads CX) contributing to Adtech troubleshooting, CX automation, and Agentic AI. ACM-published author, SIH Winner, and Anthropic Certified AI Architect.';
 
 export const viewport: Viewport = {
   themeColor: [

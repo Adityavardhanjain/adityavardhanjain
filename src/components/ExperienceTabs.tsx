@@ -19,16 +19,17 @@ const ROLES: Role[] = [
   {
     id: 'google',
     tab: 'Google',
-    role: 'Data Analytics Apprentice',
+    role: 'Data Analytics Apprentice (Engineering Analyst)',
     company: 'Google (gTech Ads CX, Apps)',
     location: 'Hyderabad',
     period: 'MAR 2026 – PRESENT',
     current: true,
     bullets: [
-      'Achieved a 0.95 determinism score in agentic SQL generation by building a hybrid validation library (SQLGlot AST auditing, metamorphic fuzzing, dynamic schemas) integrated into conversational analytics.',
-      'Built a productivity web app auto-collecting calendar, email, and task data, plus a proactive AI co-pilot demo that drew 1,000+ submissions.',
-      'Resolved 50+ support cases and escalations across traffic, conversion tracking, attribution, and SKAdNetwork through root-cause analysis and configuration audits.',
-      'Reduced initial response time and case reopen rates with automated troubleshooting prompts; earned 3 peer bonuses at Google.',
+      'Resolved 100+ support cases and escalations across Smart Bidding, Measurement, Performance fluctuations, Conversion tracking, Attribution, and SKAdNetwork through root-cause analysis and configuration audits.',
+      'Developed a Customer Support Automation that improved initial response time (IRT) by 60%, Reopen Rate by 50%, and customer sentiment score by +2pp.',
+      'Achieved a 0.95 determinism score and 92% accuracy in agentic SQL generation by building a deterministic NL2SQL validation library (SQLGlot AST auditing and semantic checks) integrated into conversational analytics and testing pipelines.',
+      'Managed queue health for major advertiser segments by flagging capacity anomalies and resolving unassigned aging cases.',
+      'Worked on a Complex Adaptive System of AI Agents as the designer of benchmarks, evaluators, and the semantic validation layer; earned 3 peer bonuses at Google.',
     ],
     photos: [
       { src: '/images/google-office.jpg', alt: 'Adityavardhan Jain at the Google office', pos: '50% 50%' },
@@ -47,10 +48,10 @@ const ROLES: Role[] = [
     location: 'Ahmedabad',
     period: 'DEC 2024 – MAR 2026',
     bullets: [
-      'Lifted conversion rates 4–5% by analyzing multi-channel customer journeys in GA4, BigQuery, and SQL.',
-      'Cut manual reporting effort 60% by automating analytics workflows with n8n and Google Agentspace.',
-      'Reduced data discrepancies 80–90% and pipeline latency 12% through quality audits and pipeline optimization.',
-      'Delivered 10+ attribution, cohort, and funnel studies across LeadGen, E-Commerce, and Publisher clients; earned a Spot Award.',
+      'Lifted conversion rates 4–5% by analyzing multi-channel customer journeys in GA4, Looker Studio, and BigQuery (GCP).',
+      'Cut manual cross-data-lake reporting and analytics effort 60% by automating advanced workflows on Azure Databricks and Google Cloud.',
+      'Reduced data discrepancies 30% and pipeline latency 12% through systematic quality audits and pipeline optimization.',
+      'Delivered 10+ attribution, cohort, and funnel studies across LeadGen, E-Commerce, and Publisher clients; earned a Spot Award for consulting critical accounts.',
     ],
   },
   {
@@ -62,7 +63,7 @@ const ROLES: Role[] = [
     period: 'JUL 2024 – DEC 2024',
     bullets: [
       'Achieved 95% mAP in pothole detection by developing Legolas, a YOLOv11 system with geospatial GPS tagging.',
-      'Engineered a vision pipeline for 50K+ images combining deep learning, edge hardware, IoT telemetry, and analytics dashboards.',
+      'Engineered a vision pipeline for 50K+ images combining deep learning, IoT telemetry data, and analytics dashboards.',
       'Assessed localization accuracy and deep-learning deployment feasibility through SLAM research and ROS2 simulations.',
     ],
     photos: [
@@ -81,8 +82,8 @@ const ROLES: Role[] = [
     location: 'Indore',
     period: 'JUL 2023 – JUL 2024',
     bullets: [
-      'Studied the cognitive effects of voluntary actions by applying signal processing, deep learning, and statistics to EEG data.',
-      'Co-authored EEG cognitive-inference research recognized with the Best Paper Award at ACET-25.',
+      'Studied the cognitive effects of voluntary actions by applying signal processing, deep learning, and statistical modeling to EEG data.',
+      'Co-authored "Neural Signatures of Eye Blinking: EEG Analysis for Inferencing Complex Cognitive Processes," recognized with the Best Paper Award at ACET-25.',
     ],
   },
 ];

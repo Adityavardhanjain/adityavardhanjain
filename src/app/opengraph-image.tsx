@@ -62,10 +62,10 @@ export default async function OpenGraphImage() {
             <span>here</span>
           </div>
           <div style={{ fontSize: '28px', lineHeight: 1.4, color: ink2, maxWidth: '640px' }}>
-            Data Analytics Apprentice at Google working on automation, Generative AI, and applied ML.
+            Engineering Analyst at Google (gTech Ads CX) · Agentic AI, CX automation, and applied ML.
           </div>
           <div style={{ display: 'flex', gap: '12px', marginTop: '6px' }}>
-            {['NeuroTetris', 'WikiCrawl', 'LinkAdin'].map((name) => (
+            {['WikiCrawl', 'NeuroTetris', 'LinkAdin'].map((name) => (
               <div
                 key={name}
                 style={{
