@@ -5,37 +5,43 @@ import ExperienceTabs from '@/components/ExperienceTabs';
 import ProjectsShowcase from '@/components/ProjectsShowcase';
 
 const TECH_STACK = [
-  'Python, SQL (BigQuery) & TypeScript',
-  'Agentic AI, RAG & LLM Evaluation',
-  'PyTorch, TensorFlow, OpenCV & YOLO',
-  'GCP, Azure Databricks & SQLGlot',
+  'Python, SQL & TypeScript',
+  'Agentic AI, RAG & LLM Eval',
+  'PyTorch, OpenCV & YOLO',
+  'GCP, Databricks & SQLGlot',
   'GA4, Looker Studio & PySpark',
   'EEG / BCI, ROS2 & SLAM',
 ];
 
-const PROJECT_CARDS = [
-  {
-    title: 'WikiCrawl',
-    description:
-      'Interactive multi-hop Wikipedia knowledge-graph explorer with bounded traversal, built-in caching, and scalable rendering. 40+ stars on GitHub.',
-    tech: 'Next.js · TypeScript · Web Crawling · Graph Traversal',
-    liveUrl: 'https://wiki-crawl.vercel.app',
-    codeUrl: 'https://github.com/Adityavardhanjain/WikiCrawl',
-  },
+const PROJECT_CARDS: {
+  title: string;
+  description: string;
+  tags: string[];
+  context?: string;
+  liveUrl?: string;
+  codeUrl?: string;
+}[] = [
   {
     title: 'Legolas — Edge Vision',
     description:
       'YOLOv11 pothole detection and geospatial GPS tagging system deployed on edge hardware across 50K+ road images, reaching 95% mAP.',
-    tech: 'Python · YOLOv11 · Edge IoT · ROS2 · SLAM',
-    context: 'Codenscious Technologies',
+    tags: ['Python', 'YOLOv11', 'Edge IoT', 'ROS2', 'SLAM'],
+    context: 'Codenscious',
   },
   {
-    title: 'LinkAdin',
+    title: 'Deterministic NL2SQL',
     description:
-      'Personal LinkedIn research and editorial desk pulling 29 primary sources through 9 n8n workflows, quote verification, and hash-bound human approval.',
-    tech: 'Next.js · TypeScript · Agentic AI · n8n · Supabase',
-    liveUrl: 'https://link-adin.vercel.app/showcase',
-    codeUrl: 'https://github.com/Adityavardhanjain/LinkAdin',
+      'Hybrid SQL validation library using SQLGlot AST auditing and semantic checks integrated into conversational analytics, achieving 0.95 determinism and 92% accuracy.',
+    tags: ['Python', 'SQLGlot', 'AST Auditing', 'BigQuery', 'LLM Eval'],
+    context: 'Google · Ads CX',
+  },
+  {
+    title: 'Clinical Handwriting OCR',
+    description:
+      'Deep learning OCR and NLP ambiguity-handling pipeline built to decode complex handwritten doctor prescriptions and medical records.',
+    tags: ['PyTorch', 'OpenCV', 'OCR', 'NLP'],
+    context: 'ACM · Jun 2026',
+    liveUrl: 'https://doi.org/10.1145/3793449.3793517',
   },
 ];
 
@@ -114,30 +120,16 @@ export default function Home() {
             </p>
 
             <div className="hero__actions">
-              <a className="btn btn--primary" href="mailto:jainadityavardhan@gmail.com">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="17"
-                  height="17"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <path d="m3 7 9 6 9-6" />
-                </svg>
-                Say hi!
-              </a>
               <a
-                className="btn btn--ghost"
+                className="btn btn--primary"
                 href="/Adityavardhan_Jain.pdf"
                 target="_blank"
                 rel="noreferrer"
               >
                 Resume (PDF) ↗
+              </a>
+              <a className="btn btn--ghost" href="#projects">
+                View projects ↓
               </a>
             </div>
           </div>
@@ -211,7 +203,7 @@ export default function Home() {
 
           <ProjectsShowcase />
 
-          <div className="project-cards" aria-label="Selected engineering builds">
+          <div className="project-cards" aria-label="More engineering builds">
             {PROJECT_CARDS.map((card) => (
               <article className="project-card" key={card.title}>
                 <div className="project-card__top">
@@ -231,6 +223,7 @@ export default function Home() {
                   </svg>
 
                   <div className="project-card__links">
+                    {card.context && <span className="project-card__tag">{card.context}</span>}
                     {card.codeUrl && (
                       <a
                         href={card.codeUrl}
@@ -249,8 +242,8 @@ export default function Home() {
                         href={card.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`${card.title} live demo`}
-                        title="Live demo"
+                        aria-label={`${card.title} external link`}
+                        title="Read paper"
                       >
                         <svg
                           viewBox="0 0 24 24"
@@ -269,13 +262,16 @@ export default function Home() {
                         </svg>
                       </a>
                     )}
-                    {card.context && <span className="project-card__tag">{card.context}</span>}
                   </div>
                 </div>
 
                 <h3>{card.title}</h3>
                 <p>{card.description}</p>
-                <span className="project-card__tech">{card.tech}</span>
+                <div className="project-card__tags" aria-label="Technologies">
+                  {card.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
               </article>
             ))}
           </div>
@@ -326,6 +322,9 @@ export default function Home() {
                 Applied signal processing, statistical modeling, and deep learning to non-invasive
                 EEG recordings to infer cognitive load and voluntary action patterns.
               </p>
+              <span className="research-card__venue">
+                Best Paper · ACET-25 Conference Proceedings
+              </span>
             </article>
           </div>
 

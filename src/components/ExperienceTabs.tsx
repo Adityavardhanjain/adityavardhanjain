@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 
 interface Role {
   id: string;
@@ -12,7 +11,6 @@ interface Role {
   period: string;
   current?: boolean;
   bullets: string[];
-  photos?: { src: string; alt: string; pos?: string }[];
 }
 
 const ROLES: Role[] = [
@@ -30,14 +28,6 @@ const ROLES: Role[] = [
       'Achieved a 0.95 determinism score and 92% accuracy in agentic SQL generation by building a deterministic NL2SQL validation library (SQLGlot AST auditing and semantic checks) integrated into conversational analytics and testing pipelines.',
       'Managed queue health for major advertiser segments by flagging capacity anomalies and resolving unassigned aging cases.',
       'Worked on a Complex Adaptive System of AI Agents as the designer of benchmarks, evaluators, and the semantic validation layer; earned 3 peer bonuses at Google.',
-    ],
-    photos: [
-      { src: '/images/google-office.jpg', alt: 'Adityavardhan Jain at the Google office', pos: '50% 50%' },
-      {
-        src: '/images/google-session.jpg',
-        alt: 'Presenting a session for Google India Apprenticeships',
-        pos: '50% 72%',
-      },
     ],
   },
   {
@@ -65,13 +55,6 @@ const ROLES: Role[] = [
       'Achieved 95% mAP in pothole detection by developing Legolas, a YOLOv11 system with geospatial GPS tagging.',
       'Engineered a vision pipeline for 50K+ images combining deep learning, IoT telemetry data, and analytics dashboards.',
       'Assessed localization accuracy and deep-learning deployment feasibility through SLAM research and ROS2 simulations.',
-    ],
-    photos: [
-      {
-        src: '/images/legolas-team.jpg',
-        alt: 'With the team and the Legolas edge-vision hardware prototype',
-        pos: '50% 0%',
-      },
     ],
   },
   {
@@ -137,22 +120,6 @@ export default function ExperienceTabs() {
             <li key={bullet}>{bullet}</li>
           ))}
         </ul>
-
-        {current.photos && (
-          <div className={`exp-photos${current.photos.length === 1 ? ' exp-photos--single' : ''}`}>
-            {current.photos.map((photo) => (
-              <div className="exp-photo" key={photo.src}>
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(max-width: 780px) 100vw, 360px"
-                  style={{ objectFit: 'cover', objectPosition: photo.pos ?? '50% 50%' }}
-                />
-              </div>
-            ))}
-          </div>
-        )}
       </div>
     </div>
   );
