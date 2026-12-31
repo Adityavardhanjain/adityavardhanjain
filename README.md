@@ -78,27 +78,23 @@
 
 <br />
 
-### `/` stack &amp; activity
+### `/` stack &amp; codebase
 
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=py,ts,nextjs,cpp,pytorch,tensorflow,opencv,fastapi,flask,docker,gcp,supabase,git,linux&perline=14" alt="Core technologies" />
-
-  <br /><br />
-
-  <a href="https://github.com/Adityavardhanjain">
-    <img height="170" src="./profile/stats.svg" alt="GitHub statistics" />
+  <a href="https://adityavardhanjain.vercel.app/#about">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/stack-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/stack-light.svg" />
+      <img src="./profile/stack-light.svg" width="49%" alt="Core Stack and Tooling" />
+    </picture>
   </a>
-  <a href="https://github.com/Adityavardhanjain">
-    <img height="170" src="./profile/top-langs.svg" alt="Top languages" />
+  <a href="https://github.com/Adityavardhanjain?tab=repositories">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/telemetry-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/telemetry-light.svg" />
+      <img src="./profile/telemetry-light.svg" width="49%" alt="Open-Source Codebase Distribution" />
+    </picture>
   </a>
-
-  <br /><br />
-
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=Adityavardhanjain&bg_color=0b0f17&color=a8b4c4&line=f5b041&point=f5b041&area_color=f5b041&title_color=eef2f6&hide_border=true&area=true" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=Adityavardhanjain&bg_color=f7f5f0&color=414957&line=b86b00&point=b86b00&area_color=b86b00&title_color=161a22&hide_border=true&area=true" />
-    <img width="92%" src="https://github-readme-activity-graph.vercel.app/graph?username=Adityavardhanjain&bg_color=f7f5f0&color=414957&line=b86b00&point=b86b00&area_color=b86b00&title_color=161a22&hide_border=true&area=true" alt="GitHub contribution activity graph" />
-  </picture>
 </div>
 
 <br />

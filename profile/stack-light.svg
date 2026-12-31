@@ -1,0 +1,22 @@
+<svg width="580" height="216" viewBox="0 0 580 216" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Core Stack and Domains">
+  <rect width="580" height="216" rx="10" fill="#ffffff"/>
+  <rect x="0.75" y="0.75" width="578.5" height="214.5" rx="9.25" stroke="#cbc4b6" stroke-width="1.4"/>
+  <rect x="0" y="0" width="580" height="3.5" rx="1.5" fill="#b86b00"/>
+
+  <text x="28" y="38" fill="#161a22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.3">Core Stack &amp; Tooling</text>
+  <text x="552" y="38" text-anchor="end" fill="#646e80" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">PRODUCTION &amp; RESEARCH</text>
+  <line x1="28" y1="52" x2="552" y2="52" stroke="#e0dbd0" stroke-width="1"/>
+
+  <text x="28" y="78" fill="#b86b00" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">LANGUAGES</text>
+  <text x="138" y="78" fill="#414957" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Python · SQL (BigQuery, SQLite) · TypeScript · C++</text>
+  <line x1="28" y1="90" x2="552" y2="90" stroke="#e0dbd0" stroke-width="1"/>
+  <text x="28" y="110" fill="#b86b00" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">AI &amp; ML</text>
+  <text x="138" y="110" fill="#414957" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Agentic AI · RAG · LLM Eval · PyTorch · OpenCV · YOLO</text>
+  <line x1="28" y1="122" x2="552" y2="122" stroke="#e0dbd0" stroke-width="1"/>
+  <text x="28" y="142" fill="#b86b00" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">DATA &amp; CLOUD</text>
+  <text x="138" y="142" fill="#414957" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">GCP · Azure Databricks · PySpark · GA4 · SQLGlot</text>
+  <line x1="28" y1="154" x2="552" y2="154" stroke="#e0dbd0" stroke-width="1"/>
+  <text x="28" y="174" fill="#b86b00" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">SYSTEMS</text>
+  <text x="138" y="174" fill="#414957" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Next.js · FastAPI · Docker · Supabase · n8n · ROS2</text>
+  
+</svg>
