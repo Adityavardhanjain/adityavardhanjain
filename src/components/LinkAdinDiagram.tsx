@@ -1,5 +1,19 @@
 export default function LinkAdinDiagram() {
   return (
+    <>
+    <ol className="linkadin-steps" aria-label="LinkAdin editorial desk pipeline">
+      {LINKADIN_STEPS.map((step) => (
+        <li key={step.num} className={step.final ? 'is-final' : undefined}>
+          <span className="linkadin-steps__num">{step.num}</span>
+          <div>
+            <strong>{step.title}</strong>
+            <p>{step.detail}</p>
+            <code>{step.note}</code>
+          </div>
+        </li>
+      ))}
+      <li className="linkadin-steps__aside">Below gate → 0 posts today · Human edits → style learning</li>
+    </ol>
     <div
       className="figure-plate"
       role="img"
@@ -213,5 +227,40 @@ export default function LinkAdinDiagram() {
         </text>
       </svg>
     </div>
+    </>
   );
 }
+
+const LINKADIN_STEPS = [
+  {
+    num: '01',
+    title: 'Ingest · 29 primary sources',
+    detail: 'arXiv, DeepMind, OpenAI, NASA, HN, GitHub & RSS feeds.',
+    note: 'Canonical URL + dedup',
+  },
+  {
+    num: '02',
+    title: 'Score & Gate · 6 weighted criteria',
+    detail: 'Novelty, depth, research quality & non-repetition.',
+    note: 'Threshold ≥ 80 + gates',
+  },
+  {
+    num: '03',
+    title: 'Verify Dossier · Source grounding',
+    detail: 'Fetches primary papers and repos, then verifies quotes.',
+    note: 'Exact text match check',
+  },
+  {
+    num: '04',
+    title: 'Draft & QA · Voice + fact-check',
+    detail: 'Personal style rules, deterministic checks & an independent LLM.',
+    note: 'Holds failing drafts',
+  },
+  {
+    num: '05',
+    title: 'Publish · Human approval',
+    detail: 'Approval bound to the content hash; LinkedIn OAuth.',
+    note: 'AES-256-GCM tokens',
+    final: true,
+  },
+];

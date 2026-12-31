@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 const title = 'Adityavardhan Jain — AI/ML & Data Analytics';
 const description =
-  'Engineering Analyst (Data Analytics Apprentice) at Google (gTech Ads CX) contributing to Adtech troubleshooting, CX automation, and Agentic AI. ACM-published author, SIH Winner, and Anthropic Certified AI Architect.';
+  'Working at Google as a Data Analytics Apprentice in gTech Ads CX, contributing to engineering, analytics, Adtech troubleshooting, CX automation, and Agentic AI. ACM-published author, SIH Winner, and Anthropic Certified AI Architect.';
 
 export const viewport: Viewport = {
   themeColor: [
@@ -103,7 +103,7 @@ export default function RootLayout({
               name: 'Adityavardhan Jain',
               url: 'https://adityavardhanjain.vercel.app',
               email: 'mailto:jainadityavardhan@gmail.com',
-              jobTitle: 'Data Analytics Apprentice (Engineering Analyst)',
+              jobTitle: 'Data Analytics Apprentice',
               worksFor: { '@type': 'Organization', name: 'Google' },
               alumniOf: {
                 '@type': 'CollegeOrUniversity',

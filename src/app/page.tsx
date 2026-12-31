@@ -31,7 +31,7 @@ const PROJECT_CARDS: {
   {
     title: 'Deterministic NL2SQL',
     description:
-      'Hybrid SQL validation library using SQLGlot AST auditing and semantic checks integrated into conversational analytics, achieving 0.95 determinism and 92% accuracy.',
+      'Deterministic NL2SQL validation library using SQLGlot AST auditing and semantic checks integrated into conversational analytics and testing pipelines to improve accuracy and consistency in agentic SQL generation.',
     tags: ['Python', 'SQLGlot', 'AST Auditing', 'BigQuery', 'LLM Eval'],
     context: 'Google · Ads CX',
   },
@@ -113,8 +113,8 @@ export default function Home() {
             </p>
 
             <p className="hero__bio">
-              Working at Google as an Engineering Analyst (Data Analytics Apprentice) in gTech Ads
-              CX, contributing to Adtech troubleshooting, CX automation, and Agentic AI. ACM-published
+              Working at Google as a Data Analytics Apprentice in gTech Ads CX, contributing to
+              engineering, analytics, Adtech troubleshooting, CX automation, and Agentic AI. ACM-published
               author, Smart India Hackathon Winner, Anthropic Certified AI Architect, and Google
               Certified Advanced Data Analyst.
             </p>
@@ -146,11 +146,11 @@ export default function Home() {
           <div className="about-grid">
             <div className="about-copy">
               <p>
-                I&apos;m an <strong>Engineering Analyst</strong> (Data Analytics Apprentice) on{' '}
+                I&apos;m a <strong>Data Analytics Apprentice</strong> on{' '}
                 <strong className="accent">Google&apos;s</strong> Customer Experience team (gTech
-                Ads CX, Apps) in Hyderabad, where I build deterministic NL2SQL validation libraries,
-                agentic evaluation benchmarks, and customer support automations alongside Adtech
-                root-cause analysis.
+                Ads CX, Apps) in Hyderabad, where I work on engineering and analytics
+                projects—building deterministic NL2SQL validation libraries, agentic evaluation
+                benchmarks, and customer support automations alongside Adtech root-cause analysis.
               </p>
               <p>
                 I graduated with a <strong>B.Tech. in AI &amp; Machine Learning</strong> (CGPA
@@ -359,7 +359,6 @@ export default function Home() {
                   statement
                 </li>
                 <li>
-                  <strong>3 Peer Bonuses at Google</strong> &amp;{' '}
                   <strong>Spot Award at Tatvic Analytics</strong>
                 </li>
                 <li>
@@ -400,6 +399,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <p>Built by Adityavardhan Jain · Hyderabad, India</p>
+        <p>Views and opinions expressed on this site are my own and not those of my employer.</p>
         <div className="site-footer__links">
           <a href="mailto:jainadityavardhan@gmail.com">Email</a>
           <a href="https://github.com/adityavardhanjain" target="_blank" rel="noreferrer">

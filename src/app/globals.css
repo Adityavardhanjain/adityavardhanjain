@@ -296,17 +296,105 @@ button {
 }
 
 .site-nav__mobile a {
-  padding: 10px 4px;
-  font-size: 0.96rem;
+  padding: 12px 4px;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--ink-2);
-  border-bottom: 1px solid rgba(31, 43, 63, 0.5);
+  border-bottom: 1px solid var(--border);
 }
 
-.site-nav__mobile a:last-child {
+.site-nav__mobile > a:last-child {
   border-bottom: none;
   color: var(--accent);
   font-weight: 600;
+}
+
+.site-nav__mobile-social {
+  display: flex;
+  gap: 8px;
+  padding: 10px 0 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav__mobile-social a {
+  flex: 1;
+  text-align: center;
+  padding: 10px 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+/* Phone-only alternates for wide diagrams (hidden on larger screens) */
+.wiki-preview__svg.wiki-preview__svg--mobile,
+.linkadin-steps {
+  display: none;
+}
+
+.linkadin-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.linkadin-steps li {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+}
+
+.linkadin-steps li.is-final {
+  border-color: var(--accent);
+}
+
+.linkadin-steps__num {
+  flex-shrink: 0;
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: slashed-zero;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding-top: 1px;
+}
+
+.linkadin-steps strong {
+  display: block;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.linkadin-steps p {
+  margin: 4px 0 6px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.linkadin-steps code {
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+
+.linkadin-steps li.is-final code {
+  color: var(--accent);
+}
+
+.linkadin-steps li.linkadin-steps__aside {
+  display: block;
+  padding: 10px 14px;
+  border-style: dashed;
+  background: transparent;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--accent);
 }
 
 /* ==========================================================================
@@ -1660,49 +1748,73 @@ button {
 }
 
 @media (max-width: 560px) {
+  /* ---- Navbar: brand + theme + menu only; socials move into the drawer ---- */
   .site-nav__inner {
-    padding: 0 14px;
+    padding: 0 12px 0 16px;
     gap: 8px;
   }
 
   .site-nav__left {
     gap: 0;
+    min-width: 0;
   }
 
   .site-nav__brand {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .site-nav__right {
-    gap: 6px;
+    gap: 8px;
     flex-shrink: 0;
   }
 
   .site-nav__icons {
-    gap: 2px;
+    gap: 0;
   }
 
-  .site-nav__icons a {
-    min-width: 38px;
-    min-height: 38px;
-  }
-
-  .site-nav__theme {
-    width: 38px;
-    height: 38px;
-  }
-
+  .site-nav__icons a,
   .site-nav__icons .site-nav__resume {
     display: none;
   }
 
-  .site-main {
-    padding: calc(var(--nav-h) + 4px) 16px 36px;
+  .site-nav__theme,
+  .site-nav__burger {
+    width: 44px;
+    height: 44px;
   }
 
+  .site-nav__mobile {
+    padding: 8px 16px 16px;
+  }
+
+  /* ---- Rhythm ---- */
+  .site-main {
+    padding: calc(var(--nav-h) + 4px) 16px 24px;
+  }
+
+  .section {
+    padding: 52px 0 4px;
+  }
+
+  .section__header {
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .section__header h2 {
+    font-size: 1.6rem;
+  }
+
+  /* ---- Hero: words + CTAs first, interactive orb after ---- */
   .hero {
-    gap: 16px;
-    padding: 12px 0 24px;
+    gap: 28px;
+    padding: 28px 0 8px;
+  }
+
+  .hero__content {
+    order: -1;
   }
 
   .hero__canvas {
@@ -1710,68 +1822,319 @@ button {
   }
 
   .neural-wrap {
-    width: min(100%, 212px);
-    gap: 8px;
+    width: min(100%, 264px);
+    gap: 6px;
+  }
+
+  .neural-hud {
+    min-height: 0;
   }
 
   .hero__title {
-    margin-bottom: 8px;
-    font-size: 2.3rem;
+    margin-bottom: 10px;
+    font-size: 2.5rem;
   }
 
   .hero__subtitle {
-    margin-bottom: 10px;
-    font-size: 1.08rem;
+    margin-bottom: 12px;
+    font-size: 1.15rem;
   }
 
   .hero__bio {
-    margin-bottom: 18px;
-    font-size: 0.93rem;
-    line-height: 1.56;
+    margin-bottom: 22px;
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  .hero__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
 
   .btn {
-    padding: 10px 16px;
-    font-size: 0.9rem;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 10px;
+    font-size: 0.92rem;
   }
 
-  .project-cards,
-  .moments-grid,
-  .exp-photos {
+  /* ---- About ---- */
+  .about-grid {
+    gap: 28px;
+  }
+
+  .about-copy p {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .tech-grid {
     grid-template-columns: 1fr;
+    gap: 8px;
   }
 
-  .spotlight__bar {
-    flex-direction: column;
-    align-items: stretch;
+  .about-portrait {
+    justify-content: center;
+    padding-right: 12px;
   }
 
-  .spotlight__tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+  .portrait-frame {
+    max-width: 250px;
   }
 
-  .spotlight__tabs::-webkit-scrollbar {
+  /* ---- Experience: 2×2 tab grid so every company is visible ---- */
+  .exp-tabs {
+    gap: 18px;
+  }
+
+  .exp-tabs__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    overflow: visible;
+    border-bottom: none;
+  }
+
+  .exp-tab {
+    padding: 11px 8px;
+    min-height: 44px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+  }
+
+  .exp-tab.is-active {
+    border-color: var(--accent-border);
+  }
+
+  .exp-tab.is-active::before {
     display: none;
   }
 
+  .exp-panel__head h3 {
+    font-size: 1.1rem;
+    line-height: 1.35;
+  }
+
+  .exp-panel__meta {
+    margin-bottom: 16px;
+    font-size: 0.8rem;
+  }
+
+  .exp-bullets {
+    gap: 12px;
+  }
+
+  .exp-bullets li {
+    padding-left: 18px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* ---- Projects spotlight ---- */
+  .spotlight {
+    margin-bottom: 24px;
+  }
+
+  .spotlight__bar {
+    padding: 8px;
+  }
+
+  .spotlight__tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .spotlight__tab {
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .spotlight__tab-num,
   .spotlight__arrows {
-    align-self: flex-end;
+    display: none;
+  }
+
+  .spotlight__stage {
+    padding: 10px;
   }
 
   .spotlight__info {
     padding: 18px 16px 20px;
   }
 
+  .spotlight__head h3 {
+    font-size: 1.3rem;
+  }
+
+  .spotlight__summary {
+    font-size: 0.95rem;
+  }
+
+  .spotlight__meta-grid {
+    gap: 14px;
+    padding: 14px;
+  }
+
+  /* WikiCrawl embed */
+  .embed-bar {
+    padding: 10px 12px;
+  }
+
+  .embed-host {
+    display: none;
+  }
+
+  .embed-frame:not(.is-live) .embed-controls {
+    display: none;
+  }
+
+  .embed-seeds {
+    flex-wrap: nowrap;
+    padding: 10px 0 10px 12px;
+  }
+
+  .embed-seeds__label {
+    display: none;
+  }
+
+  .embed-seeds__list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-right: 12px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+
+  .embed-seeds__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .embed-seed {
+    min-height: 40px;
+    padding: 8px 12px;
+  }
+
   .embed-viewport {
-    min-height: 290px;
+    min-height: 0;
+  }
+
+  .wiki-preview__svg.wiki-preview__svg--desktop {
+    display: none;
+  }
+
+  .wiki-preview__svg.wiki-preview__svg--mobile {
+    display: block;
+    max-height: none;
+  }
+
+  .wiki-preview__footer {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+  }
+
+  .wiki-preview__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wiki-preview__actions .neural-btn {
+    justify-content: center;
+    min-height: 44px;
+    border-radius: var(--radius-sm);
   }
 
   .embed-iframe {
-    height: 340px;
+    height: 380px;
+  }
+
+  /* LinkAdin: vertical step list instead of the tiny wide diagram */
+  .figure-plate {
+    display: none;
+  }
+
+  .linkadin-steps {
+    display: flex;
+  }
+
+  /* ---- More builds ---- */
+  .project-cards,
+  .exp-photos {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .project-card {
+    padding: 20px;
+  }
+
+  .project-card__top {
+    margin-bottom: 14px;
+  }
+
+  /* ---- Research ---- */
+  .research-card,
+  .credential-box {
+    padding: 20px;
+  }
+
+  .research-card__link {
+    overflow-wrap: anywhere;
+  }
+
+  /* ---- Moments: compact 2-column gallery ---- */
+  .moments-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .moment-card__img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .moment-card figcaption {
+    padding: 8px 10px;
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  /* ---- Footer ---- */
+  .site-footer {
+    margin-top: 32px;
+    padding: 24px 16px 40px;
+  }
+
+  .site-footer__links {
+    gap: 4px 8px;
+  }
+
+  .site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero__title {
+    font-size: 2.2rem;
+  }
+
+  .hero__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .moment-card figcaption {
+    font-size: 0.76rem;
   }
 }
 

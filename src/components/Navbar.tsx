@@ -127,6 +127,17 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
+          <div className="site-nav__mobile-social">
+            <a href="mailto:jainadityavardhan@gmail.com" onClick={() => setMenuOpen(false)}>
+              Email
+            </a>
+            <a href="https://github.com/adityavardhanjain" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>
+              GitHub
+            </a>
+            <a href="https://linkedin.com/in/adityavardhanjain" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>
+              LinkedIn
+            </a>
+          </div>
           <a
             href="/Adityavardhan_Jain.pdf"
             target="_blank"

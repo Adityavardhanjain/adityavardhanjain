@@ -177,7 +177,7 @@ export default function WikiCrawlFrame() {
       : 'Loading live app…';
 
   return (
-    <div className="embed-frame">
+    <div className={`embed-frame${liveMounted ? ' is-live' : ''}`}>
       <div className="embed-bar">
         <div className="embed-title">
           <span className="embed-status" aria-live="polite">
@@ -233,7 +233,7 @@ export default function WikiCrawlFrame() {
           <div className="wiki-preview">
             <svg
               viewBox="0 0 860 380"
-              className="wiki-preview__svg"
+              className="wiki-preview__svg wiki-preview__svg--desktop"
               role="img"
               aria-label={`Wikipedia knowledge graph preview starting from ${preview.center}`}
             >
@@ -306,6 +306,93 @@ export default function WikiCrawlFrame() {
                 textAnchor="middle"
                 fill="var(--ink)"
                 fontSize="12.5"
+                fontWeight="700"
+                fontFamily="var(--font-sans), system-ui, sans-serif"
+              >
+                {preview.center}
+              </text>
+            </svg>
+
+            {/* Compact phone layout: narrower canvas, larger labels, second-hop nodes as dots */}
+            <svg
+              viewBox="0 0 360 340"
+              className="wiki-preview__svg wiki-preview__svg--mobile"
+              role="img"
+              aria-label={`Wikipedia knowledge graph preview starting from ${preview.center}`}
+            >
+              <circle cx="180" cy="176" r="72" fill="none" stroke="var(--border)" strokeDasharray="4 6" />
+              <circle cx="180" cy="176" r="140" fill="none" stroke="var(--border)" strokeOpacity="0.6" />
+
+              {preview.edges.map(([aIdx, bIdx]) => {
+                const mx = (x: number) => 180 + (x - 430) * 0.5;
+                const my = (y: number) => 36 + (y - 66) * 1.13;
+                const ax = aIdx === -1 ? 180 : mx(preview.nodes[aIdx].x);
+                const ay = aIdx === -1 ? 176 : my(preview.nodes[aIdx].y);
+                const bx = bIdx === -1 ? 180 : mx(preview.nodes[bIdx].x);
+                const by = bIdx === -1 ? 176 : my(preview.nodes[bIdx].y);
+                const isRoot = aIdx === -1 || bIdx === -1;
+                return (
+                  <line
+                    key={`m-${aIdx}-${bIdx}`}
+                    x1={ax}
+                    y1={ay}
+                    x2={bx}
+                    y2={by}
+                    stroke={isRoot ? 'var(--accent)' : 'var(--border-strong)'}
+                    strokeOpacity={isRoot ? 0.6 : 0.75}
+                    strokeWidth={isRoot ? 1.8 : 1.2}
+                  />
+                );
+              })}
+
+              {preview.nodes.map((node) => {
+                const x = 180 + (node.x - 430) * 0.5;
+                const y = 36 + (node.y - 66) * 1.13;
+                return (
+                  <g key={`m-${node.label}`}>
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={node.hop === 1 ? 7.5 : 5}
+                      fill={node.hop === 1 ? 'var(--bg-card)' : 'var(--bg-elevated)'}
+                      stroke={node.hop === 1 ? 'var(--accent)' : 'var(--ink-3)'}
+                      strokeWidth={node.hop === 1 ? 2.2 : 1.6}
+                    />
+                    {node.hop === 1 && (
+                      <text
+                        x={x}
+                        y={node.y > 200 ? y + 22 : y - 14}
+                        textAnchor="middle"
+                        fill="var(--ink)"
+                        fontSize="14"
+                        fontWeight="600"
+                        fontFamily="var(--font-sans), system-ui, sans-serif"
+                      >
+                        {node.label}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+
+              <circle cx="180" cy="176" r="22" fill="var(--accent-soft)" stroke="var(--accent-border)" strokeWidth="1.2" />
+              <circle cx="180" cy="176" r="10" fill="var(--accent)" />
+              <rect
+                x="74"
+                y="202"
+                width="212"
+                height="28"
+                rx="14"
+                fill="var(--bg-card)"
+                stroke="var(--accent-border)"
+                strokeWidth="1.2"
+              />
+              <text
+                x="180"
+                y="221"
+                textAnchor="middle"
+                fill="var(--ink)"
+                fontSize="14"
                 fontWeight="700"
                 fontFamily="var(--font-sans), system-ui, sans-serif"
               >

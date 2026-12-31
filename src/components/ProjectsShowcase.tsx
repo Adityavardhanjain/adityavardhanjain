@@ -82,7 +82,8 @@ export default function ProjectsShowcase() {
               className={`spotlight__tab${i === index ? ' is-active' : ''}`}
               onClick={() => setIndex(i)}
             >
-              {slide.label}
+              <span className="spotlight__tab-num">{String(i + 1).padStart(2, '0')} · </span>
+              {slide.title}
             </button>
           ))}
         </div>

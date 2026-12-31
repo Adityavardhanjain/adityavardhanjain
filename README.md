@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./profile/banner-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./profile/banner-light.svg" />
-      <img src="./profile/banner-light.svg" width="100%" alt="Hi, adi here — Adityavardhan Jain, Engineering Analyst at Google" />
+      <img src="./profile/banner-light.svg" width="100%" alt="Hi, adi here — Adityavardhan Jain, Data Analytics Apprentice at Google" />
     </picture>
   </a>
 
@@ -25,7 +25,7 @@
   </p>
 
   <p>
-    Engineering Analyst (Data Analytics Apprentice) at <strong>Google</strong> (gTech Ads CX, Apps), contributing to Adtech troubleshooting, CX automation, and Agentic AI.<br />
+    Working at <strong>Google</strong> as a Data Analytics Apprentice in gTech Ads CX, contributing to engineering, analytics, Adtech troubleshooting, CX automation, and Agentic AI.<br />
     ACM-published author · SIH 2023 Winner · Anthropic Certified AI Architect (CCAR-F) · Google Certified Advanced Data Analyst.
   </p>
 </div>
@@ -73,8 +73,8 @@
 ### `/` notes &amp; recognition
 
 - **Published** — *A Method for Doctor's Handwritten Text Recognition by Utilizing Deep Learning and Ambiguity Handling*, ACM Digital Library, Jun 2026 ([`DOI`](https://doi.org/10.1145/3793449.3793517)) · *Neural Signatures of Eye Blinking: EEG Analysis for Inferencing Complex Cognitive Processes*, Best Paper at ACET-25.
-- **Work** — CX automation (`60%` IRT, `50%` Reopen Rate, `+2pp` sentiment), deterministic NL2SQL (`0.95` determinism, `92%` accuracy), and Agentic AI evaluation benchmarks at **Google**; Azure Databricks &amp; GCP analytics automation (`60%` effort cut, `30%` fewer discrepancies) at **Tatvic**; `YOLOv11` road perception (`95%` mAP) at **Codenscious**.
-- **Honours &amp; Certifications** — Smart India Hackathon 2023 Winner (Ministry of Defence) · 3× Google Peer Bonuses · Tatvic Spot Award · GDSC &amp; CodeChef IIST Lead · **Google Advanced Data Analytics Professional**, **Anthropic CCAR-F**, and **Google AI Professional**.
+- **Work** — Customer support automations, deterministic NL2SQL validation (`SQLGlot` AST auditing + semantic checks), and multi-agent AI evaluation benchmarks at **Google**; Azure Databricks &amp; GCP analytics automation (`60%` effort cut, `30%` fewer discrepancies) at **Tatvic**; `YOLOv11` road perception (`95%` mAP) at **Codenscious**.
+- **Honours &amp; Certifications** — Smart India Hackathon 2023 Winner (Ministry of Defence) · Tatvic Spot Award · GDSC &amp; CodeChef IIST Lead · **Google Advanced Data Analytics Professional**, **Anthropic CCAR-F**, and **Google AI Professional**.
 
 <br />
 
@@ -104,5 +104,6 @@
 <br />
 
 <div align="center">
-  <sub><strong>Adityavardhan Jain</strong> · B.Tech. AI &amp; ML · Hyderabad, India · <a href="https://adityavardhanjain.vercel.app/">adityavardhanjain.vercel.app</a></sub>
+  <sub><strong>Adityavardhan Jain</strong> · B.Tech. AI &amp; ML · Hyderabad, India · <a href="https://adityavardhanjain.vercel.app/">adityavardhanjain.vercel.app</a></sub><br />
+  <sub>Views and opinions expressed here are my own and not those of my employer.</sub>
 </div>
