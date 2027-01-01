@@ -13,8 +13,8 @@
     <a href="https://adityavardhanjain.vercel.app/">
       <img src="https://img.shields.io/badge/Portfolio-adityavardhanjain.vercel.app-b86b00?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio" />
     </a>
-    <a href="https://adityavardhanjain.vercel.app/Adityavardhan_Jain.pdf">
-      <img src="https://img.shields.io/badge/Resume-PDF-161a22?style=flat-square&logo=adobeacrobatreader&logoColor=white" alt="Resume PDF" />
+    <a href="https://adityavardhanjain.vercel.app/resume">
+      <img src="https://img.shields.io/badge/Resume-LaTeX_·_1_Page-161a22?style=flat-square&logo=latex&logoColor=white" alt="Resume" />
     </a>
     <a href="https://www.linkedin.com/in/adityavardhanjain/">
       <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" />

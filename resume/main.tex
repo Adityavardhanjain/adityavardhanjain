@@ -1,0 +1,140 @@
+\documentclass[letterpaper,9pt]{extarticle}
+
+% ---------- PACKAGES ----------
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=0.55in,top=0.4in,bottom=0.4in]{geometry}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true, urlcolor=blue, linkcolor=blue, citecolor=blue]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue,
+    linkcolor=blue,
+    citecolor=blue
+}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\parindent}{0pt}
+\linespread{1.02}
+
+% ---------- FORMATTING ----------
+\titleformat{\section}{\scshape\large\bfseries}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{5pt}{3.5pt}
+\setlist[itemize]{leftmargin=0.16in,itemsep=1pt,topsep=2pt,parsep=0pt,partopsep=0pt,
+  label=$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+% {Title}{Dates}{Organisation}{Location}
+\newcommand{\role}[4]{%
+  \textbf{#1} $|$ \textit{#3}, #4\hfill #2\par}
+% {Heading}{Date}
+\newcommand{\project}[2]{#1\hfill #2\par}
+\newcommand{\entrygap}{\par\addvspace{3.5pt}}
+\newcommand{\weblink}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\begin{document}
+
+% ---------- HEADER ----------
+\begin{center}
+  {\LARGE\bfseries Adityavardhan Jain}\\[4pt]
+  \footnotesize Hyderabad, India $|$ +91 83199 63737 $|$
+  \href{mailto:jainadityavardhan@gmail.com}{\underline{jainadityavardhan@gmail.com}}
+  \\[2pt]
+  \href{https://adityavardhanjain.vercel.app/}{\underline{adityavardhanjain.vercel.app}} $|$
+  \href{https://github.com/adityavardhanjain}{\underline{github.com/adityavardhanjain}} $|$
+  \href{https://www.linkedin.com/in/adityavardhanjain}{\underline{linkedin.com/in/adityavardhanjain}}
+\end{center}
+
+% ---------- SUMMARY ----------
+\section{Summary}
+% Role-specific swaps (replace the two lines below):
+% AI/ML: Data Analytics Apprentice at Google building deterministic validation for LLM-based text-to-SQL, with computer vision (YOLOv11, 95\% mAP) and EEG deep-learning research experience. ACM-published author.
+% Data Analyst: Data Analytics Apprentice at Google, previously Digital Analyst delivering 4--5\% conversion lift and 60\% less manual reporting using SQL, BigQuery and GA4.
+% Data Science: Data Analytics Apprentice at Google with experience in statistical analysis, machine learning and research across analytics, vision and EEG data. ACM-published author.
+Working at Google as a Data Analytics Apprentice in gTech Ads CX, contributing to engineering, analytics, Adtech troubleshooting, CX automation, and Agentic AI, with professional experience in digital analytics, computer vision development, and data science research. ACM-published author and SIH Winner. Anthropic Certified AI Architect and Google Certified Advanced Data Analyst.
+
+% ---------- SKILLS ----------
+\section{Technical Skills}
+\textbf{Languages:} Python, SQL (BigQuery, SQLite), R, C++, Bash, HTML, NextJS, TypeScript; Data Structures \& Algorithms\par\vspace{1.5pt}
+\textbf{ML \& GenAI:} AI System Design, PyTorch, TensorFlow, Scikit-learn, OpenCV, YOLO, NLP, OCR, LLMs, Transformers, Agentic AI, RAG, Embeddings, Vector Databases, Prompt Engineering, LLM Evaluation\par\vspace{1.5pt}
+\textbf{Data \& Analytics:} Pandas, NumPy, PySpark, Hadoop, ETL, Statistical Modeling, Hypothesis Testing, Regression, Attribution, Cohort \& Funnel Analysis, GA4, Tableau, Looker Studio, Matplotlib, Seaborn, Excel\par\vspace{1.5pt}
+\textbf{Engineering \& Cloud:} System Design, Distributed Systems, FastAPI, Flask, Pydantic, REST APIs, SQLGlot, AST Auditing, Docker, CI/CD, MLOps, Git, Linux, GCP, Azure Databricks, n8n, Google Antigravity (agy), Google AI Studio\par\vspace{1.5pt}
+\textbf{Specialized:} EEG Signal Processing, Brain-Computer Interfaces, ROS2, SLAM, SKAdNetwork Measurement
+
+% ---------- EXPERIENCE ----------
+\section{Experience}
+
+\role{Data Analytics Apprentice}{Mar 2026 -- Present}{Google (gTech Ads Customer Experience, Apps)}{Hyderabad}
+\begin{itemize}
+  \item Diagnosed and resolved technical escalations across Smart Bidding, Measurement, Conversion Tracking, Attribution, Performance fluctuations, and SKAdNetwork through root-cause analysis and configuration audits.
+  \item Built customer support automations that streamlined troubleshooting workflows, reducing response times and ticket reopen rates while improving advertiser sentiment.
+  \item Developed a deterministic NL2SQL validation library (SQLGlot AST auditing and semantic checks) integrated into conversational analytics and testing pipelines to improve accuracy and consistency in agentic SQL generation.
+  \item Monitored support queue health and capacity trends across advertiser segments to surface anomalies and address unassigned aging cases.
+  \item Designed benchmarks, evaluators, and a semantic validation layer for multi-agent AI workflows.
+\end{itemize}
+
+\entrygap
+\role{Digital Analyst}{Dec 2024 -- Mar 2026}{Tatvic Analytics}{Ahmedabad}
+\begin{itemize}
+  \item Lifted conversion rates \textbf{4--5\%} by analyzing multi-channel customer journeys in GA4, Looker Studio and BigQuery (GCP).
+  \item Cut manual cross data lake reporting and analytics effort \textbf{60\%} by automating advanced workflows on Azure Databricks and Google Cloud.
+  \item Reduced data discrepancies \textbf{30\%} and pipeline latency \textbf{12\%} through quality audits and pipeline optimization.
+  \item Delivered \textbf{10+ studies} in attribution, cohort and funnel analysis; earned a Spot Award for consulting critical clients from LeadGen, E-Commerce and Publisher segments.
+\end{itemize}
+
+\entrygap
+\role{Computer Vision and Data Engineer}{Jul 2024 -- Dec 2024}{Codenscious Technologies}{Indore}
+\begin{itemize}
+  \item Achieved \textbf{95\% mAP} in pothole detection by developing \textit{Legolas}, a YOLOv11 system with geospatial tagging.
+  \item Engineered a vision pipeline for \textbf{50K+ images}, combining deep learning, IoT data and analytics dashboards.
+  \item Assessed localization accuracy and deep-learning applicability through SLAM research and ROS2 simulations.
+\end{itemize}
+
+\entrygap
+\role{Data Science Research Intern}{Jul 2023 -- Jul 2024}{Center of Advanced Research and Engineering, IIST}{Indore}
+\begin{itemize}
+  \item Studied cognitive effects of voluntary actions by applying signal processing, deep learning and statistics to EEG data.
+\end{itemize}
+
+% ---------- PROJECTS ----------
+\section{Projects}
+\project{\weblink{https://wiki-crawl.vercel.app/}{\textbf{Wiki Crawl}} $|$ \textit{Knowledge Graph \& Web Crawler}}{Sep 2026}
+\begin{itemize}
+  \item Mapped Wikipedia pages as an interactive graph by building a crawler with caching and scalable rendering. 40+ stars on GitHub.
+\end{itemize}
+\entrygap
+\project{\weblink{https://youtu.be/4zTdjzhOBEI}{\textbf{NeuroTetris}} $|$ \textit{BCI-Controlled Game, Python}}{Aug 2023 -- Jun 2024}
+\begin{itemize}
+  \item Reached \textbf{80\% win/loss prediction accuracy} by building a real time gameplay, feature-extraction and ML pipeline.
+\end{itemize}
+
+% ---------- PUBLICATION ----------
+\section{Publication}
+\project{\weblink{https://dl.acm.org/doi/10.1145/3793449.3793517}{\textbf{A Method for Doctor's Handwritten Text Recognition by Utilizing Deep Learning and Ambiguity Handling}}}{}
+\begin{itemize}
+  \item \textit{ACM Digital Library, Jun 2026.} Co-authored and presented research applying computer vision, OCR and NLP to medical records.
+\end{itemize}
+
+% ---------- EDUCATION ----------
+\section{Education}
+\role{B.Tech., AI \& Machine Learning (CGPA 8.03/10)}{May 2025}{Indore Institute of Science and Technology}{Indore}
+
+% ---------- AWARDS ----------
+\section{Awards, Leadership \& Certifications}
+\begin{itemize}
+  \item \textbf{Winner, Smart India Hackathon 2023} (Software): Ministry of Defence's Human Target Detection, Tracking and Pose Estimation problem statement.
+  \item \textbf{Best Paper Award, ACET-25:} ``Neural Signatures of Eye Blinking: EEG Analysis for Inferencing Complex Cognitive Processes.''
+  \item \textbf{Google Developer Student Clubs Lead} (2023--24); \textbf{CodeChef IIST Chapter Lead} (2024--25).
+  \item \textbf{Certifications:} \href{https://www.coursera.org/account/accomplishments/specialization/XCOAZVR5MAPX}{Google Advanced Data Analytics Professional}, \href{https://www.credly.com/badges/e1ad8705-de9f-4c93-8f81-3d605d44a65a/linked_in_profile}{Anthropic's Claude Certified Architect -- Foundations (CCAR-F)} and Google AI Professional
+\end{itemize}
+
+\end{document}

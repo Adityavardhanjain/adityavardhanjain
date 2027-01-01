@@ -59,6 +59,7 @@ export default function NeuralCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const [mode, setMode] = useState<Mode>('ambient');
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(1);
   const [timeLeft, setTimeLeft] = useState(30);
@@ -125,7 +126,13 @@ export default function NeuralCanvas() {
     s.targets = [];
     s.floatTexts = [];
     setMode('ambient');
+    setMobileOpen(false);
   }, []);
+
+  const launchMobileGame = useCallback(() => {
+    setMobileOpen(true);
+    startGame();
+  }, [startGame]);
 
   // Escape exits game mode cleanly
   useEffect(() => {
@@ -699,7 +706,17 @@ export default function NeuralCanvas() {
   }, []);
 
   return (
-    <div className="neural-wrap">
+    <div className={`neural-wrap${mobileOpen ? ' is-mobile-open' : ''}`}>
+      <button
+        type="button"
+        className="neural-mobile-trigger"
+        onClick={launchMobileGame}
+      >
+        <span className="neural-mobile-trigger__dot" aria-hidden="true" />
+        <span>Play Synapse Lock mini-game</span>
+        <span aria-hidden="true">→</span>
+      </button>
+
       <div className={`neural-stage${mode === 'playing' ? ' is-playing' : ''}`}>
         <canvas
           ref={canvasRef}

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import NeuralCanvas from '@/components/NeuralCanvas';
 import ExperienceTabs from '@/components/ExperienceTabs';
@@ -48,31 +49,31 @@ const PROJECT_CARDS: {
 const MOMENTS = [
   {
     src: '/images/google-office.jpg',
-    alt: 'Adityavardhan Jain at the Google office',
+    alt: 'Adityavardhan Jain at the Google Hyderabad office',
     caption: 'Google Hyderabad — gTech Ads CX, Apps',
     pos: '50% 50%',
   },
   {
     src: '/images/google-session.jpg',
-    alt: 'Speaking at a Google India Apprenticeships session',
+    alt: 'Adityavardhan Jain speaking at a Google India Apprenticeships session',
     caption: 'Speaking at Google India Apprenticeships',
     pos: '50% 72%',
   },
   {
     src: '/images/bci-gear.jpg',
-    alt: 'Fitted with the OpenBCI UltraCortex EEG headset',
+    alt: 'Adityavardhan Jain fitted with the OpenBCI UltraCortex EEG headset',
     caption: 'Calibrating the OpenBCI headset for NeuroTetris',
     pos: '50% 30%',
   },
   {
     src: '/images/sih-winner.jpg',
-    alt: 'Holding the Smart India Hackathon 2023 trophy and prize cheque',
+    alt: 'Adityavardhan Jain holding the Smart India Hackathon 2023 trophy',
     caption: 'Smart India Hackathon 2023 — National Winner (MoD)',
     pos: '50% 18%',
   },
   {
     src: '/images/legolas-team.jpg',
-    alt: 'With the engineering team holding the Legolas edge-vision hardware',
+    alt: 'Adityavardhan Jain with the engineering team holding the Legolas hardware',
     caption: 'Team & hardware prototype for Legolas',
     pos: '50% 0%',
   },
@@ -102,9 +103,12 @@ export default function Home() {
 
           <div className="hero__content">
             <h1 className="hero__title">
-              Hi, <span className="accent">adi</span> here
-              <span className="hero__cursor" aria-hidden="true">
-                |
+              <span className="hero__kicker">Adityavardhan Jain · Google Ads CX</span>{' '}
+              <span className="hero__greeting">
+                Hi, <span className="accent">adi</span> here
+                <span className="hero__cursor" aria-hidden="true">
+                  |
+                </span>
               </span>
             </h1>
 
@@ -114,20 +118,15 @@ export default function Home() {
 
             <p className="hero__bio">
               Working at Google as a Data Analytics Apprentice in gTech Ads CX, contributing to
-              engineering, analytics, Adtech troubleshooting, CX automation, and Agentic AI. ACM-published
-              author, Smart India Hackathon Winner, Anthropic Certified AI Architect, and Google
-              Certified Advanced Data Analyst.
+              engineering, analytics, Adtech troubleshooting, CX automation, and Agentic AI.
+              ACM-published author, Smart India Hackathon Winner, Anthropic Certified AI Architect,
+              and Google Certified Advanced Data Analyst.
             </p>
 
             <div className="hero__actions">
-              <a
-                className="btn btn--primary"
-                href="/Adityavardhan_Jain.pdf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Resume (PDF) ↗
-              </a>
+              <Link className="btn btn--primary" href="/resume">
+                Resume →
+              </Link>
               <a className="btn btn--ghost" href="#projects">
                 View projects ↓
               </a>
@@ -146,17 +145,18 @@ export default function Home() {
           <div className="about-grid">
             <div className="about-copy">
               <p>
-                I&apos;m a <strong>Data Analytics Apprentice</strong> on{' '}
+                I&apos;m <strong>Adityavardhan Jain</strong>, a{' '}
+                <strong>Data Analytics Apprentice</strong> on{' '}
                 <strong className="accent">Google&apos;s</strong> Customer Experience team (gTech
                 Ads CX, Apps) in Hyderabad, where I work on engineering and analytics
                 projects—building deterministic NL2SQL validation libraries, agentic evaluation
                 benchmarks, and customer support automations alongside Adtech root-cause analysis.
               </p>
               <p>
-                I graduated with a <strong>B.Tech. in AI &amp; Machine Learning</strong> (CGPA
-                8.03/10) from Indore Institute of Science and Technology, with prior experience
-                across digital analytics on Azure Databricks &amp; GCP (Tatvic), edge YOLOv11
-                computer vision (Codenscious), and EEG cognitive research (CARE · IIST).
+                I graduated with a <strong>B.Tech. in AI &amp; Machine Learning</strong>{' '}
+                (CGPA 8.03/10) from Indore Institute of Science and Technology, with prior
+                experience across digital analytics on Azure Databricks &amp; GCP (Tatvic), edge
+                YOLOv11 computer vision (Codenscious), and EEG cognitive research (CARE · IIST).
               </p>
 
               <p className="about-stack-label">Core stack &amp; domains:</p>
@@ -171,10 +171,10 @@ export default function Home() {
               <div className="portrait-frame">
                 <Image
                   src="/images/portrait.jpg"
-                  alt="Portrait of Adityavardhan Jain"
+                  alt="Adityavardhan Jain — Data Analytics Apprentice at Google"
                   fill
                   priority
-                  sizes="(max-width: 780px) 280px, 320px"
+                  sizes="(max-width: 640px) 112px, 320px"
                   style={{ objectFit: 'cover', objectPosition: '50% 18%' }}
                 />
               </div>
@@ -210,8 +210,8 @@ export default function Home() {
                   <svg
                     className="project-card__folder"
                     viewBox="0 0 24 24"
-                    width="24"
-                    height="24"
+                    width="22"
+                    height="22"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.7"
@@ -386,7 +386,7 @@ export default function Home() {
                     src={item.src}
                     alt={item.alt}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 330px"
+                    sizes="(max-width: 640px) 50vw, (max-width: 960px) 50vw, 330px"
                     style={{ objectFit: 'cover', objectPosition: item.pos }}
                   />
                 </div>
@@ -402,15 +402,13 @@ export default function Home() {
         <p>Views and opinions expressed on this site are my own and not those of my employer.</p>
         <div className="site-footer__links">
           <a href="mailto:jainadityavardhan@gmail.com">Email</a>
-          <a href="https://github.com/adityavardhanjain" target="_blank" rel="noreferrer">
+          <a href="https://github.com/adityavardhanjain" target="_blank" rel="me noreferrer">
             GitHub
           </a>
-          <a href="https://linkedin.com/in/adityavardhanjain" target="_blank" rel="noreferrer">
+          <a href="https://www.linkedin.com/in/adityavardhanjain" target="_blank" rel="me noreferrer">
             LinkedIn
           </a>
-          <a href="/Adityavardhan_Jain.pdf" target="_blank" rel="noreferrer">
-            Resume
-          </a>
+          <Link href="/resume">Resume</Link>
         </div>
       </footer>
     </>

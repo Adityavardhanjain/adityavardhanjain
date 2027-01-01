@@ -5,6 +5,7 @@ import { useState } from 'react';
 interface Role {
   id: string;
   tab: string;
+  shortTab: string;
   role: string;
   company: string;
   location: string;
@@ -17,6 +18,7 @@ const ROLES: Role[] = [
   {
     id: 'google',
     tab: 'Google',
+    shortTab: 'Google',
     role: 'Data Analytics Apprentice',
     company: 'Google (gTech Ads Customer Experience, Apps)',
     location: 'Hyderabad',
@@ -33,6 +35,7 @@ const ROLES: Role[] = [
   {
     id: 'tatvic',
     tab: 'Tatvic Analytics',
+    shortTab: 'Tatvic',
     role: 'Digital Analyst',
     company: 'Tatvic Analytics',
     location: 'Ahmedabad',
@@ -47,6 +50,7 @@ const ROLES: Role[] = [
   {
     id: 'codenscious',
     tab: 'Codenscious',
+    shortTab: 'Codenscious',
     role: 'Computer Vision & Data Engineer',
     company: 'Codenscious Technologies',
     location: 'Indore',
@@ -60,6 +64,7 @@ const ROLES: Role[] = [
   {
     id: 'care',
     tab: 'CARE · IIST',
+    shortTab: 'CARE',
     role: 'Data Science Research Intern',
     company: 'Center of Advanced Research & Engineering, IIST',
     location: 'Indore',
@@ -91,7 +96,8 @@ export default function ExperienceTabs() {
               className={`exp-tab${selected ? ' is-active' : ''}`}
               onClick={() => setActiveId(item.id)}
             >
-              {item.tab}
+              <span className="exp-tab__full">{item.tab}</span>
+              <span className="exp-tab__short">{item.shortTab}</span>
             </button>
           );
         })}
@@ -105,7 +111,8 @@ export default function ExperienceTabs() {
       >
         <div className="exp-panel__head">
           <h3>
-            {current.role} <span className="accent">@ {current.company}</span>
+            <span className="exp-panel__role">{current.role}</span>{' '}
+            <span className="exp-panel__company accent">@ {current.company}</span>
           </h3>
           <p className="exp-panel__meta">
             <span>{current.period}</span>
