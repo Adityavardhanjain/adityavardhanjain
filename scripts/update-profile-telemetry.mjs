@@ -1,12 +1,17 @@
 import { execFileSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+
+const PLUGIN_GH = '/home/aditya/.gemini/config/plugins/github/skills/github/scripts/gh';
 
 function resolveToken() {
   if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
   if (process.env.GH_TOKEN) return process.env.GH_TOKEN;
   try {
-    return execFileSync('gh', ['auth', 'token'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return execFileSync('gh', ['auth', 'token'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
   } catch {
     return '';
   }
@@ -51,26 +56,53 @@ const LANG_ALIASES = {
   TSQL: 'SQL',
 };
 
-async function fetchRepoTelemetry() {
-  if (TOKEN) {
-    const query = `
-      query($login: String!) {
-        user(login: $login) {
-          repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
-            totalCount
-            nodes {
-              stargazerCount
-              languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
-                edges {
-                  size
-                  node { name }
-                }
-              }
+const GRAPHQL_QUERY = `
+  query($login: String!) {
+    user(login: $login) {
+      repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+        totalCount
+        nodes {
+          stargazerCount
+          languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+            edges {
+              size
+              node { name }
             }
           }
         }
       }
-    `;
+    }
+  }
+`;
+
+function aggregateGraphqlRepos(json) {
+  const repos = json?.data?.user?.repositories;
+  if (!repos) {
+    throw new Error(`Unexpected GraphQL payload: ${JSON.stringify(json)}`);
+  }
+
+  let stars = 0;
+  const totals = new Map();
+  for (const repo of repos.nodes) {
+    stars += repo.stargazerCount || 0;
+    for (const edge of repo.languages?.edges || []) {
+      const raw = edge.node?.name;
+      if (!raw || EXCLUDED_LANGS.has(raw)) continue;
+      const name = LANG_ALIASES[raw] || raw;
+      totals.set(name, (totals.get(name) || 0) + (edge.size || 0));
+    }
+  }
+  return { repoCount: repos.totalCount, stars, totals };
+}
+
+async function fetchRepoTelemetry() {
+  const jsonFlagIdx = process.argv.indexOf('--graphql-json');
+  if (jsonFlagIdx !== -1 && process.argv[jsonFlagIdx + 1]) {
+    const raw = readFileSync(process.argv[jsonFlagIdx + 1], 'utf8');
+    return aggregateGraphqlRepos(JSON.parse(raw));
+  }
+
+  if (TOKEN) {
     const res = await fetch('https://api.github.com/graphql', {
       method: 'POST',
       headers: {
@@ -78,37 +110,33 @@ async function fetchRepoTelemetry() {
         'Content-Type': 'application/json',
         'User-Agent': 'adityavardhanjain-profile-telemetry',
       },
-      body: JSON.stringify({ query, variables: { login: OWNER } }),
+      body: JSON.stringify({ query: GRAPHQL_QUERY, variables: { login: OWNER } }),
     });
     if (!res.ok) {
       throw new Error(`GitHub GraphQL failed: ${res.status} ${await res.text()}`);
     }
-    const json = await res.json();
-    const repos = json?.data?.user?.repositories;
-    if (!repos) {
-      throw new Error(`Unexpected GraphQL payload: ${JSON.stringify(json)}`);
-    }
-
-    let stars = 0;
-    const totals = new Map();
-    for (const repo of repos.nodes) {
-      stars += repo.stargazerCount || 0;
-      for (const edge of repo.languages?.edges || []) {
-        const raw = edge.node?.name;
-        if (!raw || EXCLUDED_LANGS.has(raw)) continue;
-        const name = LANG_ALIASES[raw] || raw;
-        totals.set(name, (totals.get(name) || 0) + (edge.size || 0));
-      }
-    }
-    return { repoCount: repos.totalCount, stars, totals };
+    return aggregateGraphqlRepos(await res.json());
   }
 
-  // Unauthenticated REST fallback
+  if (existsSync(PLUGIN_GH)) {
+    try {
+      const out = execFileSync(
+        PLUGIN_GH,
+        ['api', 'graphql', '-f', `query=${GRAPHQL_QUERY}`, '-F', `login=${OWNER}`],
+        { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+      );
+      return aggregateGraphqlRepos(JSON.parse(out));
+    } catch {
+      // Fall through to REST fallback if plugin wrapper lacks injected token in parent process
+    }
+  }
+
+  // Unauthenticated REST fallback (public owner repos only)
   const res = await fetch(`https://api.github.com/users/${OWNER}/repos?per_page=100&type=owner`, {
     headers: { 'User-Agent': 'adityavardhanjain-profile-telemetry' },
   });
   if (!res.ok) throw new Error(`GitHub REST failed: ${res.status}`);
-  const list = (await res.json()).filter((r) => !r.fork);
+  const list = (await res.json()).filter((r) => !r.fork && !r.private);
   let stars = 0;
   const totals = new Map();
   for (const r of list) {
@@ -142,10 +170,10 @@ function esc(str) {
 
 function renderStackSvg(mode, t) {
   const rows = [
-    ['LANGUAGES', 'Python · SQL (BigQuery, SQLite) · TypeScript · C++'],
+    ['LANGUAGES', 'Python · SQL (BigQuery) · TypeScript · Rust · C++'],
     ['AI & ML', 'Agentic AI · RAG · LLM Eval · PyTorch · OpenCV · YOLO'],
     ['DATA & CLOUD', 'GCP · Azure Databricks · PySpark · GA4 · SQLGlot'],
-    ['SYSTEMS', 'Next.js · FastAPI · Docker · Supabase · n8n · ROS2'],
+    ['SYSTEMS', 'Next.js · FastAPI · CUDA · Docker · Supabase · n8n'],
   ];
 
   const rowsSvg = rows
@@ -242,7 +270,7 @@ async function main() {
   }
 
   console.log(
-    `Generated stack & telemetry SVGs (${repoCount} repos, ${stars} stars):`,
+    `Generated stack & telemetry SVGs (${repoCount} public repos, ${stars} stars):`,
     langs.map((l) => `${l.name} ${l.pct}%`).join(', '),
   );
 }

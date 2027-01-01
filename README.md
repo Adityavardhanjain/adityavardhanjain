@@ -72,6 +72,7 @@
 
 ### `/` notes &amp; recognition
 
+- **Open-Source Systems** — [**InferX**](https://github.com/Adityavardhanjain/InferX): zero-wrapper LLM inference engine built from scratch in Rust, C++20 (`AVX2`/`F16C`/`AVX-VNNI`), and CUDA (`__dp4a`/FlashDecoding) with PagedAttention Copy-on-Write prefix caching, continuous batching, and lossless speculative decoding.
 - **Published** — *A Method for Doctor's Handwritten Text Recognition by Utilizing Deep Learning and Ambiguity Handling*, ACM Digital Library, Jun 2026 ([`DOI`](https://doi.org/10.1145/3793449.3793517)) · *Neural Signatures of Eye Blinking: EEG Analysis for Inferencing Complex Cognitive Processes*, Best Paper at ACET-25.
 - **Work** — Customer support automations, deterministic NL2SQL validation (`SQLGlot` AST auditing + semantic checks), and multi-agent AI evaluation benchmarks at **Google**; Azure Databricks &amp; GCP analytics automation (`60%` effort cut, `30%` fewer discrepancies) at **Tatvic**; `YOLOv11` road perception (`95%` mAP) at **Codenscious**.
 - **Honours &amp; Certifications** — Smart India Hackathon 2023 Winner (Ministry of Defence) · Tatvic Spot Award · GDSC &amp; CodeChef IIST Lead · **Google Advanced Data Analytics Professional**, **Anthropic CCAR-F**, and **Google AI Professional**.

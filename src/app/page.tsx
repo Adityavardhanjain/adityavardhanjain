@@ -6,7 +6,7 @@ import ExperienceTabs from '@/components/ExperienceTabs';
 import ProjectsShowcase from '@/components/ProjectsShowcase';
 
 const TECH_STACK = [
-  'Python, SQL & TypeScript',
+  'Python, SQL, TypeScript & Rust',
   'Agentic AI, RAG & LLM Eval',
   'PyTorch, OpenCV & YOLO',
   'GCP, Databricks & SQLGlot',
@@ -20,8 +20,17 @@ const PROJECT_CARDS: {
   tags: string[];
   context?: string;
   liveUrl?: string;
+  liveLabel?: string;
   codeUrl?: string;
 }[] = [
+  {
+    title: 'InferX — LLM Inference Engine',
+    description:
+      'Zero-wrapper LLM inference engine built from scratch in Rust, C++20 SIMD (AVX2/F16C/AVX-VNNI), and CUDA with PagedAttention Copy-on-Write prefix caching, continuous batching, and lossless speculative decoding.',
+    tags: ['Rust', 'C++20 SIMD', 'CUDA', 'PagedAttention', 'Speculative Decoding'],
+    context: 'Open Source',
+    codeUrl: 'https://github.com/Adityavardhanjain/InferX',
+  },
   {
     title: 'Legolas — Edge Vision',
     description:
@@ -43,6 +52,7 @@ const PROJECT_CARDS: {
     tags: ['PyTorch', 'OpenCV', 'OCR', 'NLP'],
     context: 'ACM · Jun 2026',
     liveUrl: 'https://doi.org/10.1145/3793449.3793517',
+    liveLabel: 'Read paper',
   },
 ];
 
@@ -243,7 +253,7 @@ export default function Home() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`${card.title} external link`}
-                        title="Read paper"
+                        title={card.liveLabel ?? 'Open link'}
                       >
                         <svg
                           viewBox="0 0 24 24"
