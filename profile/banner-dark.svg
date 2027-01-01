@@ -1,96 +1,27 @@
-<svg width="1200" height="300" viewBox="0 0 1200 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hi, adi here — Adityavardhan Jain, Data Analytics Apprentice at Google">
+<svg width="1200" height="310" viewBox="0 0 1200 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hi, adi here — Adityavardhan Jain, Data Analytics Apprentice at Google">
   <defs>
-    <radialGradient id="orb-glow-dark" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#f5b041" stop-opacity="0.16"/>
-      <stop offset="65%" stop-color="#f5b041" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="#0b0f17" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="eeg-fade-dark" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#f5b041" stop-opacity="0"/>
-      <stop offset="22%" stop-color="#f5b041" stop-opacity="0.85"/>
-      <stop offset="78%" stop-color="#f5b041" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#f5b041" stop-opacity="0"/>
-    </linearGradient>
+    <clipPath id="clip-banner-dark"><rect width="1200" height="310" rx="9"/></clipPath>
     <style>
-      @keyframes blinkCursor {
-        0%, 49% { opacity: 1; }
-        50%, 100% { opacity: 0; }
-      }
-      @keyframes pulseHub {
-        0%, 100% { opacity: 0.65; transform: scale(1); }
-        50% { opacity: 1; transform: scale(1.22); }
-      }
-      @keyframes orbitSpin {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
-      }
-      @keyframes orbitSpinRev {
-        from { transform: rotate(360deg); }
-        to { transform: rotate(0deg); }
-      }
-      .cursor { animation: blinkCursor 1.15s steps(2, start) infinite; }
-      .hub-a { transform-box: fill-box; transform-origin: center; animation: pulseHub 3.4s ease-in-out infinite; }
-      .hub-b { transform-box: fill-box; transform-origin: center; animation: pulseHub 4.2s ease-in-out 1.1s infinite; }
-      .orbit-cw { transform-origin: 995px 150px; animation: orbitSpin 42s linear infinite; }
-      .orbit-ccw { transform-origin: 995px 150px; animation: orbitSpinRev 30s linear infinite; }
-      @media (prefers-reduced-motion: reduce) {
-        .cursor, .hub-a, .hub-b, .orbit-cw, .orbit-ccw { animation: none; }
-      }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      .cursor { animation: blink 1.15s steps(1, end) infinite; }
+      @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
     </style>
   </defs>
-
-  <!-- Canvas -->
-  <rect width="1200" height="300" rx="12" fill="#0b0f17"/>
-  <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="11.25" stroke="#2d3e59" stroke-width="1.5"/>
-  <rect x="0" y="0" width="1200" height="4" rx="2" fill="#f5b041"/>
-
-  <!-- Right-side Neural Constellation + Dual EEG Orb (mirrors NeuralCanvas.tsx) -->
-  <g>
-    <circle cx="995" cy="150" r="126" fill="url(#orb-glow-dark)"/>
-    <circle cx="995" cy="150" r="118" stroke="#7c8da6" stroke-opacity="0.24" stroke-width="1"/>
-    <circle cx="995" cy="150" r="88" stroke="#7c8da6" stroke-opacity="0.34" stroke-width="1" stroke-dasharray="4 8" class="orbit-cw"/>
-    <path d="M 947 150 A 48 48 0 1 1 1028 184" stroke="#f5b041" stroke-opacity="0.32" stroke-width="1.2" fill="none" class="orbit-ccw"/>
-
-    <!-- Neural constellation edges -->
-    <line x1="918" y1="98" x2="972" y2="118" stroke="#7c8da6" stroke-opacity="0.35" stroke-width="1"/>
-    <line x1="972" y1="118" x2="1044" y2="86" stroke="#f5b041" stroke-opacity="0.48" stroke-width="1.2"/>
-    <line x1="972" y1="118" x2="1028" y2="188" stroke="#f5b041" stroke-opacity="0.42" stroke-width="1.2"/>
-    <line x1="1044" y1="86" x2="1084" y2="146" stroke="#7c8da6" stroke-opacity="0.35" stroke-width="1"/>
-    <line x1="1028" y1="188" x2="1084" y2="146" stroke="#f5b041" stroke-opacity="0.4" stroke-width="1.1"/>
-    <line x1="918" y1="98" x2="934" y2="192" stroke="#7c8da6" stroke-opacity="0.32" stroke-width="1"/>
-    <line x1="934" y1="192" x2="1028" y2="188" stroke="#7c8da6" stroke-opacity="0.35" stroke-width="1"/>
-    <line x1="934" y1="192" x2="982" y2="230" stroke="#7c8da6" stroke-opacity="0.3" stroke-width="1"/>
-    <line x1="982" y1="230" x2="1028" y2="188" stroke="#f5b041" stroke-opacity="0.35" stroke-width="1"/>
-
-    <!-- Dual EEG waveforms across core -->
-    <path d="M 876 150 Q 906 150 924 142 T 960 156 T 996 134 T 1032 162 T 1068 144 T 1114 150" stroke="url(#eeg-fade-dark)" stroke-width="1.9" fill="none" stroke-linecap="round"/>
-    <path d="M 886 152 Q 918 158 946 146 T 996 156 T 1048 144 T 1104 150" stroke="#7c8da6" stroke-opacity="0.28" stroke-width="1" fill="none" stroke-linecap="round"/>
-
-    <!-- Constellation nodes -->
-    <circle cx="918" cy="98" r="3" fill="#a8b4c4"/>
-    <circle cx="972" cy="118" r="5" fill="#f5b041" class="hub-a"/>
-    <circle cx="972" cy="118" r="11" stroke="#f5b041" stroke-opacity="0.35" stroke-width="1.2"/>
-    <circle cx="1044" cy="86" r="3.6" fill="#0b0f17" stroke="#f5b041" stroke-width="1.6"/>
-    <circle cx="1084" cy="146" r="3.2" fill="#a8b4c4"/>
-    <circle cx="934" cy="192" r="3" fill="#a8b4c4"/>
-    <circle cx="1028" cy="188" r="4.5" fill="#f5b041" class="hub-b"/>
-    <circle cx="1028" cy="188" r="9.5" stroke="#f5b041" stroke-opacity="0.28" stroke-width="1"/>
-    <circle cx="982" cy="230" r="2.8" fill="#0b0f17" stroke="#f5b041" stroke-width="1.4"/>
-    <circle cx="1062" cy="108" r="2" fill="#7c8da6" fill-opacity="0.6"/>
-    <circle cx="946" cy="78" r="2" fill="#7c8da6" fill-opacity="0.6"/>
+  <g clip-path="url(#clip-banner-dark)">
+    <rect width="1200" height="310" fill="#0d1117"/>
+    <rect width="1200" height="38" fill="#161b22"/>
+    <line x1="0" y1="38.5" x2="1200" y2="38.5" stroke="#30363d"/>
+    <circle cx="20" cy="19" r="4.5" fill="#30363d"/>
+    <circle cx="37" cy="19" r="4.5" fill="#30363d"/>
+    <circle cx="54" cy="19" r="4.5" fill="#30363d"/>
+    <text x="76" y="23" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">adityavardhanjain — zsh</text>
+    <text x="1184" y="23" text-anchor="end" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">hyderabad, in</text>
+  <text x="60" y="82" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" xml:space="preserve"><tspan fill="#3fb950">adi@hyderabad</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#58a6ff">~</tspan><tspan fill="#8b949e">$ </tspan><tspan fill="#c9d1d9">whoami</tspan></text>
+  <text x="60" y="142" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="54" xml:space="preserve"><tspan fill="#e6edf3" font-weight="700">Hi, </tspan><tspan fill="#58a6ff" font-weight="700">adi</tspan><tspan fill="#e6edf3" font-weight="700"> here</tspan><tspan fill="#58a6ff" class="cursor">▍</tspan></text>
+  <text x="60" y="182" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="19" xml:space="preserve"><tspan fill="#e6edf3" font-weight="700">Adityavardhan Jain</tspan><tspan fill="#c9d1d9"> · Data Analytics Apprentice @ Google</tspan></text>
+  <text x="60" y="208" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14.5" xml:space="preserve"><tspan fill="#6e7681"># gTech Ads CX · engineering, analytics, Adtech troubleshooting, Agentic AI</tspan></text>
+  <text x="60" y="252" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" xml:space="preserve"><tspan fill="#3fb950">adi@hyderabad</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#58a6ff">~</tspan><tspan fill="#8b949e">$ </tspan><tspan fill="#c9d1d9">ls credentials/</tspan></text>
+  <text x="60" y="278" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14.5" xml:space="preserve"><tspan fill="#79c0ff">acm-author/   sih-2023-winner/   anthropic-ccar-f/   google-advanced-data-analyst/</tspan></text>
   </g>
-
-  <!-- Left-side Editorial Hero -->
-  <g>
-    <text x="58" y="64" fill="#f5b041" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="0.8">/ HYDERABAD, INDIA · AI/ML &amp; DATA ANALYTICS</text>
-
-    <text x="58" y="136" fill="#eef2f6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.6">Hi, <tspan fill="#f5b041">adi</tspan> here<tspan fill="#f5b041" font-weight="400" class="cursor">|</tspan></text>
-
-    <text x="58" y="178" fill="#a8b4c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="500">I build Agentic AI systems, CX automations, and applied ML pipelines.</text>
-
-    <text x="58" y="216" fill="#7c8da6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5">Data Analytics Apprentice @ Google (gTech Ads CX, Apps) · Engineering, Analytics &amp; Agentic AI</text>
-
-    <line x1="58" y1="240" x2="780" y2="240" stroke="#1f2b3f" stroke-width="1"/>
-    <text x="58" y="266" fill="#7c8da6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">ACM Author · SIH 2023 Winner · Anthropic CCAR-F · Google Advanced Data Analyst</text>
-  </g>
+  <rect x="0.5" y="0.5" width="1199" height="309" rx="8.5" stroke="#30363d"/>
 </svg>

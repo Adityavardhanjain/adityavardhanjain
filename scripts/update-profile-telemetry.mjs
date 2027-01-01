@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { MONO, THEMES, esc, frame, gutter, line } from './profile-ui.mjs';
 
 const PLUGIN_GH = '/home/aditya/.gemini/config/plugins/github/skills/github/scripts/gh';
 
@@ -20,34 +21,6 @@ function resolveToken() {
 const OWNER = process.env.GITHUB_REPOSITORY_OWNER || 'Adityavardhanjain';
 const TOKEN = resolveToken();
 const OUT_DIR = join(process.cwd(), 'profile');
-
-const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
-const MONO = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
-
-const THEMES = {
-  light: {
-    card: '#ffffff',
-    plate: '#efece4',
-    border: '#cbc4b6',
-    borderSoft: '#e0dbd0',
-    ink: '#161a22',
-    ink2: '#414957',
-    ink3: '#646e80',
-    accent: '#b86b00',
-    segColors: ['#b86b00', '#161a22', '#526075', '#8c96a6'],
-  },
-  dark: {
-    card: '#131c2e',
-    plate: '#111827',
-    border: '#2d3e59',
-    borderSoft: '#1f2b3f',
-    ink: '#eef2f6',
-    ink2: '#a8b4c4',
-    ink3: '#7c8da6',
-    accent: '#f5b041',
-    segColors: ['#f5b041', '#eef2f6', '#7c8da6', '#475569'],
-  },
-};
 
 const EXCLUDED_LANGS = new Set(['HTML', 'CSS', 'SCSS', 'Dockerfile', 'Makefile']);
 const LANG_ALIASES = {
@@ -156,7 +129,6 @@ function computeTopLanguages(totals) {
     name,
     pct: Math.max(1, Math.round((bytes / sum) * 1000) / 10),
   }));
-  // Normalize rounded percentages so they sum cleanly to 100.0%
   const totalPct = rawPcts.reduce((a, x) => a + x.pct, 0);
   if (rawPcts.length > 0) {
     rawPcts[0].pct = Math.round((rawPcts[0].pct + (100 - totalPct)) * 10) / 10;
@@ -164,45 +136,47 @@ function computeTopLanguages(totals) {
   return rawPcts;
 }
 
-function esc(str) {
-  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
 function renderStackSvg(mode, t) {
   const rows = [
-    ['LANGUAGES', 'Python · SQL (BigQuery) · TypeScript · Rust · C++'],
-    ['AI & ML', 'Agentic AI · RAG · LLM Eval · PyTorch · OpenCV · YOLO'],
-    ['DATA & CLOUD', 'GCP · Azure Databricks · PySpark · GA4 · SQLGlot'],
-    ['SYSTEMS', 'Next.js · FastAPI · CUDA · Docker · Supabase · n8n'],
+    ['languages', 'python · sql · typescript · rust · c++'],
+    ['ai_ml', 'agentic ai · rag · evals · pytorch · yolo'],
+    ['data', 'gcp · bigquery · databricks · pyspark · sqlglot'],
+    ['systems', 'next.js · fastapi · cuda · docker · supabase · n8n'],
   ];
 
-  const rowsSvg = rows
-    .map(([label, items], idx) => {
-      const y = 78 + idx * 32;
-      return `  <text x="28" y="${y}" fill="${t.accent}" font-family="${MONO}" font-size="10.5" font-weight="600">${esc(label)}</text>
-  <text x="138" y="${y}" fill="${t.ink2}" font-family="${SANS}" font-size="13">${esc(items)}</text>
-  ${idx < rows.length - 1 ? `<line x1="28" y1="${y + 12}" x2="552" y2="${y + 12}" stroke="${t.borderSoft}" stroke-width="1"/>` : ''}`;
-    })
-    .join('\n');
+  const x = 56;
+  const y0 = 70;
+  const pitch = 24;
+  const bodyLines = [
+    gutter(38, y0, 1, t),
+    line(x, y0, 13, [['[stack]', 'comment']], t),
+    ...rows.flatMap(([k, v], idx) => {
+      const y = y0 + pitch * (idx + 1);
+      return [
+        gutter(38, y, idx + 2, t),
+        line(x, y, 12.2, [[k.padEnd(10, ' '), 'key'], ['= ', 'muted'], [`"${v}"`, 'fg2']], t),
+      ];
+    }),
+    gutter(38, y0 + pitch * 5.6, 6, t),
+    line(x, y0 + pitch * 5.6, 11.5, [['# production & research tooling', 'comment']], t),
+  ];
 
-  return `<svg width="580" height="216" viewBox="0 0 580 216" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Core Stack and Domains">
-  <rect width="580" height="216" rx="10" fill="${t.card}"/>
-  <rect x="0.75" y="0.75" width="578.5" height="214.5" rx="9.25" stroke="${t.border}" stroke-width="1.4"/>
-  <rect x="0" y="0" width="580" height="3.5" rx="1.5" fill="${t.accent}"/>
-
-  <text x="28" y="38" fill="${t.ink}" font-family="${SANS}" font-size="17" font-weight="700" letter-spacing="-0.3">Core Stack &amp; Tooling</text>
-  <text x="552" y="38" text-anchor="end" fill="${t.ink3}" font-family="${MONO}" font-size="10.5">PRODUCTION &amp; RESEARCH</text>
-  <line x1="28" y1="52" x2="552" y2="52" stroke="${t.borderSoft}" stroke-width="1"/>
-
-${rowsSvg}
-</svg>
-`;
+  return frame({
+    id: `stack-${mode}`,
+    w: 580,
+    h: 224,
+    title: 'stack.toml',
+    right: 'toml',
+    label: 'Core Stack and Tooling',
+    t,
+    body: bodyLines.join('\n'),
+  });
 }
 
 function renderTelemetrySvg(mode, t, { repoCount, stars, langs }) {
-  const barX = 28;
-  const barY = 70;
-  const barW = 524;
+  const barX = 24;
+  const barY = 98;
+  const barW = 532;
   const barH = 10;
 
   let cursor = barX;
@@ -211,49 +185,59 @@ function renderTelemetrySvg(mode, t, { repoCount, stars, langs }) {
       const w = idx === langs.length - 1 ? barX + barW - cursor : Math.max(8, (item.pct / 100) * barW);
       const x = cursor;
       cursor += w;
-      return `    <rect x="${x.toFixed(1)}" y="${barY}" width="${Math.max(0, w - 1.5).toFixed(1)}" height="${barH}" fill="${t.segColors[idx % t.segColors.length]}"/>`;
+      return `    <rect x="${x.toFixed(1)}" y="${barY}" width="${Math.max(0, w - 1.5).toFixed(1)}" height="${barH}" fill="${t.seg[idx % t.seg.length]}"/>`;
     })
     .join('\n');
 
-  const legendItems = langs
+  const legend = langs
     .map((item, idx) => {
       const col = idx % 2;
       const row = Math.floor(idx / 2);
-      const lx = col === 0 ? 28 : 300;
-      const ly = 114 + row * 30;
-      const color = t.segColors[idx % t.segColors.length];
-      return `  <circle cx="${lx + 5}" cy="${ly - 4}" r="4.5" fill="${color}"/>
-  <text x="${lx + 17}" y="${ly}" fill="${t.ink}" font-family="${SANS}" font-size="13" font-weight="600">${esc(item.name)}</text>
-  <text x="${lx + 244}" y="${ly}" text-anchor="end" fill="${t.ink3}" font-family="${MONO}" font-size="11.5">${item.pct.toFixed(1)}%</text>`;
+      const lx = col === 0 ? 24 : 300;
+      const ly = 140 + row * 26;
+      const color = t.seg[idx % t.seg.length];
+      return `  <circle cx="${lx + 5}" cy="${ly - 4}" r="4" fill="${color}"/>
+  <text x="${lx + 17}" y="${ly}" fill="${t.fg}" font-family="${MONO}" font-size="12.5" font-weight="600">${esc(item.name)}</text>
+  <text x="${lx + 256}" y="${ly}" text-anchor="end" fill="${t.muted}" font-family="${MONO}" font-size="12">${item.pct.toFixed(1)}%</text>`;
     })
     .join('\n');
 
-  return `<svg width="580" height="216" viewBox="0 0 580 216" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Open-Source Codebase Distribution">
-  <defs>
-    <clipPath id="bar-clip-${mode}">
-      <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="5"/>
-    </clipPath>
-  </defs>
+  const body = [
+    line(
+      24,
+      74,
+      13,
+      [
+        ['$ ', 'muted'],
+        ['gh ', 'fg'],
+        ['stats --public', 'fg2'],
+        ['   →  ', 'comment'],
+        [`${repoCount} repos`, 'accent', { bold: true }],
+        [' · ', 'muted'],
+        [`${stars} ★`, 'ok', { bold: true }],
+      ],
+      t,
+    ),
+    `  <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="5" fill="${t.track}"/>`,
+    `  <g clip-path="url(#bar-clip-${mode})">\n${segments}\n  </g>`,
+    legend,
+    `  <line x1="24" y1="184" x2="556" y2="184" stroke="${t.border}" stroke-opacity="0.6"/>`,
+    line(24, 205, 11, [['# industry work lives in private repos · synced via GitHub API', 'comment']], t),
+  ].join('\n');
 
-  <rect width="580" height="216" rx="10" fill="${t.card}"/>
-  <rect x="0.75" y="0.75" width="578.5" height="214.5" rx="9.25" stroke="${t.border}" stroke-width="1.4"/>
-  <rect x="0" y="0" width="580" height="3.5" rx="1.5" fill="${t.accent}"/>
+  const defs = `    <clipPath id="bar-clip-${mode}"><rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="5"/></clipPath>`;
 
-  <text x="28" y="38" fill="${t.ink}" font-family="${SANS}" font-size="17" font-weight="700" letter-spacing="-0.3">Open-Source Codebase</text>
-  <text x="552" y="38" text-anchor="end" fill="${t.accent}" font-family="${MONO}" font-size="11.5" font-weight="600">${repoCount} PUBLIC REPOS  ·  ${stars} ★</text>
-  <line x1="28" y1="52" x2="552" y2="52" stroke="${t.borderSoft}" stroke-width="1"/>
-
-  <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="5" fill="${t.plate}"/>
-  <g clip-path="url(#bar-clip-${mode})">
-${segments}
-  </g>
-
-${legendItems}
-
-  <line x1="28" y1="168" x2="552" y2="168" stroke="${t.borderSoft}" stroke-width="1"/>
-  <text x="28" y="191" fill="${t.ink3}" font-family="${MONO}" font-size="10.5">Day-to-day industry work lives in private repos · Synced via GitHub API</text>
-</svg>
-`;
+  return frame({
+    id: `telemetry-${mode}`,
+    w: 580,
+    h: 224,
+    title: 'telemetry.log',
+    right: 'public repos',
+    label: 'Open-Source Codebase Distribution',
+    t,
+    body,
+    defs,
+  });
 }
 
 async function main() {

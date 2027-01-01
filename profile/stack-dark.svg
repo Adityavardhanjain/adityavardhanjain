@@ -1,22 +1,29 @@
-<svg width="580" height="216" viewBox="0 0 580 216" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Core Stack and Domains">
-  <rect width="580" height="216" rx="10" fill="#131c2e"/>
-  <rect x="0.75" y="0.75" width="578.5" height="214.5" rx="9.25" stroke="#2d3e59" stroke-width="1.4"/>
-  <rect x="0" y="0" width="580" height="3.5" rx="1.5" fill="#f5b041"/>
+<svg width="580" height="224" viewBox="0 0 580 224" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Core Stack and Tooling">
+  <defs>
+    <clipPath id="clip-stack-dark"><rect width="580" height="224" rx="9"/></clipPath>
 
-  <text x="28" y="38" fill="#eef2f6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.3">Core Stack &amp; Tooling</text>
-  <text x="552" y="38" text-anchor="end" fill="#7c8da6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">PRODUCTION &amp; RESEARCH</text>
-  <line x1="28" y1="52" x2="552" y2="52" stroke="#1f2b3f" stroke-width="1"/>
-
-  <text x="28" y="78" fill="#f5b041" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">LANGUAGES</text>
-  <text x="138" y="78" fill="#a8b4c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Python · SQL (BigQuery) · TypeScript · Rust · C++</text>
-  <line x1="28" y1="90" x2="552" y2="90" stroke="#1f2b3f" stroke-width="1"/>
-  <text x="28" y="110" fill="#f5b041" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">AI &amp; ML</text>
-  <text x="138" y="110" fill="#a8b4c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Agentic AI · RAG · LLM Eval · PyTorch · OpenCV · YOLO</text>
-  <line x1="28" y1="122" x2="552" y2="122" stroke="#1f2b3f" stroke-width="1"/>
-  <text x="28" y="142" fill="#f5b041" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">DATA &amp; CLOUD</text>
-  <text x="138" y="142" fill="#a8b4c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">GCP · Azure Databricks · PySpark · GA4 · SQLGlot</text>
-  <line x1="28" y1="154" x2="552" y2="154" stroke="#1f2b3f" stroke-width="1"/>
-  <text x="28" y="174" fill="#f5b041" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">SYSTEMS</text>
-  <text x="138" y="174" fill="#a8b4c4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Next.js · FastAPI · CUDA · Docker · Supabase · n8n</text>
-  
+  </defs>
+  <g clip-path="url(#clip-stack-dark)">
+    <rect width="580" height="224" fill="#0d1117"/>
+    <rect width="580" height="38" fill="#161b22"/>
+    <line x1="0" y1="38.5" x2="580" y2="38.5" stroke="#30363d"/>
+    <circle cx="20" cy="19" r="4.5" fill="#30363d"/>
+    <circle cx="37" cy="19" r="4.5" fill="#30363d"/>
+    <circle cx="54" cy="19" r="4.5" fill="#30363d"/>
+    <text x="76" y="23" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">stack.toml</text>
+    <text x="564" y="23" text-anchor="end" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">toml</text>
+  <text x="38" y="70" text-anchor="end" fill="#6e7681" fill-opacity="0.7" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">1</text>
+  <text x="56" y="70" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve"><tspan fill="#6e7681">[stack]</tspan></text>
+  <text x="38" y="94" text-anchor="end" fill="#6e7681" fill-opacity="0.7" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">2</text>
+  <text x="56" y="94" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.2" xml:space="preserve"><tspan fill="#79c0ff">languages </tspan><tspan fill="#8b949e">= </tspan><tspan fill="#c9d1d9">"python · sql · typescript · rust · c++"</tspan></text>
+  <text x="38" y="118" text-anchor="end" fill="#6e7681" fill-opacity="0.7" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">3</text>
+  <text x="56" y="118" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.2" xml:space="preserve"><tspan fill="#79c0ff">ai_ml     </tspan><tspan fill="#8b949e">= </tspan><tspan fill="#c9d1d9">"agentic ai · rag · evals · pytorch · yolo"</tspan></text>
+  <text x="38" y="142" text-anchor="end" fill="#6e7681" fill-opacity="0.7" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">4</text>
+  <text x="56" y="142" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.2" xml:space="preserve"><tspan fill="#79c0ff">data      </tspan><tspan fill="#8b949e">= </tspan><tspan fill="#c9d1d9">"gcp · bigquery · databricks · pyspark · sqlglot"</tspan></text>
+  <text x="38" y="166" text-anchor="end" fill="#6e7681" fill-opacity="0.7" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">5</text>
+  <text x="56" y="166" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.2" xml:space="preserve"><tspan fill="#79c0ff">systems   </tspan><tspan fill="#8b949e">= </tspan><tspan fill="#c9d1d9">"next.js · fastapi · cuda · docker · supabase · n8n"</tspan></text>
+  <text x="38" y="204.39999999999998" text-anchor="end" fill="#6e7681" fill-opacity="0.7" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">6</text>
+  <text x="56" y="204.39999999999998" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" xml:space="preserve"><tspan fill="#6e7681"># production &amp; research tooling</tspan></text>
+  </g>
+  <rect x="0.5" y="0.5" width="579" height="223" rx="8.5" stroke="#30363d"/>
 </svg>

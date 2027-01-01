@@ -1,39 +1,39 @@
-<svg width="580" height="216" viewBox="0 0 580 216" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Open-Source Codebase Distribution">
+<svg width="580" height="224" viewBox="0 0 580 224" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Open-Source Codebase Distribution">
   <defs>
-    <clipPath id="bar-clip-dark">
-      <rect x="28" y="70" width="524" height="10" rx="5"/>
-    </clipPath>
+    <clipPath id="clip-telemetry-dark"><rect width="580" height="224" rx="9"/></clipPath>
+    <clipPath id="bar-clip-dark"><rect x="24" y="98" width="532" height="10" rx="5"/></clipPath>
   </defs>
-
-  <rect width="580" height="216" rx="10" fill="#131c2e"/>
-  <rect x="0.75" y="0.75" width="578.5" height="214.5" rx="9.25" stroke="#2d3e59" stroke-width="1.4"/>
-  <rect x="0" y="0" width="580" height="3.5" rx="1.5" fill="#f5b041"/>
-
-  <text x="28" y="38" fill="#eef2f6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.3">Open-Source Codebase</text>
-  <text x="552" y="38" text-anchor="end" fill="#f5b041" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">5 PUBLIC REPOS  ·  32 ★</text>
-  <line x1="28" y1="52" x2="552" y2="52" stroke="#1f2b3f" stroke-width="1"/>
-
-  <rect x="28" y="70" width="524" height="10" rx="5" fill="#111827"/>
+  <g clip-path="url(#clip-telemetry-dark)">
+    <rect width="580" height="224" fill="#0d1117"/>
+    <rect width="580" height="38" fill="#161b22"/>
+    <line x1="0" y1="38.5" x2="580" y2="38.5" stroke="#30363d"/>
+    <circle cx="20" cy="19" r="4.5" fill="#30363d"/>
+    <circle cx="37" cy="19" r="4.5" fill="#30363d"/>
+    <circle cx="54" cy="19" r="4.5" fill="#30363d"/>
+    <text x="76" y="23" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">telemetry.log</text>
+    <text x="564" y="23" text-anchor="end" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">public repos</text>
+  <text x="24" y="74" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve"><tspan fill="#8b949e">$ </tspan><tspan fill="#e6edf3">gh </tspan><tspan fill="#c9d1d9">stats --public</tspan><tspan fill="#6e7681">   →  </tspan><tspan fill="#58a6ff" font-weight="700">5 repos</tspan><tspan fill="#8b949e"> · </tspan><tspan fill="#3fb950" font-weight="700">32 ★</tspan></text>
+  <rect x="24" y="98" width="532" height="10" rx="5" fill="#21262d"/>
   <g clip-path="url(#bar-clip-dark)">
-    <rect x="28.0" y="70" width="341.7" height="10" fill="#f5b041"/>
-    <rect x="371.2" y="70" width="85.0" height="10" fill="#eef2f6"/>
-    <rect x="457.7" y="70" width="82.9" height="10" fill="#7c8da6"/>
-    <rect x="542.0" y="70" width="8.5" height="10" fill="#475569"/>
+    <rect x="24.0" y="98" width="347.0" height="10" fill="#58a6ff"/>
+    <rect x="372.5" y="98" width="86.3" height="10" fill="#e6edf3"/>
+    <rect x="460.2" y="98" width="84.2" height="10" fill="#bc8cff"/>
+    <rect x="545.9" y="98" width="8.6" height="10" fill="#6e7681"/>
   </g>
-
-  <circle cx="33" cy="110" r="4.5" fill="#f5b041"/>
-  <text x="45" y="114" fill="#eef2f6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">TypeScript</text>
-  <text x="272" y="114" text-anchor="end" fill="#7c8da6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">65.5%</text>
-  <circle cx="305" cy="110" r="4.5" fill="#eef2f6"/>
-  <text x="317" y="114" fill="#eef2f6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Python</text>
-  <text x="544" y="114" text-anchor="end" fill="#7c8da6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">16.5%</text>
-  <circle cx="33" cy="140" r="4.5" fill="#7c8da6"/>
-  <text x="45" y="144" fill="#eef2f6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Rust</text>
-  <text x="272" y="144" text-anchor="end" fill="#7c8da6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">16.1%</text>
-  <circle cx="305" cy="140" r="4.5" fill="#475569"/>
-  <text x="317" y="144" fill="#eef2f6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">C++</text>
-  <text x="544" y="144" text-anchor="end" fill="#7c8da6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">1.9%</text>
-
-  <line x1="28" y1="168" x2="552" y2="168" stroke="#1f2b3f" stroke-width="1"/>
-  <text x="28" y="191" fill="#7c8da6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">Day-to-day industry work lives in private repos · Synced via GitHub API</text>
+  <circle cx="29" cy="136" r="4" fill="#58a6ff"/>
+  <text x="41" y="140" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="600">TypeScript</text>
+  <text x="280" y="140" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">65.5%</text>
+  <circle cx="305" cy="136" r="4" fill="#e6edf3"/>
+  <text x="317" y="140" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="600">Python</text>
+  <text x="556" y="140" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">16.5%</text>
+  <circle cx="29" cy="162" r="4" fill="#bc8cff"/>
+  <text x="41" y="166" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="600">Rust</text>
+  <text x="280" y="166" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">16.1%</text>
+  <circle cx="305" cy="162" r="4" fill="#6e7681"/>
+  <text x="317" y="166" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="600">C++</text>
+  <text x="556" y="166" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">1.9%</text>
+  <line x1="24" y1="184" x2="556" y2="184" stroke="#30363d" stroke-opacity="0.6"/>
+  <text x="24" y="205" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" xml:space="preserve"><tspan fill="#6e7681"># industry work lives in private repos · synced via GitHub API</tspan></text>
+  </g>
+  <rect x="0.5" y="0.5" width="579" height="223" rx="8.5" stroke="#30363d"/>
 </svg>
