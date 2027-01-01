@@ -1,0 +1,39 @@
+<svg width="580" height="224" viewBox="0 0 580 224" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="InferX — 03 · LLM SYSTEMS">
+  <rect width="580" height="224" rx="10" fill="#ffffff"/>
+  <rect x="0.75" y="0.75" width="578.5" height="222.5" rx="9.25" stroke="#cbc4b6" stroke-width="1.4"/>
+  <rect x="0" y="0" width="580" height="3.5" rx="1.5" fill="#b86b00"/>
+
+  <!-- Artwork plate on right -->
+  <rect x="386" y="24" width="168" height="134" rx="7" fill="#efece4" stroke="#e0dbd0" stroke-width="1"/>
+  <g>
+    <text x="400" y="44" fill="#646e80" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5">LLM INFERENCE</text>
+    <rect x="400" y="56" width="140" height="22" rx="4" fill="#ffffff" stroke="#cbc4b6" stroke-width="1.2"/>
+    <text x="470" y="71" text-anchor="middle" fill="#161a22" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600">RUST · control plane</text>
+    <rect x="400" y="84" width="140" height="22" rx="4" fill="#ffffff" stroke="#cbc4b6" stroke-width="1.2"/>
+    <text x="470" y="99" text-anchor="middle" fill="#161a22" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600">C++20 · AVX2 / VNNI</text>
+    <rect x="400" y="112" width="140" height="22" rx="4" fill="#b86b00" stroke="#b86b00" stroke-width="1.2"/>
+    <text x="470" y="127" text-anchor="middle" fill="#f7f5f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="600">CUDA · kernels</text>
+    <text x="400" y="146" fill="#161a22" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600">FROM SCRATCH</text>
+  </g>
+
+  <!-- Card header -->
+  <text x="28" y="44" fill="#b86b00" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">03 · LLM SYSTEMS</text>
+  <text x="28" y="80" fill="#161a22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.6">InferX</text>
+
+  <!-- Concise 2-line description -->
+  <text x="28" y="112" fill="#414957" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">From-scratch LLM inference engine: PagedAttention,</text>
+  <text x="28" y="133" fill="#414957" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">continuous batching &amp; speculative decoding.</text>
+
+  <!-- Subtle bottom rule -->
+  <line x1="28" y1="162" x2="366" y2="162" stroke="#e0dbd0" stroke-width="1"/>
+
+  <!-- Tech tags -->
+  <g>
+    <rect x="28.0" y="178" width="68.4" height="24" rx="5" fill="#efece4" stroke="#e0dbd0" stroke-width="1"/><text x="62.2" y="194" text-anchor="middle" fill="#414957" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">Rust</text>
+    <rect x="104.4" y="178" width="61.2" height="24" rx="5" fill="#efece4" stroke="#e0dbd0" stroke-width="1"/><text x="135.0" y="194" text-anchor="middle" fill="#414957" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">C++20</text>
+    <rect x="173.6" y="178" width="46.8" height="24" rx="5" fill="#efece4" stroke="#e0dbd0" stroke-width="1"/><text x="197.0" y="194" text-anchor="middle" fill="#414957" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">CUDA</text>
+  </g>
+
+  <!-- CTA label bottom-right -->
+  <text x="554" y="194" text-anchor="end" fill="#b86b00" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">View Code ↗</text>
+</svg>

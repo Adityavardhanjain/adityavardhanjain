@@ -32,13 +32,6 @@ const PROJECT_CARDS: {
     codeUrl: 'https://github.com/Adityavardhanjain/InferX',
   },
   {
-    title: 'Legolas — Edge Vision',
-    description:
-      'YOLOv11 pothole detection and geospatial GPS tagging system deployed on edge hardware across 50K+ road images, reaching 95% mAP.',
-    tags: ['Python', 'YOLOv11', 'Edge IoT', 'ROS2', 'SLAM'],
-    context: 'Codenscious',
-  },
-  {
     title: 'Deterministic NL2SQL',
     description:
       'Deterministic NL2SQL validation library using SQLGlot AST auditing and semantic checks integrated into conversational analytics and testing pipelines to improve accuracy and consistency in agentic SQL generation.',

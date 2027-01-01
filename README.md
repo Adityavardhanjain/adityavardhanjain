@@ -52,11 +52,11 @@
 
   <br />
 
-  <a href="https://adityavardhanjain.vercel.app/#experience">
+  <a href="https://github.com/Adityavardhanjain/InferX">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/card-legolas-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile/card-legolas-light.svg" />
-      <img src="./profile/card-legolas-light.svg" width="49%" alt="Legolas — Computer Vision" />
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/card-inferx-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/card-inferx-light.svg" />
+      <img src="./profile/card-inferx-light.svg" width="49%" alt="InferX — LLM Inference Engine" />
     </picture>
   </a>
   <a href="https://link-adin.vercel.app/showcase">
