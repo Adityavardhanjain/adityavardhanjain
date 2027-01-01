@@ -21,7 +21,7 @@ interface GraphPreview {
 const PREVIEWS: Record<Seed, GraphPreview> = {
   'Artificial intelligence': {
     center: 'Artificial intelligence',
-    stats: 'Depth 2 · 150 cached nodes · 40+ GitHub stars',
+    stats: 'Depth 2 · 150 cached nodes · 30+ GitHub stars',
     nodes: [
       { label: 'Machine learning', x: 250, y: 112, hop: 1 },
       { label: 'Neural network', x: 615, y: 108, hop: 1 },

@@ -27,7 +27,7 @@ const SLIDES: {
       'A web crawler and interactive knowledge-graph explorer mapping multi-hop Wikipedia pages with caching and scalable browser rendering.',
     decision:
       'Built caching directly into the crawler and bounded depth/node expansion so repeated topic lookups stay fast and large graphs render smoothly without freezing the browser.',
-    result: '40+ stars on GitHub and a live browser explorer mapping Wikipedia topic graphs on demand.',
+    result: '30+ stars on GitHub and a live browser explorer mapping Wikipedia topic graphs on demand.',
     tech: 'Next.js · TypeScript · Web Crawling · Graph Traversal · Caching',
     liveUrl: 'https://wiki-crawl.vercel.app',
     liveLabel: 'Open live demo',

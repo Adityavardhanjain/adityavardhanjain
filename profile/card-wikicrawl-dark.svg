@@ -18,7 +18,7 @@
     <circle cx="426" cy="122" r="4" fill="#131c2e" stroke="#7c8da6" stroke-width="1.5"/>
     <circle cx="514" cy="124" r="5" fill="#131c2e" stroke="#f5b041" stroke-width="1.6"/>
     <text x="400" y="44" fill="#7c8da6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5">GRAPH CRAWLER</text>
-    <text x="400" y="146" fill="#eef2f6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600">40+ STARS · LIVE</text>
+    <text x="400" y="146" fill="#eef2f6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600">30+ STARS · LIVE</text>
   </g>
 
   <!-- Card header -->
@@ -36,7 +36,7 @@
   <g>
     <rect x="28.0" y="178" width="68.4" height="24" rx="5" fill="#111827" stroke="#1f2b3f" stroke-width="1"/><text x="62.2" y="194" text-anchor="middle" fill="#a8b4c4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">Next.js</text>
     <rect x="104.4" y="178" width="90.0" height="24" rx="5" fill="#111827" stroke="#1f2b3f" stroke-width="1"/><text x="149.4" y="194" text-anchor="middle" fill="#a8b4c4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">TypeScript</text>
-    <rect x="202.4" y="178" width="82.8" height="24" rx="5" fill="#111827" stroke="#1f2b3f" stroke-width="1"/><text x="243.8" y="194" text-anchor="middle" fill="#a8b4c4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">40+ Stars</text>
+    <rect x="202.4" y="178" width="82.8" height="24" rx="5" fill="#111827" stroke="#1f2b3f" stroke-width="1"/><text x="243.8" y="194" text-anchor="middle" fill="#a8b4c4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">30+ Stars</text>
   </g>
 
   <!-- CTA label bottom-right -->

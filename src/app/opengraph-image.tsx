@@ -65,7 +65,7 @@ export default async function OpenGraphImage() {
             Data Analytics Apprentice at Google (gTech Ads CX) · Engineering, analytics, CX automation, and Agentic AI.
           </div>
           <div style={{ display: 'flex', gap: '12px', marginTop: '6px' }}>
-            {['WikiCrawl', 'NeuroTetris', 'LinkAdin'].map((name) => (
+            {['InferX', 'WikiCrawl', 'NeuroTetris', 'LinkAdin'].map((name) => (
               <div
                 key={name}
                 style={{
