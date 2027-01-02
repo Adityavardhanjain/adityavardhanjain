@@ -10,7 +10,7 @@
       <img src="https://img.shields.io/badge/Portfolio-adityavardhanjain.vercel.app-0A0D14?style=flat-square&logo=vercel&logoColor=FCEE09&labelColor=0F131D" alt="Portfolio" />
     </a>
     <a href="https://adityavardhanjain.vercel.app/resume">
-      <img src="https://img.shields.io/badge/Resume-LaTeX_·_1_Page-0A0D14?style=flat-square&logo=latex&logoColor=FF1F4B&labelColor=0F131D" alt="Resume" />
+      <img src="https://img.shields.io/badge/Resume-LaTeX_-0A0D14?style=flat-square&logo=latex&logoColor=FF1F4B&labelColor=0F131D" alt="Resume" />
     </a>
     <a href="https://www.linkedin.com/in/adityavardhanjain/">
       <img src="https://img.shields.io/badge/LinkedIn-Connect-0A0D14?style=flat-square&logo=linkedin&logoColor=00D4FF&labelColor=0F131D" alt="LinkedIn" />
