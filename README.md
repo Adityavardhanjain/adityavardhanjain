@@ -1,26 +1,22 @@
 <div align="center">
   <a href="https://adityavardhanjain.vercel.app/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/banner-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile/banner-light.svg" />
-      <img src="./profile/banner-light.svg" width="100%" alt="Hi, adi here — Adityavardhan Jain, Data Analytics Apprentice at Google" />
-    </picture>
+    <img src="./profile/banner-dark.svg" width="100%" alt="Hi, adi here — Adityavardhan Jain, Data Analytics Apprentice at Google" />
   </a>
 
   <br /><br />
 
   <p>
     <a href="https://adityavardhanjain.vercel.app/">
-      <img src="https://img.shields.io/badge/PORTFOLIO-adityavardhanjain.vercel.app-FCEE09?style=for-the-badge&logo=vercel&logoColor=090B10&labelColor=090B10" alt="Portfolio" />
+      <img src="https://img.shields.io/badge/Portfolio-adityavardhanjain.vercel.app-0A0D14?style=flat-square&logo=vercel&logoColor=FCEE09&labelColor=0F131D" alt="Portfolio" />
     </a>
     <a href="https://adityavardhanjain.vercel.app/resume">
-      <img src="https://img.shields.io/badge/RESUME-LaTeX_·_1_Page-FF1F4B?style=for-the-badge&logo=latex&logoColor=white&labelColor=090B10" alt="Resume" />
+      <img src="https://img.shields.io/badge/Resume-LaTeX_·_1_Page-0A0D14?style=flat-square&logo=latex&logoColor=FF1F4B&labelColor=0F131D" alt="Resume" />
     </a>
     <a href="https://www.linkedin.com/in/adityavardhanjain/">
-      <img src="https://img.shields.io/badge/LINKEDIN-Connect-00B8FF?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=090B10" alt="LinkedIn" />
+      <img src="https://img.shields.io/badge/LinkedIn-Connect-0A0D14?style=flat-square&logo=linkedin&logoColor=00D4FF&labelColor=0F131D" alt="LinkedIn" />
     </a>
     <a href="mailto:jainadityavardhan@gmail.com">
-      <img src="https://img.shields.io/badge/EMAIL-Say_Hi-121622?style=for-the-badge&logo=gmail&logoColor=FCEE09&labelColor=090B10" alt="Email" />
+      <img src="https://img.shields.io/badge/Email-Say_Hi-0A0D14?style=flat-square&logo=gmail&logoColor=FCEE09&labelColor=0F131D" alt="Email" />
     </a>
   </p>
 
@@ -36,35 +32,19 @@
 
 <div align="center">
   <a href="https://wiki-crawl.vercel.app/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/card-wikicrawl-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile/card-wikicrawl-light.svg" />
-      <img src="./profile/card-wikicrawl-light.svg" width="49%" alt="WikiCrawl — Knowledge Graph" />
-    </picture>
+    <img src="./profile/card-wikicrawl-dark.svg" width="49%" alt="WikiCrawl — Knowledge Graph" />
   </a>
   <a href="https://youtu.be/4zTdjzhOBEI">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/card-neurotetris-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile/card-neurotetris-light.svg" />
-      <img src="./profile/card-neurotetris-light.svg" width="49%" alt="NeuroTetris — BCI & EEG" />
-    </picture>
+    <img src="./profile/card-neurotetris-dark.svg" width="49%" alt="NeuroTetris — BCI & EEG" />
   </a>
 
   <br />
 
   <a href="https://github.com/Adityavardhanjain/InferX">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/card-inferx-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile/card-inferx-light.svg" />
-      <img src="./profile/card-inferx-light.svg" width="49%" alt="InferX — LLM Inference Engine" />
-    </picture>
+    <img src="./profile/card-inferx-dark.svg" width="49%" alt="InferX — LLM Inference Engine" />
   </a>
   <a href="https://link-adin.vercel.app/showcase">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/card-linkadin-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile/card-linkadin-light.svg" />
-      <img src="./profile/card-linkadin-light.svg" width="49%" alt="LinkAdin — Agentic AI" />
-    </picture>
+    <img src="./profile/card-linkadin-dark.svg" width="49%" alt="LinkAdin — Agentic AI" />
   </a>
 </div>
 
@@ -83,18 +63,10 @@
 
 <div align="center">
   <a href="https://adityavardhanjain.vercel.app/#about">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/stack-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile/stack-light.svg" />
-      <img src="./profile/stack-light.svg" width="49%" alt="Core Stack and Tooling" />
-    </picture>
+    <img src="./profile/stack-dark.svg" width="49%" alt="Core Stack and Tooling" />
   </a>
   <a href="https://github.com/Adityavardhanjain?tab=repositories">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/telemetry-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile/telemetry-light.svg" />
-      <img src="./profile/telemetry-light.svg" width="49%" alt="Open-Source Codebase Distribution" />
-    </picture>
+    <img src="./profile/telemetry-dark.svg" width="49%" alt="Open-Source Codebase Distribution" />
   </a>
 </div>
 
