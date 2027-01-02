@@ -55,6 +55,9 @@ export const metadata: Metadata = {
     'LinkAdin',
   ],
   alternates: { canonical: SITE_URL },
+  verification: {
+    google: '8SG0veZiLqZyJrM5n-uJ1dlULf_jLNSooS6xgdJOJ9o',
+  },
   authors: [{ name: 'Adityavardhan Jain', url: SITE_URL }],
   creator: 'Adityavardhan Jain',
   publisher: 'Adityavardhan Jain',
