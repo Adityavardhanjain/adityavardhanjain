@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { MONO, THEMES, esc, frame, gutter, line } from './profile-ui.mjs';
+import { MONO, THEMES, esc, glitchCluster, hudFrame } from './profile-ui.mjs';
 
 const PLUGIN_GH = '/home/aditya/.gemini/config/plugins/github/skills/github/scripts/gh';
 
@@ -137,55 +137,59 @@ function computeTopLanguages(totals) {
 }
 
 function renderStackSvg(mode, t) {
+  const W = 580;
+  const H = 228;
   const rows = [
-    ['languages', 'python · sql · typescript · rust · c++'],
-    ['ai_ml', 'agentic ai · rag · evals · pytorch · yolo'],
-    ['data', 'gcp · bigquery · databricks · pyspark · sqlglot'],
-    ['systems', 'next.js · fastapi · cuda · docker · supabase · n8n'],
+    ['LANG', 'Python · SQL (BigQuery) · TypeScript · Rust · C++', t.red],
+    ['AI/ML', 'Agentic AI · RAG · LLM Eval · PyTorch · OpenCV · YOLO', t.cyan],
+    ['DATA', 'GCP · Azure Databricks · PySpark · GA4 · SQLGlot', t.red],
+    ['SYS', 'Next.js · FastAPI · CUDA · Docker · Supabase · n8n', t.cyan],
   ];
 
-  const x = 56;
-  const y0 = 70;
-  const pitch = 24;
-  const bodyLines = [
-    gutter(38, y0, 1, t),
-    line(x, y0, 13, [['[stack]', 'comment']], t),
-    ...rows.flatMap(([k, v], idx) => {
-      const y = y0 + pitch * (idx + 1);
-      return [
-        gutter(38, y, idx + 2, t),
-        line(x, y, 12.2, [[k.padEnd(10, ' '), 'key'], ['= ', 'muted'], [`"${v}"`, 'fg2']], t),
-      ];
-    }),
-    gutter(38, y0 + pitch * 5.6, 6, t),
-    line(x, y0 + pitch * 5.6, 11.5, [['# production & research tooling', 'comment']], t),
-  ];
+  const rowsSvg = rows
+    .map(([label, items, badgeColor], idx) => {
+      const y = 72 + idx * 33;
+      return `    <rect x="24" y="${y - 13}" width="54" height="18" fill="${badgeColor}" fill-opacity="0.16" stroke="${badgeColor}" stroke-width="1"/>
+    <text x="51" y="${y}" text-anchor="middle" fill="${badgeColor}" font-family="${MONO}" font-size="10.5" font-weight="700">${esc(label)}</text>
+    <text x="92" y="${y}" fill="${t.fg}" font-family="${MONO}" font-size="11.8">${esc(items)}</text>
+    ${idx < rows.length - 1 ? `<line x1="24" y1="${y + 13}" x2="${W - 44}" y2="${y + 13}" stroke="${t.grid}" stroke-width="1"/>` : ''}`;
+    })
+    .join('\n');
 
-  return frame({
+  const body = `  <g>
+${rowsSvg}
+    <text x="38" y="${H - 17}" fill="${t.muted}" font-family="${MONO}" font-size="10.5">PRODUCTION &amp; RESEARCH LOADOUT // VERIFIED</text>
+  </g>`;
+
+  return hudFrame({
     id: `stack-${mode}`,
-    w: 580,
-    h: 224,
-    title: 'stack.toml',
-    right: 'toml',
+    w: W,
+    h: H,
+    tag: 'SYS // CORE_STACK',
+    right: 'LOADOUT',
     label: 'Core Stack and Tooling',
     t,
-    body: bodyLines.join('\n'),
+    cut: 14,
+    glitch: glitchCluster(W, H, t, 1),
+    body,
   });
 }
 
 function renderTelemetrySvg(mode, t, { repoCount, stars, langs }) {
+  const W = 580;
+  const H = 228;
   const barX = 24;
-  const barY = 98;
-  const barW = 532;
-  const barH = 10;
+  const barY = 92;
+  const barW = 510;
+  const barH = 12;
 
   let cursor = barX;
   const segments = langs
     .map((item, idx) => {
-      const w = idx === langs.length - 1 ? barX + barW - cursor : Math.max(8, (item.pct / 100) * barW);
+      const w = idx === langs.length - 1 ? barX + barW - cursor : Math.max(10, (item.pct / 100) * barW);
       const x = cursor;
       cursor += w;
-      return `    <rect x="${x.toFixed(1)}" y="${barY}" width="${Math.max(0, w - 1.5).toFixed(1)}" height="${barH}" fill="${t.seg[idx % t.seg.length]}"/>`;
+      return `    <rect x="${x.toFixed(1)}" y="${barY}" width="${Math.max(0, w - 2).toFixed(1)}" height="${barH}" fill="${t.seg[idx % t.seg.length]}"/>`;
     })
     .join('\n');
 
@@ -193,50 +197,38 @@ function renderTelemetrySvg(mode, t, { repoCount, stars, langs }) {
     .map((item, idx) => {
       const col = idx % 2;
       const row = Math.floor(idx / 2);
-      const lx = col === 0 ? 24 : 300;
-      const ly = 140 + row * 26;
+      const lx = col === 0 ? 24 : 292;
+      const ly = 136 + row * 28;
       const color = t.seg[idx % t.seg.length];
-      return `  <circle cx="${lx + 5}" cy="${ly - 4}" r="4" fill="${color}"/>
-  <text x="${lx + 17}" y="${ly}" fill="${t.fg}" font-family="${MONO}" font-size="12.5" font-weight="600">${esc(item.name)}</text>
-  <text x="${lx + 256}" y="${ly}" text-anchor="end" fill="${t.muted}" font-family="${MONO}" font-size="12">${item.pct.toFixed(1)}%</text>`;
+      return `    <rect x="${lx}" y="${ly - 9}" width="10" height="10" fill="${color}"/>
+    <text x="${lx + 18}" y="${ly}" fill="${t.fg}" font-family="${MONO}" font-size="12.5" font-weight="700">${esc(item.name)}</text>
+    <text x="${lx + 238}" y="${ly}" text-anchor="end" fill="${t.cyan}" font-family="${MONO}" font-size="12" font-weight="600">${item.pct.toFixed(1)}%</text>`;
     })
     .join('\n');
 
-  const body = [
-    line(
-      24,
-      74,
-      13,
-      [
-        ['$ ', 'muted'],
-        ['gh ', 'fg'],
-        ['stats --public', 'fg2'],
-        ['   →  ', 'comment'],
-        [`${repoCount} repos`, 'accent', { bold: true }],
-        [' · ', 'muted'],
-        [`${stars} ★`, 'ok', { bold: true }],
-      ],
-      t,
-    ),
-    `  <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="5" fill="${t.track}"/>`,
-    `  <g clip-path="url(#bar-clip-${mode})">\n${segments}\n  </g>`,
-    legend,
-    `  <line x1="24" y1="184" x2="556" y2="184" stroke="${t.border}" stroke-opacity="0.6"/>`,
-    line(24, 205, 11, [['# industry work lives in private repos · synced via GitHub API', 'comment']], t),
-  ].join('\n');
+  const body = `  <g>
+    <text x="24" y="68" fill="${t.fg}" font-family="${MONO}" font-size="13" font-weight="700">PUBLIC_REPOS: <tspan fill="${mode === 'dark' ? t.yellow : t.red}">${repoCount}</tspan>   <tspan fill="${t.muted}">//</tspan>   STARS: <tspan fill="${t.cyan}">${stars} ★</tspan></text>
 
-  const defs = `    <clipPath id="bar-clip-${mode}"><rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="5"/></clipPath>`;
+    <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" fill="${t.grid}"/>
+${segments}
 
-  return frame({
+${legend}
+
+    <line x1="24" y1="184" x2="${W - 44}" y2="184" stroke="${t.grid}" stroke-width="1"/>
+    <text x="38" y="${H - 17}" fill="${t.muted}" font-family="${MONO}" font-size="10.2">INDUSTRY WORK IN PRIVATE REPOS // SYNCED VIA GITHUB API</text>
+  </g>`;
+
+  return hudFrame({
     id: `telemetry-${mode}`,
-    w: 580,
-    h: 224,
-    title: 'telemetry.log',
-    right: 'public repos',
+    w: W,
+    h: H,
+    tag: 'NET // CODEBASE_TELEMETRY',
+    right: 'LIVE API',
     label: 'Open-Source Codebase Distribution',
     t,
+    cut: 14,
+    glitch: glitchCluster(W, H, t, 2),
     body,
-    defs,
   });
 }
 
@@ -254,7 +246,7 @@ async function main() {
   }
 
   console.log(
-    `Generated stack & telemetry SVGs (${repoCount} public repos, ${stars} stars):`,
+    `Generated cyberpunk stack & telemetry SVGs (${repoCount} public repos, ${stars} stars):`,
     langs.map((l) => `${l.name} ${l.pct}%`).join(', '),
   );
 }

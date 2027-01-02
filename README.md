@@ -11,16 +11,16 @@
 
   <p>
     <a href="https://adityavardhanjain.vercel.app/">
-      <img src="https://img.shields.io/badge/Portfolio-adityavardhanjain.vercel.app-0969da?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio" />
+      <img src="https://img.shields.io/badge/PORTFOLIO-adityavardhanjain.vercel.app-FCEE09?style=for-the-badge&logo=vercel&logoColor=090B10&labelColor=090B10" alt="Portfolio" />
     </a>
     <a href="https://adityavardhanjain.vercel.app/resume">
-      <img src="https://img.shields.io/badge/Resume-LaTeX_·_1_Page-1f2328?style=flat-square&logo=latex&logoColor=white" alt="Resume" />
+      <img src="https://img.shields.io/badge/RESUME-LaTeX_·_1_Page-FF1F4B?style=for-the-badge&logo=latex&logoColor=white&labelColor=090B10" alt="Resume" />
     </a>
     <a href="https://www.linkedin.com/in/adityavardhanjain/">
-      <img src="https://img.shields.io/badge/LinkedIn-Connect-1f2328?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" />
+      <img src="https://img.shields.io/badge/LINKEDIN-Connect-00B8FF?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=090B10" alt="LinkedIn" />
     </a>
     <a href="mailto:jainadityavardhan@gmail.com">
-      <img src="https://img.shields.io/badge/Email-Say_Hi-1f2328?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
+      <img src="https://img.shields.io/badge/EMAIL-Say_Hi-121622?style=for-the-badge&logo=gmail&logoColor=FCEE09&labelColor=090B10" alt="Email" />
     </a>
   </p>
 
@@ -32,7 +32,7 @@
 
 <br />
 
-### `~/projects`
+### `// 01 · SELECTED_PROJECTS`
 
 <div align="center">
   <a href="https://wiki-crawl.vercel.app/">
@@ -70,7 +70,7 @@
 
 <br />
 
-### `~/notes`
+### `// 02 · FIELD_NOTES`
 
 - **Open-Source Systems** — [**InferX**](https://github.com/Adityavardhanjain/InferX): zero-wrapper LLM inference engine built from scratch in Rust, C++20 (`AVX2`/`F16C`/`AVX-VNNI`), and CUDA (`__dp4a`/FlashDecoding) with PagedAttention Copy-on-Write prefix caching, continuous batching, and lossless speculative decoding.
 - **Published** — *A Method for Doctor's Handwritten Text Recognition by Utilizing Deep Learning and Ambiguity Handling*, ACM Digital Library, Jun 2026 ([`DOI`](https://doi.org/10.1145/3793449.3793517)) · *Neural Signatures of Eye Blinking: EEG Analysis for Inferencing Complex Cognitive Processes*, Best Paper at ACET-25.
@@ -79,7 +79,7 @@
 
 <br />
 
-### `~/telemetry`
+### `// 03 · STACK_AND_TELEMETRY`
 
 <div align="center">
   <a href="https://adityavardhanjain.vercel.app/#about">
