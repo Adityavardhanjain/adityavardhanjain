@@ -1,0 +1,26 @@
+# Adityavardhan Jain
+
+> Official portfolio and technical profile of Adityavardhan Jain (Adi Jain), Data Analytics Apprentice at Google (gTech Ads Customer Experience, Apps) in Hyderabad, India. Builds Agentic AI systems, deterministic NL2SQL validation libraries, LLM inference engines, and applied ML pipelines. ACM-published author, Smart India Hackathon 2023 National Winner (Ministry of Defence), Anthropic Claude Certified Architect – Foundations (CCAR-F), and Google Certified Advanced Data Analyst.
+
+## Primary Pages
+- [Portfolio Homepage](https://adityavardhanjain.vercel.app/): Interactive portfolio covering bio, work experience, flagship projects, publications, awards, and credentials.
+- [Full Machine-Readable Profile](https://adityavardhanjain.vercel.app/llms-full.txt): Complete citation-ready summary of experience, projects, publications, education, and awards.
+- [One-Page Resume (LaTeX-Rendered)](https://adityavardhanjain.vercel.app/resume): Typeset 1-page resume rendered directly from LaTeX source, with downloadable PDF.
+
+## Featured Public Projects
+- [InferX](https://github.com/Adityavardhanjain/InferX): Zero-wrapper LLM inference engine built from scratch in Rust, C++20 SIMD (AVX2/F16C/AVX-VNNI), and CUDA with PagedAttention Copy-on-Write prefix caching, Orca-style continuous batching, and lossless speculative decoding.
+- [WikiCrawl](https://wiki-crawl.vercel.app/): Interactive Wikipedia knowledge-graph explorer and web crawler with caching and scalable rendering ([GitHub](https://github.com/Adityavardhanjain/WikiCrawl)).
+- [NeuroTetris](https://youtu.be/4zTdjzhOBEI): Brain-computer interface (OpenBCI EEG) Tetris game and ML pipeline achieving 80% win/loss prediction accuracy.
+- [LinkAdin](https://link-adin.vercel.app/showcase): Autonomous technical research and editorial agent ingesting 29 primary sources across 9 n8n workflows into quote-verified dossiers with content-hash-bound human approval ([GitHub](https://github.com/Adityavardhanjain/LinkAdin)).
+
+## Peer-Reviewed Publications
+- [A Method for Doctor's Handwritten Text Recognition by Utilizing Deep Learning and Ambiguity Handling](https://doi.org/10.1145/3793449.3793517): ACM Digital Library, June 2026 (DOI: `10.1145/3793449.3793517`).
+- Neural Signatures of Eye Blinking: EEG Analysis for Inferencing Complex Cognitive Processes — Best Paper Award, ACET-25 (CARE, IIST).
+
+## Verified Profiles
+- [GitHub](https://github.com/Adityavardhanjain)
+- [LinkedIn](https://www.linkedin.com/in/adityavardhanjain)
+- Email: jainadityavardhan@gmail.com
+
+---
+Views and opinions expressed on this site are my own and not those of my employer.

@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { MONO, THEMES, esc, hudFrame } from './profile-ui.mjs';
+import { MONO, THEMES, esc, minimalPlate } from './profile-ui.mjs';
 
 const PLUGIN_GH = '/home/aditya/.gemini/config/plugins/github/skills/github/scripts/gh';
 
@@ -137,48 +137,41 @@ function computeTopLanguages(totals) {
 
 function renderStackSvg(mode, t) {
   const W = 580;
-  const H = 216;
+  const H = 148;
   const rows = [
-    ['LANG', 'Python · SQL (BigQuery) · TypeScript · Rust · C++', t.red],
-    ['AI/ML', 'Agentic AI · RAG · LLM Eval · PyTorch · OpenCV · YOLO', t.cyan],
-    ['DATA', 'GCP · Azure Databricks · PySpark · GA4 · SQLGlot', t.red],
+    ['LANG', 'Python · SQL · TypeScript · Rust · C++', t.yellow],
+    ['AI/ML', 'Agentic AI · RAG · LLM Eval · PyTorch · YOLO', t.cyan],
+    ['DATA', 'GCP · BigQuery · Databricks · PySpark · SQLGlot', t.red],
     ['SYS', 'Next.js · FastAPI · CUDA · Docker · Supabase · n8n', t.cyan],
   ];
 
   const rowsSvg = rows
     .map(([label, items, color], idx) => {
-      const y = 70 + idx * 32;
-      return `    <text x="24" y="${y}" fill="${color}" font-family="${MONO}" font-size="11" font-weight="700">${esc(label)}</text>
-    <text x="86" y="${y}" fill="${t.fg2}" font-family="${MONO}" font-size="11.8">${esc(items)}</text>
-    ${idx < rows.length - 1 ? `<line x1="24" y1="${y + 12}" x2="${W - 24}" y2="${y + 12}" stroke="${t.grid}" stroke-width="1"/>` : ''}`;
+      const y = 38 + idx * 28;
+      return `    <text x="24" y="${y}" fill="${color}" font-family="${MONO}" font-size="10.5" font-weight="700">${esc(label)}</text>
+    <text x="82" y="${y}" fill="${t.fg2}" font-family="${MONO}" font-size="11.5">${esc(items)}</text>`;
     })
     .join('\n');
 
-  const body = `  <g>
-${rowsSvg}
-    <text x="24" y="${H - 16}" fill="${t.muted}" font-family="${MONO}" font-size="10.2">Production &amp; research tooling</text>
-  </g>`;
-
-  return hudFrame({
+  return minimalPlate({
     id: `stack-${mode}`,
     w: W,
     h: H,
-    tag: 'SYS // CORE_STACK',
-    right: 'LOADOUT',
     label: 'Core Stack and Tooling',
+    accent: t.cyan,
     t,
-    cut: 14,
-    body,
+    cut: 10,
+    body: `  <g>\n${rowsSvg}\n  </g>`,
   });
 }
 
 function renderTelemetrySvg(mode, t, { repoCount, stars, langs }) {
   const W = 580;
-  const H = 216;
+  const H = 148;
   const barX = 24;
-  const barY = 86;
+  const barY = 58;
   const barW = 532;
-  const barH = 9;
+  const barH = 7;
 
   let cursor = barX;
   const segments = langs
@@ -195,35 +188,32 @@ function renderTelemetrySvg(mode, t, { repoCount, stars, langs }) {
       const col = idx % 2;
       const row = Math.floor(idx / 2);
       const lx = col === 0 ? 24 : 300;
-      const ly = 128 + row * 26;
+      const ly = 96 + row * 24;
       const color = t.seg[idx % t.seg.length];
-      return `    <rect x="${lx}" y="${ly - 8}" width="8" height="8" fill="${color}"/>
-    <text x="${lx + 16}" y="${ly}" fill="${t.fg}" font-family="${MONO}" font-size="12" font-weight="600">${esc(item.name)}</text>
-    <text x="${lx + 252}" y="${ly}" text-anchor="end" fill="${t.muted}" font-family="${MONO}" font-size="11.5">${item.pct.toFixed(1)}%</text>`;
+      return `    <rect x="${lx}" y="${ly - 7}" width="7" height="7" fill="${color}"/>
+    <text x="${lx + 15}" y="${ly}" fill="${t.fg}" font-family="${MONO}" font-size="11.5" font-weight="600">${esc(item.name)}</text>
+    <text x="${lx + 252}" y="${ly}" text-anchor="end" fill="${t.muted}" font-family="${MONO}" font-size="11">${item.pct.toFixed(1)}%</text>`;
     })
     .join('\n');
 
   const body = `  <g>
-    <text x="24" y="66" fill="${t.fg2}" font-family="${MONO}" font-size="12.5"><tspan fill="${t.yellow}" font-weight="700">${repoCount}</tspan> public repos  <tspan fill="${t.muted}">·</tspan>  <tspan fill="${t.cyan}" font-weight="700">${stars} ★</tspan></text>
+    <text x="24" y="36" fill="${t.fg2}" font-family="${MONO}" font-size="12"><tspan fill="${t.yellow}" font-weight="700">${repoCount}</tspan> public repos  <tspan fill="${t.muted}">·</tspan>  <tspan fill="${t.cyan}" font-weight="700">${stars} ★</tspan></text>
+    <text x="${W - 24}" y="36" text-anchor="end" fill="${t.muted}" font-family="${MONO}" font-size="10.5">PUBLIC API</text>
 
     <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" fill="${t.grid}"/>
 ${segments}
 
 ${legend}
-
-    <line x1="24" y1="176" x2="${W - 24}" y2="176" stroke="${t.grid}" stroke-width="1"/>
-    <text x="24" y="${H - 16}" fill="${t.muted}" font-family="${MONO}" font-size="10.2">Industry work lives in private repos · Synced via GitHub API</text>
   </g>`;
 
-  return hudFrame({
+  return minimalPlate({
     id: `telemetry-${mode}`,
     w: W,
     h: H,
-    tag: 'NET // TELEMETRY',
-    right: 'PUBLIC API',
     label: 'Open-Source Codebase Distribution',
+    accent: t.red,
     t,
-    cut: 14,
+    cut: 10,
     body,
   });
 }
@@ -242,7 +232,7 @@ async function main() {
   }
 
   console.log(
-    `Generated minimal dark cyberpunk stack & telemetry SVGs (${repoCount} public repos, ${stars} stars):`,
+    `Generated ultra-minimal stack & telemetry SVGs (${repoCount} public repos, ${stars} stars):`,
     langs.map((l) => `${l.name} ${l.pct}%`).join(', '),
   );
 }

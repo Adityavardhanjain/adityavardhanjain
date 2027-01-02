@@ -78,7 +78,6 @@ const ROLES: Role[] = [
 
 export default function ExperienceTabs() {
   const [activeId, setActiveId] = useState(ROLES[0].id);
-  const current = ROLES.find((r) => r.id === activeId) ?? ROLES[0];
 
   return (
     <div className="exp-tabs">
@@ -103,31 +102,35 @@ export default function ExperienceTabs() {
         })}
       </div>
 
-      <div
-        className="exp-panel"
-        role="tabpanel"
-        id={`panel-${current.id}`}
-        aria-labelledby={`tab-${current.id}`}
-      >
-        <div className="exp-panel__head">
-          <h3>
-            <span className="exp-panel__role">{current.role}</span>{' '}
-            <span className="exp-panel__company accent">@ {current.company}</span>
-          </h3>
-          <p className="exp-panel__meta">
-            <span>{current.period}</span>
-            <span>·</span>
-            <span>{current.location}</span>
-            {current.current && <span className="status-tag">Current role</span>}
-          </p>
-        </div>
+      {ROLES.map((item) => (
+        <div
+          key={item.id}
+          className="exp-panel"
+          role="tabpanel"
+          id={`panel-${item.id}`}
+          aria-labelledby={`tab-${item.id}`}
+          hidden={item.id !== activeId}
+        >
+          <div className="exp-panel__head">
+            <h3>
+              <span className="exp-panel__role">{item.role}</span>{' '}
+              <span className="exp-panel__company accent">@ {item.company}</span>
+            </h3>
+            <p className="exp-panel__meta">
+              <span>{item.period}</span>
+              <span>·</span>
+              <span>{item.location}</span>
+              {item.current && <span className="status-tag">Current role</span>}
+            </p>
+          </div>
 
-        <ul className="exp-bullets">
-          {current.bullets.map((bullet) => (
-            <li key={bullet}>{bullet}</li>
-          ))}
-        </ul>
-      </div>
+          <ul className="exp-bullets">
+            {item.bullets.map((bullet) => (
+              <li key={bullet}>{bullet}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }

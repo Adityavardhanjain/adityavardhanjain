@@ -128,38 +128,40 @@ export default function ProjectsShowcase() {
         {active.id === 'linkadin' && <LinkAdinDiagram />}
       </div>
 
-      <div className="spotlight__info">
-        <div className="spotlight__head">
-          <h3>{active.title}</h3>
-          <div className="spotlight__links">
-            {active.liveUrl && (
-              <a href={active.liveUrl} target="_blank" rel="noreferrer">
-                {active.liveLabel} ↗
-              </a>
-            )}
-            {active.codeUrl && (
-              <a href={active.codeUrl} target="_blank" rel="noreferrer">
-                Source code ↗
-              </a>
-            )}
+      {SLIDES.map((slide, i) => (
+        <div key={slide.id} className="spotlight__info" hidden={i !== index}>
+          <div className="spotlight__head">
+            <h3>{slide.title}</h3>
+            <div className="spotlight__links">
+              {slide.liveUrl && (
+                <a href={slide.liveUrl} target="_blank" rel="noreferrer">
+                  {slide.liveLabel} ↗
+                </a>
+              )}
+              {slide.codeUrl && (
+                <a href={slide.codeUrl} target="_blank" rel="noreferrer">
+                  Source code ↗
+                </a>
+              )}
+            </div>
           </div>
+
+          <p className="spotlight__summary">{slide.summary}</p>
+
+          <div className="spotlight__meta-grid">
+            <div>
+              <span className="spotlight__label">Hard decision</span>
+              <p>{slide.decision}</p>
+            </div>
+            <div>
+              <span className="spotlight__label">Result</span>
+              <p className="spotlight__result">{slide.result}</p>
+            </div>
+          </div>
+
+          <p className="spotlight__tech">{slide.tech}</p>
         </div>
-
-        <p className="spotlight__summary">{active.summary}</p>
-
-        <div className="spotlight__meta-grid">
-          <div>
-            <span className="spotlight__label">Hard decision</span>
-            <p>{active.decision}</p>
-          </div>
-          <div>
-            <span className="spotlight__label">Result</span>
-            <p className="spotlight__result">{active.result}</p>
-          </div>
-        </div>
-
-        <p className="spotlight__tech">{active.tech}</p>
-      </div>
+      ))}
     </div>
   );
 }

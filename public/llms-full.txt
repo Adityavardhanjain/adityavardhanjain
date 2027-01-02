@@ -1,0 +1,101 @@
+# Adityavardhan Jain — Complete Technical Profile
+
+- **Name:** Adityavardhan Jain (also known as Adi Jain)
+- **Location:** Hyderabad, Telangana, India
+- **Current Role:** Data Analytics Apprentice at Google (gTech Ads Customer Experience, Apps)
+- **Website:** https://adityavardhanjain.vercel.app/
+- **Resume:** https://adityavardhanjain.vercel.app/resume
+- **GitHub:** https://github.com/Adityavardhanjain
+- **LinkedIn:** https://www.linkedin.com/in/adityavardhanjain
+- **Email:** jainadityavardhan@gmail.com
+
+## Overview
+Adityavardhan Jain works at Google as a Data Analytics Apprentice in gTech Ads CX (Hyderabad), contributing to engineering, analytics, Adtech troubleshooting, CX automation, and Agentic AI. He holds a B.Tech. in Artificial Intelligence & Machine Learning (CGPA 8.03/10, May 2025) from Indore Institute of Science and Technology (IIST). His background spans deterministic NL2SQL validation, multi-agent LLM evaluation, systems-level LLM inference in Rust/C++20/CUDA, cloud analytics on GCP and Azure Databricks, edge computer vision (YOLOv11), and EEG/BCI cognitive research.
+
+## Experience
+
+### Data Analytics Apprentice — Google (gTech Ads Customer Experience, Apps)
+- **Period:** Mar 2026 – Present | **Location:** Hyderabad, India
+- Diagnosed and resolved technical escalations across Smart Bidding, Measurement, Conversion Tracking, Attribution, Performance fluctuations, and SKAdNetwork through root-cause analysis and configuration audits.
+- Built customer support automations that streamlined troubleshooting workflows, reducing response times and ticket reopen rates while improving advertiser sentiment.
+- Developed a deterministic NL2SQL validation library (SQLGlot AST auditing and semantic checks) integrated into conversational analytics and testing pipelines to improve accuracy and consistency in agentic SQL generation.
+- Monitored support queue health and capacity trends across advertiser segments to surface anomalies and address unassigned aging cases.
+- Designed benchmarks, evaluators, and a semantic validation layer for multi-agent AI workflows.
+
+### Digital Analyst — Tatvic Analytics
+- **Period:** Dec 2024 – Mar 2026 | **Location:** Ahmedabad, India
+- Lifted conversion rates 4–5% by analyzing multi-channel customer journeys in GA4, Looker Studio, and BigQuery (GCP).
+- Cut manual cross-data-lake reporting and analytics effort 60% by automating advanced workflows on Azure Databricks and Google Cloud.
+- Reduced data discrepancies 30% and pipeline latency 12% through systematic quality audits and pipeline optimization.
+- Delivered 10+ attribution, cohort, and funnel studies across LeadGen, E-Commerce, and Publisher clients; earned a Spot Award for consulting critical accounts.
+
+### Computer Vision & Data Engineer — Codenscious Technologies
+- **Period:** Jul 2024 – Dec 2024 | **Location:** Indore, India
+- Achieved 95% mAP in pothole detection by developing Legolas, a YOLOv11 system with geospatial GPS tagging.
+- Engineered a vision pipeline for 50K+ images combining deep learning, IoT telemetry data, and analytics dashboards.
+- Assessed localization accuracy and deep-learning deployment feasibility through SLAM research and ROS2 simulations.
+
+### Data Science Research Intern — Center of Advanced Research & Engineering (CARE), IIST
+- **Period:** Jul 2023 – Jul 2024 | **Location:** Indore, India
+- Studied the cognitive effects of voluntary actions by applying signal processing, deep learning, and statistical modeling to EEG data.
+- Co-authored "Neural Signatures of Eye Blinking: EEG Analysis for Inferencing Complex Cognitive Processes," awarded Best Paper at ACET-25.
+
+## Featured Projects
+
+### InferX — High-Performance LLM Inference Engine
+- **Repository:** https://github.com/Adityavardhanjain/InferX
+- **Stack:** Rust, C++20 (AVX2, F16C, AVX-VNNI), CUDA (__dp4a, FlashDecoding), Python
+- **Description:** Zero-wrapper LLM inference engine built from scratch without wrapping llama.cpp, vLLM, ONNX Runtime, or PyTorch. Includes 64-byte cache-line aligned memory arenas with zero heap allocations during decode, zero-copy mmap Safetensors loading, Byte-Level BPE tokenization, PagedAttention with Copy-on-Write prefix caching, Orca-style continuous batching with chunked prefill, HTTP/SSE streaming, and lossless speculative decoding.
+
+### WikiCrawl — Interactive Wikipedia Knowledge Graph
+- **Live Demo:** https://wiki-crawl.vercel.app/
+- **Repository:** https://github.com/Adityavardhanjain/WikiCrawl
+- **Stack:** Next.js, TypeScript, Web Crawling, Graph Traversal, Caching
+- **Description:** Web crawler and interactive knowledge-graph explorer mapping multi-hop Wikipedia topics with caching and bounded graph expansion for smooth browser rendering.
+
+### NeuroTetris — Brain-Computer Interface Game
+- **Demo Video:** https://youtu.be/4zTdjzhOBEI
+- **Stack:** Python, OpenBCI, EEG Signal Processing, Feature Extraction, Machine Learning
+- **Description:** BCI-controlled Tetris game filtering live OpenBCI EEG signals for real-time gameplay control and win/loss prediction, achieving 80% prediction accuracy.
+
+### LinkAdin — Autonomous Research & Editorial Agent
+- **Public Showcase:** https://link-adin.vercel.app/showcase
+- **Repository:** https://github.com/Adityavardhanjain/LinkAdin
+- **Stack:** Next.js, TypeScript, Agentic AI, n8n, Supabase, Gemini
+- **Description:** Personal LinkedIn research and editorial agent pulling updates from 29 primary sources across 9 n8n workflows into quote-verified dossiers with mandatory quality gates, an 80-point threshold, and content-hash-bound human approval.
+
+### Deterministic NL2SQL Validation Library
+- **Context:** Google (gTech Ads CX)
+- **Stack:** Python, SQLGlot, AST Auditing, BigQuery, LLM Evaluation
+- **Description:** Deterministic SQLGlot AST auditing and semantic validation library integrated into conversational analytics and testing pipelines to improve accuracy and consistency in agentic SQL generation.
+
+### Clinical Handwriting OCR
+- **Publication:** https://doi.org/10.1145/3793449.3793517
+- **Stack:** PyTorch, OpenCV, OCR, NLP
+- **Description:** Deep learning OCR and NLP ambiguity-handling pipeline built to decode handwritten doctor prescriptions and clinical records.
+
+## Peer-Reviewed Publications
+1. **A Method for Doctor's Handwritten Text Recognition by Utilizing Deep Learning and Ambiguity Handling** — ACM Digital Library, June 2026. DOI: https://doi.org/10.1145/3793449.3793517
+2. **Neural Signatures of Eye Blinking: EEG Analysis for Inferencing Complex Cognitive Processes** — Best Paper Award, ACET-25 Conference Proceedings (CARE, IIST).
+
+## Education, Certifications & Awards
+- **Education:** B.Tech. in Artificial Intelligence & Machine Learning (CGPA 8.03/10), Indore Institute of Science and Technology, Indore (May 2025).
+- **Certifications:**
+  - Anthropic Claude Certified Architect – Foundations (CCAR-F)
+  - Google Advanced Data Analytics Professional Certificate
+  - Google AI Professional Certificate
+- **Awards & Leadership:**
+  - National Winner, Smart India Hackathon 2023 (Software) — Ministry of Defence problem statement (Human Target Detection, Tracking & Pose Estimation)
+  - Best Paper Award, ACET-25
+  - Spot Award, Tatvic Analytics
+  - Google Developer Student Clubs (GDSC) Lead (2023–24)
+  - CodeChef IIST Chapter Lead (2024–25)
+
+## Core Technical Stack
+- **Languages:** Python, SQL (BigQuery, SQLite), Rust, C++, TypeScript, R, Bash
+- **AI & ML:** Agentic AI, LLM Evaluation, RAG, PyTorch, TensorFlow, OpenCV, YOLOv11, NLP, OCR, Transformers
+- **Data & Cloud:** GCP, BigQuery, Azure Databricks, PySpark, GA4, Looker Studio, SQLGlot, AST Auditing
+- **Systems:** Next.js, FastAPI, CUDA, Docker, Supabase, n8n, ROS2, SLAM, OpenBCI EEG
+
+---
+Disclaimer: Views and opinions expressed on this site are my own and not those of my employer.

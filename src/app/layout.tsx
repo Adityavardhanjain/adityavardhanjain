@@ -110,6 +110,7 @@ const jsonLd = {
       url: SITE_URL,
       name: title,
       description,
+      dateModified: '2027-01-02',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#person` },
       mainEntity: { '@id': `${SITE_URL}/#person` },
@@ -185,12 +186,74 @@ const jsonLd = {
         },
       ],
       sameAs: [
-        'https://github.com/adityavardhanjain',
+        'https://github.com/Adityavardhanjain',
         'https://www.linkedin.com/in/adityavardhanjain',
         'https://dl.acm.org/doi/10.1145/3793449.3793517',
+        'https://github.com/Adityavardhanjain/InferX',
         'https://wiki-crawl.vercel.app',
         'https://link-adin.vercel.app/showcase',
       ],
+    },
+    {
+      '@type': 'SoftwareSourceCode',
+      '@id': `${SITE_URL}/#inferx`,
+      name: 'InferX',
+      description:
+        'Zero-wrapper high-performance LLM inference engine built from scratch in Rust, C++20 SIMD (AVX2/F16C/AVX-VNNI), and CUDA with PagedAttention Copy-on-Write prefix caching, continuous batching, and lossless speculative decoding.',
+      codeRepository: 'https://github.com/Adityavardhanjain/InferX',
+      programmingLanguage: ['Rust', 'C++20', 'CUDA', 'Python'],
+      author: { '@id': `${SITE_URL}/#person` },
+    },
+    {
+      '@type': 'SoftwareSourceCode',
+      '@id': `${SITE_URL}/#wikicrawl`,
+      name: 'WikiCrawl',
+      description:
+        'Interactive Wikipedia knowledge-graph explorer and web crawler with caching and scalable browser rendering.',
+      url: 'https://wiki-crawl.vercel.app',
+      codeRepository: 'https://github.com/Adityavardhanjain/WikiCrawl',
+      programmingLanguage: ['TypeScript', 'Next.js'],
+      author: { '@id': `${SITE_URL}/#person` },
+    },
+    {
+      '@type': 'SoftwareSourceCode',
+      '@id': `${SITE_URL}/#linkadin`,
+      name: 'LinkAdin',
+      description:
+        'Autonomous technical research and editorial agent pulling updates from 29 primary sources into quote-verified dossiers with content-hash-bound human approval.',
+      url: 'https://link-adin.vercel.app/showcase',
+      codeRepository: 'https://github.com/Adityavardhanjain/LinkAdin',
+      programmingLanguage: ['TypeScript', 'Next.js'],
+      author: { '@id': `${SITE_URL}/#person` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/#neurotetris`,
+      name: 'NeuroTetris',
+      applicationCategory: 'Brain-Computer Interface',
+      description:
+        'OpenBCI EEG-controlled Tetris game with live signal filtering, feature extraction, and ML win/loss prediction (80% accuracy).',
+      url: 'https://youtu.be/4zTdjzhOBEI',
+      author: { '@id': `${SITE_URL}/#person` },
+    },
+    {
+      '@type': 'ScholarlyArticle',
+      '@id': `${SITE_URL}/#paper-acm-2026`,
+      headline:
+        "A Method for Doctor's Handwritten Text Recognition by Utilizing Deep Learning and Ambiguity Handling",
+      datePublished: '2026-06',
+      publisher: { '@type': 'Organization', name: 'ACM Digital Library' },
+      sameAs: 'https://doi.org/10.1145/3793449.3793517',
+      url: 'https://doi.org/10.1145/3793449.3793517',
+      author: { '@id': `${SITE_URL}/#person` },
+    },
+    {
+      '@type': 'ScholarlyArticle',
+      '@id': `${SITE_URL}/#paper-acet-2025`,
+      headline:
+        'Neural Signatures of Eye Blinking: EEG Analysis for Inferencing Complex Cognitive Processes',
+      award: 'Best Paper Award, ACET-25',
+      author: { '@id': `${SITE_URL}/#person` },
     },
   ],
 };
@@ -208,6 +271,13 @@ export default function RootLayout({
       className={`${instrumentSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable profile" />
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms-full.txt"
+          title="LLM-readable full technical profile"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `try{var t=localStorage.getItem('adi_theme');if(t==='dark'){document.documentElement.dataset.theme='dark';}}catch(e){}`,

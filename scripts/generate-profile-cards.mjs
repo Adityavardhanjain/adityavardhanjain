@@ -1,161 +1,131 @@
-// Generates minimal dark Cyberpunk HUD profile/banner-*.svg and profile/card-*-*.svg.
+// Generates ultra-minimal dark cyberpunk profile/banner-*.svg and profile/card-*-*.svg.
 // Usage: node scripts/generate-profile-cards.mjs
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { MONO, SANS, THEMES, esc, hudFrame } from './profile-ui.mjs';
+import { MONO, SANS, THEMES, esc, minimalPlate } from './profile-ui.mjs';
 
 const OUT = join(process.cwd(), 'profile');
 
 const PROJECTS = [
   {
     slug: 'wikicrawl',
-    shard: '01 // WIKICRAWL',
+    num: '01',
     name: 'WikiCrawl',
-    lang: 'TYPESCRIPT · NEXT.JS',
-    desc: ['Crawls linked Wikipedia pages with caching and', 'renders the result as an interactive graph.'],
-    stack: 'Next.js · TypeScript · Graph Traversal',
-    metric: 'Live · 30+ GitHub stars',
-    cta: 'LAUNCH ↗',
+    accentKey: 'yellow',
+    desc: 'Interactive Wikipedia knowledge graph crawler with caching and scalable rendering.',
+    meta: 'Next.js · TypeScript  //  30+ stars',
+    cta: 'LIVE ↗',
   },
   {
     slug: 'neurotetris',
-    shard: '02 // NEUROTETRIS',
+    num: '02',
     name: 'NeuroTetris',
-    lang: 'PYTHON · OPENBCI',
-    desc: ['Filters live OpenBCI EEG signals for real-time', 'Tetris control and win/loss prediction.'],
-    stack: 'Python · OpenBCI · EEG Signal Processing · ML',
-    metric: '80% win/loss prediction accuracy',
-    cta: 'WATCH DEMO ↗',
+    accentKey: 'cyan',
+    desc: 'OpenBCI EEG signal processing and ML pipeline for real-time Tetris control.',
+    meta: 'Python · OpenBCI · ML  //  80% accuracy',
+    cta: 'DEMO ↗',
   },
   {
     slug: 'inferx',
-    shard: '03 // INFERX',
+    num: '03',
     name: 'InferX',
-    lang: 'RUST · C++20 · CUDA',
-    desc: ['LLM inference engine built from scratch: PagedAttention,', 'continuous batching and speculative decoding.'],
-    stack: 'Rust · C++20 (AVX2 / VNNI) · CUDA',
-    metric: 'Open source · Zero-wrapper engine',
-    cta: 'VIEW CODE ↗',
+    accentKey: 'red',
+    desc: 'From-scratch LLM inference engine: PagedAttention, continuous batching & speculative decoding.',
+    meta: 'Rust · C++20 SIMD · CUDA  //  Open source',
+    cta: 'CODE ↗',
   },
   {
     slug: 'linkadin',
-    shard: '04 // LINKADIN',
+    num: '04',
     name: 'LinkAdin',
-    lang: 'AGENTIC AI · N8N',
-    desc: ['Research agent: turns 29 sources into quote-verified', 'dossiers with human-approved publishing.'],
-    stack: 'Next.js · n8n · Supabase · Gemini',
-    metric: 'Live showcase · 9 n8n workflows',
+    accentKey: 'yellow',
+    desc: 'Autonomous research agent turning 29 sources into quote-verified, human-gated posts.',
+    meta: 'Next.js · n8n · Supabase  //  9 workflows',
     cta: 'SHOWCASE ↗',
   },
 ];
 
+function wrapTwoLines(text, maxChars = 54) {
+  const words = text.split(' ');
+  let line1 = '';
+  let line2 = '';
+  for (const w of words) {
+    if ((line1 + ' ' + w).trim().length <= maxChars && !line2) {
+      line1 = (line1 + ' ' + w).trim();
+    } else {
+      line2 = (line2 + ' ' + w).trim();
+    }
+  }
+  return [line1, line2];
+}
+
 function projectCard(p, mode, t) {
   const W = 580;
-  const H = 220;
+  const H = 148;
   const x = 24;
+  const accent = t[p.accentKey];
+  const [d1, d2] = wrapTwoLines(p.desc, 58);
 
   const body = `  <g>
-    <!-- Crisp title + subtle right-edge crimson slice -->
-    <rect x="${W - 4}" y="52" width="4" height="30" fill="${t.red}"/>
-    <text x="${x}" y="76" fill="${t.fg}" font-family="${SANS}" font-size="26" font-weight="700" letter-spacing="-0.6">${esc(p.name)}</text>
+    <text x="${x}" y="34" fill="${accent}" font-family="${MONO}" font-size="11" font-weight="700" letter-spacing="1">${p.num}</text>
+    <text x="${x + 26}" y="35" fill="${t.fg}" font-family="${SANS}" font-size="20" font-weight="700" letter-spacing="-0.4">${esc(p.name)}</text>
+    <text x="${W - 22}" y="34" text-anchor="end" fill="${accent}" font-family="${MONO}" font-size="11" font-weight="700" letter-spacing="0.6">${esc(p.cta)}</text>
 
-    <!-- 2-line description -->
-    <text x="${x}" y="106" fill="${t.fg2}" font-family="${SANS}" font-size="13.5">${esc(p.desc[0])}</text>
-    <text x="${x}" y="126" fill="${t.fg2}" font-family="${SANS}" font-size="13.5">${esc(p.desc[1])}</text>
+    <text x="${x}" y="68" fill="${t.fg2}" font-family="${SANS}" font-size="13.5">${esc(d1)}</text>
+    ${d2 ? `<text x="${x}" y="88" fill="${t.fg2}" font-family="${SANS}" font-size="13.5">${esc(d2)}</text>` : ''}
 
-    <!-- Subtle hairline divider -->
-    <line x1="${x}" y1="148" x2="${W - 24}" y2="148" stroke="${t.grid}" stroke-width="1"/>
-    <rect x="${x}" y="147.5" width="32" height="2" fill="${t.cyan}"/>
-
-    <!-- Calm metadata rows -->
-    <text x="${x}" y="173" fill="${t.muted}" font-family="${MONO}" font-size="11">${esc(p.stack)}</text>
-    <text x="${x}" y="196" fill="${t.cyan}" font-family="${MONO}" font-size="11.5" font-weight="600">${esc(p.metric)}</text>
-
-    <!-- Clean yellow CTA -->
-    <text x="${W - 24}" y="196" text-anchor="end" fill="${t.yellow}" font-family="${MONO}" font-size="11.5" font-weight="700" letter-spacing="0.6">${esc(p.cta)}</text>
+    <text x="${x}" y="124" fill="${t.muted}" font-family="${MONO}" font-size="11">${esc(p.meta)}</text>
   </g>`;
 
-  return hudFrame({
+  return minimalPlate({
     id: `card-${p.slug}-${mode}`,
     w: W,
     h: H,
-    tag: p.shard,
-    right: p.lang,
-    label: `${p.name} — ${p.lang}`,
+    label: `${p.name} — ${p.meta}`,
+    accent,
     t,
-    cut: 14,
+    cut: 10,
     body,
   });
 }
 
 function banner(mode, t) {
   const W = 1200;
-  const H = 296;
-  const x = 52;
+  const H = 192;
+  const x = 44;
 
   const defs = `    <style>
       @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-      .cursor { animation: blink 1.1s steps(1, end) infinite; }
+      .cursor { animation: blink 1.15s steps(1, end) infinite; }
       @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
-    </style>
-    <linearGradient id="cyber-fade-${mode}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${t.cyan}" stop-opacity="0.09"/>
-      <stop offset="60%" stop-color="${t.red}" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="${t.bg}" stop-opacity="0"/>
-    </linearGradient>`;
+    </style>`;
 
-  // Restrained, architectural Night City geometric composition on the right
-  const art = `  <g>
-    <rect x="880" y="34" width="320" height="${H - 34}" fill="url(#cyber-fade-${mode})"/>
-    <line x1="880" y1="34" x2="880" y2="${H}" stroke="${t.grid}" stroke-width="1"/>
+  const body = `  <g>
+    <!-- Minimal right-edge neon sliver (quiet cyberpunk signature) -->
+    <rect x="${W - 5}" y="34" width="5" height="62" fill="${t.red}"/>
+    <rect x="${W - 5}" y="102" width="5" height="22" fill="${t.cyan}"/>
+    <text x="${W - 32}" y="42" text-anchor="end" fill="${t.muted}" font-family="${MONO}" font-size="11" letter-spacing="1">HYD // 17.38°N</text>
 
-    <!-- Minimal crimson glitch block + cyan frame + yellow status pill -->
-    <rect x="1096" y="72" width="104" height="156" fill="${t.red}" fill-opacity="0.88"/>
-    <rect x="1028" y="136" width="68" height="8" fill="${t.red}"/>
-    <rect x="938" y="96" width="136" height="114" stroke="${t.cyan}" stroke-opacity="0.7" stroke-width="1.25" fill="none"/>
-    <rect x="938" y="72" width="106" height="20" fill="${t.yellow}"/>
-    <text x="948" y="85.5" fill="${t.yellowInk}" font-family="${MONO}" font-size="10.5" font-weight="700" letter-spacing="1">SYS // ONLINE</text>
-
-    <!-- Single quiet coordinate readout -->
-    <text x="954" y="186" fill="${t.cyan}" font-family="${MONO}" font-size="10.5" font-weight="600">HYD · 17.38°N</text>
-    <text x="954" y="201" fill="${t.muted}" font-family="${MONO}" font-size="10">78.48°E</text>
-
-    <!-- Thin vertical cyan beam -->
-    <rect x="1084" y="34" width="2" height="${H - 34}" fill="${t.cyan}" fill-opacity="0.5"/>
-  </g>`;
-
-  const body = `${art}
-  <g>
     <!-- Eyebrow -->
-    <rect x="${x}" y="58" width="8" height="8" fill="${t.red}"/>
-    <text x="${x + 16}" y="66" fill="${t.cyan}" font-family="${MONO}" font-size="12" font-weight="600" letter-spacing="1.2">HYDERABAD, INDIA  //  AI/ML · DATA ANALYTICS · SYSTEMS</text>
+    <text x="${x}" y="42" fill="${t.cyan}" font-family="${MONO}" font-size="11.5" font-weight="600" letter-spacing="1.2">ADITYAVARDHAN JAIN  //  AI · ML · DATA ANALYTICS</text>
 
-    <!-- Crisp Display Headline with subtle chromatic edge -->
-    <text x="${x + 1.8}" y="138" fill="${t.cyan}" fill-opacity="0.45" font-family="${SANS}" font-size="60" font-weight="800" letter-spacing="-1.6">Hi, adi here</text>
-    <text x="${x - 1.8}" y="138" fill="${t.red}" fill-opacity="0.45" font-family="${SANS}" font-size="60" font-weight="800" letter-spacing="-1.6">Hi, adi here</text>
-    <text x="${x}" y="138" fill="${t.fg}" font-family="${SANS}" font-size="60" font-weight="800" letter-spacing="-1.6">Hi, <tspan fill="${t.yellow}">adi</tspan> here<tspan fill="${t.yellow}" font-weight="400" class="cursor"> _</tspan></text>
+    <!-- Hero Display with subtle chromatic edge -->
+    <text x="${x + 1.5}" y="106" fill="${t.cyan}" fill-opacity="0.4" font-family="${SANS}" font-size="52" font-weight="800" letter-spacing="-1.4">Hi, adi here</text>
+    <text x="${x - 1.5}" y="106" fill="${t.red}" fill-opacity="0.4" font-family="${SANS}" font-size="52" font-weight="800" letter-spacing="-1.4">Hi, adi here</text>
+    <text x="${x}" y="106" fill="${t.fg}" font-family="${SANS}" font-size="52" font-weight="800" letter-spacing="-1.4">Hi, <tspan fill="${t.yellow}">adi</tspan> here<tspan fill="${t.yellow}" font-weight="400" class="cursor"> _</tspan></text>
 
-    <!-- Role & focus -->
-    <text x="${x}" y="178" fill="${t.fg}" font-family="${SANS}" font-size="19.5" font-weight="600">Adityavardhan Jain <tspan fill="${t.muted}" font-weight="400">·</tspan> <tspan fill="${t.cyan}">Data Analytics Apprentice @ Google</tspan></text>
-    <text x="${x}" y="206" fill="${t.fg2}" font-family="${MONO}" font-size="13">gTech Ads CX  ·  engineering, analytics, Adtech troubleshooting &amp; Agentic AI</text>
-
-    <!-- Clean divider -->
-    <line x1="${x}" y1="230" x2="820" y2="230" stroke="${t.grid}" stroke-width="1"/>
-    <rect x="${x}" y="229" width="64" height="2.5" fill="${t.yellow}"/>
-
-    <!-- Credentials -->
-    <text x="${x}" y="262" fill="${t.muted}" font-family="${MONO}" font-size="11.5" letter-spacing="0.4">ACM Author  <tspan fill="${t.red}">/</tspan>  SIH 2023 Winner  <tspan fill="${t.red}">/</tspan>  Anthropic CCAR-F  <tspan fill="${t.red}">/</tspan>  Google Advanced Data Analyst</text>
+    <!-- Single clean subtitle -->
+    <text x="${x}" y="148" fill="${t.fg2}" font-family="${MONO}" font-size="13.5">Data Analytics Apprentice @ Google (gTech Ads CX)  <tspan fill="${t.red}">/</tspan>  ACM Author  <tspan fill="${t.red}">/</tspan>  SIH Winner</text>
   </g>`;
 
-  return hudFrame({
+  return minimalPlate({
     id: `banner-${mode}`,
     w: W,
     h: H,
-    tag: 'NET // ADITYAVARDHANJAIN',
-    right: 'HYDERABAD, IN',
     label: 'Hi, adi here — Adityavardhan Jain, Data Analytics Apprentice at Google',
+    accent: t.yellow,
     t,
-    cut: 18,
+    cut: 16,
     defs,
     body,
   });
@@ -168,4 +138,4 @@ for (const [mode, t] of Object.entries(THEMES)) {
   });
 }
 
-console.log(`Generated minimal dark cyberpunk banner + ${PROJECTS.length} project cards`);
+console.log(`Generated ultra-minimal dark cyberpunk banner + ${PROJECTS.length} project cards`);
